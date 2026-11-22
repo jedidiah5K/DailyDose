@@ -14,7 +14,7 @@ const WHY = { 'already tried': 'You’ve tried that one.', 'type a word': 'Type 
 // answer's length always shows, and its first letter after two misses. The server checks every guess.
 export function link(app) {
   const day = dayKey();
-  let s = null, busy = false, gone = false, cur = 0, giveArmed = 0;
+  let s = null, busy = false, gone = false, cur = 0, giveArmed = 0, run = 0;
 
   app.innerHTML = `<main class="screen game mlink">
     ${gameHeader('link', 'Missing Link', '<span class="eyebrow mono" id="step"></span>')}
@@ -80,7 +80,9 @@ export function link(app) {
     const l0 = s.links[k].clues.length; s = r;
     const was = r.links[k];
     if (w === '+') { say(''); draw(); return; }
-    if (was.solved) { say(`${was.answer.toUpperCase()}. ${['On one clue!', 'Two clues.', 'Just in time.'][was.used - 1] || ''}`); SOUNDS.ok(); buzz(12); }
+    // links solved one after another without a miss build a streak: higher notes and an 'N in a row!'
+    run = was.solved ? run + 1 : was.done ? 0 : run;
+    if (was.solved) { say(`${was.answer.toUpperCase()}. ${['On one clue!', 'Two clues.', 'Just in time.'][was.used - 1] || ''}${run >= 2 ? ` ${run} in a row!` : ''}`); SOUNDS.ok(); buzz(12); }
     else if (was.done) { say(w === '?' ? '' : `Not ${w.toUpperCase()}.`); SOUNDS.miss(); buzz(15); }
     else { say(`Not ${w.toUpperCase()} (−1 point). ${3 - was.tries.length} ${3 - was.tries.length === 1 ? 'try' : 'tries'} left${was.hint ? `. It starts with ${was.hint}.` : was.clues.length > l0 ? '. Here’s another clue.' : '.'}`); SOUNDS.miss(); buzz(15); }
     // a finished link moves you on to the next open one after a beat, so you see the answer first
@@ -88,7 +90,7 @@ export function link(app) {
     else { draw(); if (!was.done) shake(); }
     // the aha: the chain snaps together; first-try solves get the big burst
     // the answer flips in letter by letter, each a note higher; a clue earned by a miss drops in
-    if (was.solved) { $('.lk-now')?.classList.add('linked', 'reveal'); [...was.answer].forEach((_, i) => setTimeout(() => SOUNDS.link(i + 1), 120 + i * 90)); if (was.used === 1) burst('#F2A93B'); }
+    if (was.solved) { $('.lk-now')?.classList.add('linked', 'reveal'); [...was.answer].forEach((_, i) => setTimeout(() => SOUNDS.link(i + 1 + run), 120 + i * 90)); if (was.used === 1 || run >= 3) burst('#F2A93B'); }
     else if (!was.done && was.clues.length > l0) app.querySelector('.lk-clues li:last-child')?.classList.add('fresh');
     if (r.result) { finish('link', r.result, day); if (r.result.solved) burst('var(--c-link)'); result(r.result, true); }
   }
