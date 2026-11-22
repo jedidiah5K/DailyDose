@@ -30,6 +30,9 @@ export function imposter(app) {
   const $ = q => app.querySelector(q);
   const say = t => { $('#msg').textContent = t; };
 
+  // how many rounds in a row you've spotted, ending at round k
+  const row = k => { let n = 0; while (k - n >= 0 && s.rounds[k - n].right) n++; return n; };
+
   function draw() {
     const k = open >= 0 ? open : s.rounds.findIndex(r => r.picked == null);
     if (k < 0) { $('#left').textContent = ''; $('#body').innerHTML = ''; return; }
@@ -38,7 +41,7 @@ export function imposter(app) {
     $('#body').innerHTML = `<div class="im-card">
       <p class="eyebrow">Which one doesn’t belong?</p>
       <div class="im-grid">${q.names.map(n => `<button class="im-name ${done ? (n === q.odd ? 'odd' : n === q.picked ? 'wrong' : 'same') : ''}" ${done ? 'disabled' : ''} data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>
-      ${done ? `<p class="im-link rise"><b>${q.right ? 'Spotted it.' : 'Not quite.'}</b> ${esc(q.link)}</p>` : ''}
+      ${done ? `<p class="im-link rise"><b>${q.right ? (row(k) >= 2 ? `${row(k)} in a row!` : 'Spotted it.') : 'Not quite.'}</b> ${esc(q.link)}</p>` : ''}
     </div>
     <div class="em-dots">${s.rounds.map((r, j) => `<i class="${r.picked != null ? (r.right ? 'ok' : 'x') : j === k ? 'now' : ''}"></i>`).join('')}</div>
     ${done ? `<div class="h-bottom"><button class="btn wide" id="next">${s.result ? 'See how you did' : 'Next'}</button></div>` : ''}`;
@@ -56,7 +59,8 @@ export function imposter(app) {
     busy = false;
     if (gone) return;
     s = r; open = k; say('');
-    if (s.rounds[k].right) { SOUNDS.ok(); buzz(20); } else { SOUNDS.miss(); buzz(12); }
+    // spotted ones in a row climb the scale, so a streak sounds like it's building
+    if (s.rounds[k].right) { SOUNDS.link(3 + row(k)); buzz(20); if (row(k) >= 3) burst('var(--c)'); } else { SOUNDS.miss(); buzz(12); }
     if (s.result) finish('imposter', s.result, day);
     draw();
   }

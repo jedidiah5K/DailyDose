@@ -69,15 +69,18 @@ export function emoji(app) {
     const p = s.puzzles[i];
     if (!p.done) {   // a miss or another emoji: one more appears
       busy = false;
-      if (w === '+') SOUNDS.tap(); else { SOUNDS.miss(); buzz(10); shake(); }
-      say(w === '+' ? '' : `Not ${w}.`);
+      // a near miss gets its own softer sound and words, so it reads as "nearly", not "wrong"
+      if (w === '+') SOUNDS.tap(); else if (p.close) { SOUNDS.tick(); buzz(15); shake(); } else { SOUNDS.miss(); buzz(10); shake(); }
+      say(w === '+' ? '' : p.close ? 'So close! Check the spelling.' : `Not ${w}.`);
       return draw(true);
     }
     if (p.solved) {
-      // landing it early rings higher: two emojis is the dream
-      SOUNDS.link(MAX + 2 - p.used); buzz(25);
-      if (p.used <= START) burst('var(--c)');
-      say(p.used <= START ? `On ${p.used}! It’s ${nice(p.answer)}.` : `Got it on ${p.used}. ${nice(p.answer)}.`);
+      // solves in a row ring higher each time; landing it early rings higher too
+      const run = s.puzzles.slice(0, i + 1).reverse().findIndex(q => !q.solved), row = run < 0 ? i + 1 : run;
+      SOUNDS.link(MAX + 2 - p.used + row); buzz(25);
+      if (p.used <= START || row >= 3) burst('var(--c)');
+      const streak = row >= 2 ? ` ${row} in a row!` : '';
+      say((p.used <= START ? `On ${p.used}! It’s ${nice(p.answer)}.` : `Got it on ${p.used}. ${nice(p.answer)}.`) + streak);
     } else { SOUNDS.miss(); buzz(10); say(`It was ${nice(p.answer)}.`); }
     $('#w')?.setAttribute('disabled', '');
     // a beat on the answer before the next one, so it sinks in
