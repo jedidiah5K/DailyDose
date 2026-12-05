@@ -22,6 +22,7 @@ import { queue } from './screens/queue.js';
 import { emoji } from './screens/emoji.js';
 import { imposter } from './screens/imposter.js';
 import { lastword } from './screens/lastword.js';
+import { both } from './screens/both.js';
 import { warmer } from './screens/warmer.js';
 import { friends } from './screens/friends.js';
 import { state, save, mergeResults } from './lib/store.js';
@@ -30,7 +31,7 @@ import { BADGES, earned, badgeArt } from './lib/badges.js';
 import { SOUNDS, buzz } from './ui/feedback.js';
 
 const app = document.getElementById('app');
-const SCREENS = { hub, shot, rush, blend, hilo: drop, link, ladder, me, friends, queue, emoji, imposter, lastword, warmer };   // prototypes, reachable only by their hash
+const SCREENS = { hub, shot, rush, blend, hilo: drop, link, ladder, me, friends, queue, emoji, imposter, lastword, warmer, both };   // prototypes, reachable only by their hash
 let cleanup = null;
 
 // Hash routes (#rewire) so the back button and shared links work without a server.

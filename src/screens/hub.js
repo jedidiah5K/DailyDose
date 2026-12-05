@@ -6,7 +6,7 @@ import { tabBar, burst } from '../ui/shell.js';
 import { warmerLine } from './warmer.js';
 import { blendLine } from './blend.js';
 import { lastwordLine } from './lastword.js';
-import { imposterLine } from './imposter.js';
+import { bothLine } from './both.js';
 import { dropLine } from './drop.js';
 import { shareDose } from '../ui/card.js';
 import { openAccount } from './account.js';
@@ -15,15 +15,15 @@ import { sb } from '../lib/cloud.js';
 // The lineup, in counter order. New games plug in here: a key, a screen in main.js, a result line, a mug.
 export const GAMES = [
   { k: 'lastword', name: 'Last Word', c: '#FFC93C', share: r => `📝 ${lastwordLine(r)}` },
-  { k: 'imposter', name: 'Imposter', c: '#C2334F', share: r => `🕵️ ${imposterLine(r)}` },
+  { k: 'both', name: 'Both', c: '#C2334F', share: r => `🤝 ${bothLine(r)}` },
   { k: 'blend', name: 'Blend', c: '#FF8A5B', share: r => `🥤 ${blendLine(r)}` },
   { k: 'hilo', name: 'Drop', c: '#1F9A5D', share: r => `💰 ${dropLine(r)}` },
   { k: 'warmer', name: 'Warmer', c: '#3D6FD9', share: r => `🔥 ${warmerLine(r)}` },
 ];
 // Each game's mug and coaster in the art sheet, and where its rim is centred (handles push the picture off-centre).
-// Last Word and Warmer borrow The Shot's and Missing Link's mugs until they get their own art.
-const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, emoji: 13, imposter: 14, lastword: 1, warmer: 5 };   // full mug = art + 6
-const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, emoji: .498, imposter: .393, lastword: .498, warmer: .388 };
+// Last Word, Warmer and Both borrow The Shot's, Missing Link's and Imposter's mugs until they get their own art.
+const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, emoji: 13, imposter: 14, lastword: 1, warmer: 5, both: 14 };   // full mug = art + 6
+const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, emoji: .498, imposter: .393, lastword: .498, warmer: .388, both: .393 };
 const SHOW_PLAYERS_FROM = 25;   // below this many players we keep quiet; "3 playing" reads like an empty room
 const A = '/art/home/';
 const esc = s => String(s).replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);

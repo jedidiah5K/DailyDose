@@ -5,7 +5,7 @@ import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
 import { blendTiles } from '../screens/blend.js';
 import { dropTiles } from '../screens/drop.js';
-import { imposterLine } from '../screens/imposter.js';
+import { bothLine } from '../screens/both.js';
 import { lastwordLine } from '../screens/lastword.js';
 import { warmerLine } from '../screens/warmer.js';
 
@@ -13,11 +13,12 @@ import { warmerLine } from '../screens/warmer.js';
 // Benched 2026-11-21 (Job): Rush and Ladder left the lineup for Imposter and Emoji Decode; their screens and old results stay.
 // Benched 2026-12-05 (Job): The Shot and Missing Link made way for Last Word and Warmer, same rule.
 // 2026-12-06 (Job): five games, not six; Emoji Decode benched with no replacement ("a 6th bad game ruins the vibes").
+// Benched 2026-12-06 (Job): Imposter (no multiple choice), replaced by Both.
 export const LINEUP = [
   { k: 'lastword', name: 'Last Word', color: '#3F7FC4', emoji: '📝',
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
-  { k: 'imposter', name: 'Imposter', color: '#C2334F', emoji: '🕵️',
-    big: r => `${r.score} of 5`, small: r => imposterLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'both', name: 'Both', color: '#C2334F', emoji: '🤝',
+    big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'blend', name: 'Blend', color: '#CF4F7D', emoji: '🥤',
     big: r => `${r.score} of 500`, small: r => blendTiles(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'hilo', name: 'Drop', color: '#C99A1E', emoji: '💰',

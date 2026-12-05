@@ -56,6 +56,8 @@ const HOWTO = {
     demo: `<div class="demo"><p>🧙 👓 ⚡</p><b>HARRY POTTER</b></div>` },
   imposter: { name: 'Imposter', steps: ['Four names. Three of them share something.', 'Tap the one that doesn’t belong. One tap, no take-backs.', 'The link is shown after every round.', 'Five rounds a day.'],
     demo: `<div class="demo"><p>Drake · The Weeknd · Bieber · <b>Rihanna</b></p></div>` },
+  both: { name: 'Both', steps: ['Five prompts a night, like “has wings AND isn’t a bird”.', 'Type one thing that fits both halves. Small typos are fine.', 'Three tries a prompt. Stuck? Pass.', 'Rarer answers score more: 1 point for a popular pick, 2 for a good one, 3 for a rare one. Out of 15.'],
+    demo: `<div class="demo"><p>Has wings AND isn’t a bird</p><b>BAT · +1  ·  PEGASUS · +3</b></div>` },
   lastword: { name: 'Last Word', steps: ['Three lists a night, like “the planets” or “the Spice Girls”.', 'Keep naming them, one at a time. Small typos are fine, and a repeat costs nothing.', 'One wrong answer ends the list. Out of ideas? Tap I’m out.', 'Your score is every answer you named, across all three.'],
     demo: `<div class="demo"><p>🪐 Mars · Venus · Earth</p><b>Pluto? That ends it.</b></div>` },
   warmer: { name: 'Warmer', steps: ['There’s one secret word.', 'Guess any word. It gets a rank for how close it is in meaning: #1 is the word itself.', 'Follow the heat: 🧊 cold, 🌡️ warm, 🔥 hot. Stuck? A hint shows a word closer than your best.', 'Find it in as few guesses as you can.'],

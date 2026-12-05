@@ -3,7 +3,7 @@
 import { countStreak } from './store.js';
 import { icon } from '../ui/icons.js';
 
-const GAMES = ['lastword', 'imposter', 'blend', 'hilo', 'warmer'];   // today's lineup (retired games keep their old badges)
+const GAMES = ['lastword', 'both', 'blend', 'hilo', 'warmer'];   // today's lineup (retired games keep their old badges)
 const any = (results, k, test) => Object.values(results[k] || {}).some(test);
 
 export const BADGES = [
@@ -20,6 +20,7 @@ export const BADGES = [
   { id: 'rarefinds', k: 'blend', name: 'Rare finds', how: 'Two rare finds in one Blend', test: r => any(r, 'blend', x => (x.gems || []).filter(Boolean).length >= 2) },
   { id: 'decoder', k: 'emoji', name: 'Decoder', how: 'All five Emoji Decodes in one night', test: r => any(r, 'emoji', x => x.solved === 5) },
   { id: 'unfooled', k: 'imposter', name: 'Nobody fooled you', how: 'Spot all five imposters', test: r => any(r, 'imposter', x => x.score === 5) },
+  { id: 'offmenu', k: 'both', name: 'Off the menu', how: 'Three rare picks in one Both', test: r => any(r, 'both', x => (x.pts || []).filter(p => p === 3).length >= 3) },
   { id: 'lastone', k: 'lastword', name: 'Every last one', how: 'Name every answer in all three Last Word lists', test: r => any(r, 'lastword', x => x.score === x.of) },
   { id: 'mindreader', k: 'warmer', name: 'Mind reader', how: 'Find the Warmer word in 10 guesses or fewer', test: r => any(r, 'warmer', x => x.solved && x.guesses <= 10) },
   { id: 'shortest', k: 'ladder', name: 'Shortest way', how: 'Finish Ladder in par steps', test: r => any(r, 'ladder', x => x.solved && x.steps === x.par) },

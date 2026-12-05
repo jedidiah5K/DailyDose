@@ -5,7 +5,7 @@
   --bg: #F3F1EC; --surface: #EAE7E0; --tile: #E2DED5; --ink: #151515; --ink-2: #3C3A36; --muted: #8A867E;
   --line: #DEDAD2; --line-2: #C8C3B9; --card: #161616; --accent: #D2502E; --moon-ink: #C9A54A;
   --on-c: #FFFFFF; --wire: #B3AEA4; --good: #3E8E5A; --bad: #C8423A;
-  --c-rewire: #3F7FC4; --c-hunch: #C99A1E; --c-tangle: #DD7444; --c-ladder: #7D5FC6; --c-link: #2C9A88; --c-anagram: #CF4F7D; --c-blend: #CF4F7D; --c-shot: #3F7FC4; --c-rush: #DD7444; --c-hilo: #C99A1E; --c-lastword: #3F7FC4; --c-warmer: #E2412F;
+  --c-rewire: #3F7FC4; --c-hunch: #C99A1E; --c-tangle: #DD7444; --c-ladder: #7D5FC6; --c-link: #2C9A88; --c-anagram: #CF4F7D; --c-blend: #CF4F7D; --c-shot: #3F7FC4; --c-rush: #DD7444; --c-hilo: #C99A1E; --c-lastword: #3F7FC4; --c-warmer: #E2412F; --c-both: #C2334F;
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: 'Geist Variable', system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
@@ -672,6 +672,7 @@ p { margin: 0; }
 .em-share { font-size: 1.15rem; margin: .4rem 0 .8rem; letter-spacing: .04em; }
 /* Last Word: named answers as tiles, a dashed blank for each one still out there */
 .lw-count { font: 600 1rem var(--read); color: var(--muted); } .lw-count b { font-size: 1.6rem; color: var(--esp); }
+.bo-q { font: 600 1.35rem/1.25 var(--read); color: var(--esp); text-wrap: balance; } .bo-and { display: block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin: .2em 0; }
 .lw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
 .lw-list li { min-width: 2.4rem; min-height: 2rem; padding: .3rem .6rem; border: 2px solid var(--esp); border-radius: 10px; background: var(--surface); font: 600 .95rem var(--read); }
 .lw-list li.off { border-style: dashed; background: none; }

@@ -34,6 +34,7 @@ body { font-weight: 500; }
 /* Last Word and Warmer (2026-12-05) borrow The Shot's and Missing Link's colours and rooms until they get their own */
 .g-lastword, .game.lastword { --c: #FFC93C; --on-c: #3A2214; } .g-warmer, .game.warmer { --c: #E2412F; --on-c: #fff; }
 .game.lastword { --world: url(/art/worlds/shot-cafe.webp); }
+.g-both, .game.both { --c: #C2334F; --on-c: #fff; } .game.both { --world: url(/art/worlds/imposter-cafe.webp); }
 .game.warmer { --world: url(/art/worlds/link-cafe.webp); }
 
 /* type: one pixel face; weight and size do the hierarchy */
