@@ -3,7 +3,6 @@ import { state, save, resultFor, streak } from '../lib/store.js';
 import { playingToday, hasAccount, getMe } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { tabBar, burst } from '../ui/shell.js';
-import { emojiLine } from './emoji.js';
 import { warmerLine } from './warmer.js';
 import { blendLine } from './blend.js';
 import { lastwordLine } from './lastword.js';
@@ -20,7 +19,6 @@ export const GAMES = [
   { k: 'blend', name: 'Blend', c: '#FF8A5B', share: r => `🥤 ${blendLine(r)}` },
   { k: 'hilo', name: 'Drop', c: '#1F9A5D', share: r => `💰 ${dropLine(r)}` },
   { k: 'warmer', name: 'Warmer', c: '#3D6FD9', share: r => `🔥 ${warmerLine(r)}` },
-  { k: 'emoji', name: 'Emoji Decode', c: '#E0602F', share: r => `😀 ${emojiLine(r)}` },
 ];
 // Each game's mug and coaster in the art sheet, and where its rim is centred (handles push the picture off-centre).
 // Last Word and Warmer borrow The Shot's and Missing Link's mugs until they get their own art.
@@ -33,13 +31,13 @@ const esc = s => String(s).replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);
 // One layout per screen shape, in the background picture's own pixels. Sprites sit on their bottom-centre
 // point [x, y] at a scale (the sprite files are stored at half size, so scales are doubled).
 const TALL = { w: 981, h: 1602, sign: [490, 600, 1.24], man: [268, 1076, 1.84], woman: [520, 1076, 1.84], teen: [765, 1076, 1.84],
-  dog: [84, 1066, .92], mach: [490, 1342, 1.16], cat: [840, 1262, 1], mug: .88, co: .8, row: 1392, slots: [80, 212, 344, 636, 768, 900],
+  dog: [84, 1066, .92], mach: [490, 1342, 1.16], cat: [840, 1262, 1], mug: .88, co: .8, row: 1392, slots: [80, 212, 344, 702, 834],
   button: [200, 1422, 580, 128], foot: [1566, 23], ico: [26, 20, 100], live: 640 };
 // the -x pictures are the same scene painted further out on every side (tools/extend-bg.py), so wide
 // or tall screens show more café instead of blurry bands: top, each side, bottom, in picture pixels
 const EXT = { wide: [300, 600, 300], tall: [400, 300, 600] };
 const WIDE = { w: 1672, h: 941, sign: [836, 330, .8], man: [612, 664, 1.56], woman: [836, 664, 1.56], teen: [1062, 664, 1.56],
-  dog: [420, 656, .76], mach: [836, 814, .92], cat: [1400, 776, .84], mug: .72, co: .68, row: 814, slots: [400, 545, 690, 982, 1127, 1272],
+  dog: [420, 656, .76], mach: [836, 814, .92], cat: [1400, 776, .84], mug: .72, co: .68, row: 814, slots: [400, 545, 690, 1055, 1200],
   button: [606, 830, 460, 94], foot: [928, 12], ico: [22, 14, 66], live: 362 };
 
 export function hub(app) {
@@ -220,10 +218,10 @@ export function hub(app) {
       const c = cups.find(x => x.g.k === fresh[0]), served = GAMES.filter(g => resultFor(g.k)).length;
       c.b.style.transition = 'none'; c.b.style.transform = at(c); void c.b.offsetWidth; c.b.style.transition = '';
       later(() => { c.b.style.transform = ''; SOUNDS.ok?.(); buzz(18); beam((served - 1) % 3, 1600); }, 450);
-      // the last of the six: the café's one big moment. Everyone cheers, sparks, a sign over the counter.
+      // the last of the five: the café's one big moment. Everyone cheers, sparks, a sign over the counter.
       if (!next) later(() => {
         hint?.remove(); SOUNDS.fanfare(); burst('#F2A93B'); [0, 1, 2].forEach(i => later(() => beam(i, 2600), i * 160));
-        const sign = document.createElement('p'); sign.className = 'ch-hint ch-complete'; sign.innerHTML = 'Dose complete!<small>All six shots served</small>';
+        const sign = document.createElement('p'); sign.className = 'ch-hint ch-complete'; sign.innerHTML = 'Dose complete!<small>All five shots served</small>';
         sign.style.cssText = `left:${L.w / 2}px;top:${L.woman[1] - parseFloat(woman.style.height) * 1.02}px;font-size:${L.foot[1] * 3}px`;
         st.appendChild(sign); later(() => sign.classList.add('out'), 4200); later(() => sign.remove(), 4700);
       }, 1300);
@@ -237,7 +235,7 @@ export function hub(app) {
   function about() {
     const d = document.createElement('dialog'); d.className = 'howto';
     d.innerHTML = `<div class="ht-in"><button class="ht-x" aria-label="Close" title="Close">✕</button>
-      <p class="eyebrow">Daily Dose</p><h2 class="display">Six shots a day</h2>
+      <p class="eyebrow">Daily Dose</p><h2 class="display">Five shots a day</h2>
       <ol><li>Pick a mug, pull the shot, play the game.</li><li>Every mug fills when you finish. New shots every night at midnight, your time.</li>
       <li>${state.name ? `Playing as ${esc(state.name)}.` : 'Add a name on the You tab so friends can find you.'}</li></ol>
       <p class="ht-acct"><button type="button" class="link" data-acct="new">Sign up</button> · <button type="button" class="link" data-acct="in">Log in</button> to keep your streaks on any phone</p>

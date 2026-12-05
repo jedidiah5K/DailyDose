@@ -5,7 +5,6 @@ import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
 import { blendTiles } from '../screens/blend.js';
 import { dropTiles } from '../screens/drop.js';
-import { emojiLine } from '../screens/emoji.js';
 import { imposterLine } from '../screens/imposter.js';
 import { lastwordLine } from '../screens/lastword.js';
 import { warmerLine } from '../screens/warmer.js';
@@ -13,6 +12,7 @@ import { warmerLine } from '../screens/warmer.js';
 // Finished games for today, as lines for the card and the text share. Add new games here.
 // Benched 2026-11-21 (Job): Rush and Ladder left the lineup for Imposter and Emoji Decode; their screens and old results stay.
 // Benched 2026-12-05 (Job): The Shot and Missing Link made way for Last Word and Warmer, same rule.
+// 2026-12-06 (Job): five games, not six; Emoji Decode benched with no replacement ("a 6th bad game ruins the vibes").
 export const LINEUP = [
   { k: 'lastword', name: 'Last Word', color: '#3F7FC4', emoji: '📝',
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
@@ -24,8 +24,6 @@ export const LINEUP = [
     big: r => r.bust ? `Busted on call ${r.rights + 1}` : `Banked ${r.banked.toLocaleString()}`, small: r => dropTiles(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
     big: r => r.solved ? `Got it in ${r.guesses}` : 'Gave up', small: r => warmerLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
-  { k: 'emoji', name: 'Emoji Decode', color: '#E0602F', emoji: '😀',
-    big: r => `${r.score} of 25`, small: r => emojiLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
 ];
 export const doneTonight = () => LINEUP.filter(g => resultFor(g.k)).map(g => ({ ...g, r: resultFor(g.k) }));
 
@@ -33,7 +31,7 @@ export const doneTonight = () => LINEUP.filter(g => resultFor(g.k)).map(g => ({ 
 export const nextUp = k => { const i = LINEUP.findIndex(g => g.k === k); return [...LINEUP.slice(i + 1), ...LINEUP.slice(0, i)].find(g => !resultFor(g.k)) || null; };
 
 // Every result screen ends the same way: the next shot is the main button while games are left;
-// once all six are done, sharing the whole dose is. (#share and #all are wired by each game.)
+// once all five are done, sharing the whole dose is. (#share and #all are wired by each game.)
 export function resultButtons(k) {
   const n = nextUp(k), name = LINEUP.find(g => g.k === k).name;
   return n ? `<a class="btn wide" href="#${n.k}">Next: ${n.name}</a>
@@ -55,7 +53,7 @@ const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, lastword:
 const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, lastword: .498, warmer: .388 };
 const pic = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 
-// The share image: the café counter. Today's six mugs on the counter, full ones carry your score.
+// The share image: the café counter. Today's five mugs on the counter, full ones carry your score.
 // only: a game key to share just that game (one big mug); leave it out for the whole dose.
 export async function drawCard(format = 'story', only) {
   const S = 3, W = 360 * S, H = 640 * S;   // drawn on a 360x640 grid, three times over
