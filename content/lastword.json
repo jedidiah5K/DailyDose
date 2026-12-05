@@ -1,0 +1,76 @@
+{
+  "_note": "Last Word: three closed lists a day (easy, medium, hard). Keep naming them; one wrong answer ends that list. Each answer is [shown name, other accepted spellings...]. Needs Job's review.",
+  "from": "2026-12-05",
+  "days": [
+    [
+      {"q": "The colours of the rainbow", "e": "🌈", "a": [["Red"], ["Orange"], ["Yellow"], ["Green"], ["Blue"], ["Indigo"], ["Violet", "purple"]]},
+      {"q": "The planets", "e": "🪐", "a": [["Mercury"], ["Venus"], ["Earth"], ["Mars"], ["Jupiter"], ["Saturn"], ["Uranus"], ["Neptune"]]},
+      {"q": "The seven deadly sins", "e": "😈", "a": [["Pride", "vanity"], ["Greed", "avarice"], ["Lust"], ["Envy", "jealousy"], ["Gluttony"], ["Wrath", "anger"], ["Sloth", "laziness"]]}
+    ],
+    [
+      {"q": "The oceans", "e": "🌊", "a": [["Pacific"], ["Atlantic"], ["Indian"], ["Arctic"], ["Southern", "antarctic"]]},
+      {"q": "The six friends in Friends", "e": "☕", "a": [["Rachel", "rachel green"], ["Ross", "ross geller"], ["Monica", "monica geller"], ["Chandler", "chandler bing"], ["Joey", "joey tribbiani"], ["Phoebe", "phoebe buffay"]]},
+      {"q": "The noble gases", "e": "🎈", "a": [["Helium"], ["Neon"], ["Argon"], ["Krypton"], ["Xenon"], ["Radon"], ["Oganesson"]]}
+    ],
+    [
+      {"q": "The Hogwarts houses", "e": "🏰", "a": [["Gryffindor"], ["Slytherin"], ["Hufflepuff"], ["Ravenclaw"]]},
+      {"q": "The Simpson family", "e": "🍩", "a": [["Homer"], ["Marge"], ["Bart"], ["Lisa"], ["Maggie"]]},
+      {"q": "The Seven Wonders of the Ancient World", "e": "🏛️", "a": [["Great Pyramid of Giza", "pyramids", "great pyramid", "pyramid of giza", "pyramids of giza"], ["Hanging Gardens of Babylon", "hanging gardens"], ["Statue of Zeus", "statue of zeus at olympia"], ["Temple of Artemis"], ["Mausoleum at Halicarnassus", "mausoleum", "mausoleum of halicarnassus"], ["Colossus of Rhodes", "colossus"], ["Lighthouse of Alexandria", "lighthouse", "pharos of alexandria"]]}
+    ],
+    [
+      {"q": "The chess pieces", "e": "♟️", "a": [["King"], ["Queen"], ["Rook", "castle"], ["Bishop"], ["Knight", "horse"], ["Pawn"]]},
+      {"q": "The star signs", "e": "♈", "a": [["Aries"], ["Taurus"], ["Gemini"], ["Cancer"], ["Leo"], ["Virgo"], ["Libra"], ["Scorpio"], ["Sagittarius"], ["Capricorn"], ["Aquarius"], ["Pisces"]]},
+      {"q": "The six wives of Henry VIII", "e": "👑", "a": [["Catherine of Aragon", "aragon", "katherine of aragon"], ["Anne Boleyn", "boleyn"], ["Jane Seymour", "seymour"], ["Anne of Cleves", "cleves"], ["Catherine Howard", "howard", "katherine howard"], ["Catherine Parr", "parr", "katherine parr"]]}
+    ],
+    [
+      {"q": "The countries of the UK", "e": "🇬🇧", "a": [["England"], ["Scotland"], ["Wales"], ["Northern Ireland"]]},
+      {"q": "The Teenage Mutant Ninja Turtles", "e": "🐢", "a": [["Leonardo", "leo"], ["Michelangelo", "mikey", "michaelangelo"], ["Donatello", "donnie", "donny"], ["Raphael", "raph"]]},
+      {"q": "The countries of South America", "e": "🌎", "a": [["Brazil"], ["Argentina"], ["Chile"], ["Peru"], ["Colombia", "columbia"], ["Venezuela"], ["Ecuador"], ["Bolivia"], ["Paraguay"], ["Uruguay"], ["Guyana"], ["Suriname", "surinam"]]}
+    ],
+    [
+      {"q": "The continents", "e": "🌍", "a": [["Africa"], ["Antarctica"], ["Asia"], ["Australia", "oceania"], ["Europe"], ["North America"], ["South America"]]},
+      {"q": "The Spice Girls", "e": "🎤", "a": [["Scary Spice", "scary", "mel b", "melanie brown"], ["Sporty Spice", "sporty", "mel c", "melanie chisholm"], ["Baby Spice", "baby", "emma bunton", "emma"], ["Ginger Spice", "ginger", "geri", "geri halliwell"], ["Posh Spice", "posh", "victoria", "victoria beckham", "victoria adams"]]},
+      {"q": "The Infinity Stones", "e": "💎", "a": [["Space"], ["Mind"], ["Reality"], ["Power"], ["Time"], ["Soul"]]}
+    ],
+    [
+      {"q": "The five senses", "e": "👃", "a": [["Sight", "vision", "seeing"], ["Hearing", "sound"], ["Smell", "smelling"], ["Taste", "tasting"], ["Touch", "feeling"]]},
+      {"q": "The original six Avengers (2012 film)", "e": "🦸", "a": [["Iron Man", "tony stark"], ["Captain America", "steve rogers", "cap"], ["Thor"], ["Hulk", "the hulk", "bruce banner"], ["Black Widow", "natasha romanoff", "natasha"], ["Hawkeye", "clint barton"]]},
+      {"q": "The provinces of Canada", "e": "🍁", "a": [["Ontario"], ["Quebec"], ["British Columbia"], ["Alberta"], ["Manitoba"], ["Saskatchewan"], ["Nova Scotia"], ["New Brunswick"], ["Newfoundland and Labrador", "newfoundland"], ["Prince Edward Island", "pei"]]}
+    ],
+    [
+      {"q": "The colours of the Olympic rings", "e": "⭕", "a": [["Blue"], ["Yellow"], ["Black"], ["Green"], ["Red"]]},
+      {"q": "The Seven Dwarfs", "e": "⛏️", "a": [["Doc"], ["Grumpy"], ["Happy"], ["Sleepy"], ["Bashful"], ["Sneezy"], ["Dopey"]]},
+      {"q": "The Chinese zodiac animals", "e": "🐉", "a": [["Rat", "mouse"], ["Ox", "cow", "buffalo"], ["Tiger"], ["Rabbit", "hare"], ["Dragon"], ["Snake"], ["Horse"], ["Goat", "sheep", "ram"], ["Monkey"], ["Rooster", "chicken", "cockerel"], ["Dog"], ["Pig", "boar"]]}
+    ],
+    [
+      {"q": "The months with 31 days", "e": "📅", "a": [["January"], ["March"], ["May"], ["July"], ["August"], ["October"], ["December"]]},
+      {"q": "One Direction", "e": "🎶", "a": [["Harry Styles", "harry", "styles"], ["Niall Horan", "niall", "horan"], ["Liam Payne", "liam", "payne"], ["Louis Tomlinson", "louis", "tomlinson"], ["Zayn Malik", "zayn", "malik"]]},
+      {"q": "The states and territories of Australia", "e": "🦘", "a": [["New South Wales", "nsw"], ["Victoria"], ["Queensland"], ["Western Australia"], ["South Australia"], ["Tasmania"], ["Northern Territory"], ["Australian Capital Territory", "act"]]}
+    ],
+    [
+      {"q": "The five basic tastes", "e": "👅", "a": [["Sweet"], ["Sour"], ["Salty", "salt"], ["Bitter"], ["Umami", "savoury", "savory"]]},
+      {"q": "The Scooby-Doo gang", "e": "🐕", "a": [["Scooby-Doo", "scooby", "scooby doo"], ["Shaggy"], ["Fred"], ["Daphne"], ["Velma"]]},
+      {"q": "The Great Lakes", "e": "💧", "a": [["Superior"], ["Michigan"], ["Huron"], ["Erie"], ["Ontario"]]}
+    ],
+    [
+      {"q": "The Pac-Man ghosts", "e": "👻", "a": [["Blinky"], ["Pinky"], ["Inky"], ["Clyde"]]},
+      {"q": "The Teletubbies", "e": "📺", "a": [["Tinky Winky"], ["Dipsy"], ["Laa-Laa", "laa laa", "lala", "la la"], ["Po"]]},
+      {"q": "The Harry Potter books", "e": "📚", "a": [["Philosopher's Stone", "sorcerers stone", "philosophers stone"], ["Chamber of Secrets"], ["Prisoner of Azkaban"], ["Goblet of Fire"], ["Order of the Phoenix"], ["Half-Blood Prince", "half blood prince"], ["Deathly Hallows"]]}
+    ],
+    [
+      {"q": "US states that start with \"New\"", "e": "🗽", "a": [["New York"], ["New Jersey"], ["New Mexico"], ["New Hampshire"]]},
+      {"q": "The Beatles", "e": "🎸", "a": [["John Lennon", "john", "lennon"], ["Paul McCartney", "paul", "mccartney"], ["George Harrison", "george", "harrison"], ["Ringo Starr", "ringo", "starr"]]},
+      {"q": "The first nine Pokémon", "e": "⚡", "a": [["Bulbasaur"], ["Ivysaur"], ["Venusaur"], ["Charmander"], ["Charmeleon"], ["Charizard"], ["Squirtle"], ["Wartortle"], ["Blastoise"]]}
+    ],
+    [
+      {"q": "The Nordic countries", "e": "❄️", "a": [["Denmark"], ["Finland"], ["Iceland"], ["Norway"], ["Sweden"]]},
+      {"q": "Dorothy and her friends in The Wizard of Oz", "e": "👠", "a": [["Dorothy"], ["Scarecrow", "the scarecrow"], ["Tin Man", "the tin man", "tin woodman"], ["Cowardly Lion", "lion", "the lion"], ["Toto"]]},
+      {"q": "The gifts in The Twelve Days of Christmas", "e": "🎁", "a": [["A partridge in a pear tree", "partridge", "partridge in a pear tree"], ["Turtle doves", "doves"], ["French hens", "hens"], ["Calling birds", "colly birds"], ["Gold rings", "golden rings", "rings"], ["Geese a-laying", "geese", "geese a laying"], ["Swans a-swimming", "swans", "swans a swimming"], ["Maids a-milking", "maids", "maids a milking"], ["Ladies dancing", "ladies"], ["Lords a-leaping", "lords", "lords a leaping"], ["Pipers piping", "pipers"], ["Drummers drumming", "drummers"]]}
+    ],
+    [
+      {"q": "The Fantastic Four", "e": "🔥", "a": [["Mister Fantastic", "mr fantastic", "reed richards", "reed"], ["Invisible Woman", "sue storm", "invisible girl", "sue"], ["Human Torch", "johnny storm", "johnny", "the torch"], ["The Thing", "thing", "ben grimm"]]},
+      {"q": "The boroughs of New York City", "e": "🏙️", "a": [["Manhattan"], ["Brooklyn"], ["Queens"], ["The Bronx", "bronx"], ["Staten Island", "staten"]]},
+      {"q": "Santa's reindeer", "e": "🦌", "a": [["Dasher"], ["Dancer"], ["Prancer"], ["Vixen"], ["Comet"], ["Cupid"], ["Donner", "donder"], ["Blitzen"], ["Rudolph"]]}
+    ]
+  ]
+}

@@ -1627,6 +1627,481 @@
           "ghosts": "ghost"
         }
       }
+    ],
+    [
+      {
+        "q": "Something red you can eat",
+        "mode": "crowd",
+        "a": "strawberry 25, apple 20, tomato 15, cherry 12, raspberry 6, watermelon 5, red pepper 3, chilli 3, beetroot, radish, pomegranate, cranberry, red velvet cake, ketchup, red onion, lobster, salami, red grapes, jelly, licorice, kidney beans, rhubarb, red cabbage, chorizo, dragon fruit, plum",
+        "alias": {
+          "chili": "chilli",
+          "chile": "chilli",
+          "beet": "beetroot",
+          "liquorice": "licorice",
+          "bell pepper": "red pepper"
+        }
+      },
+      {
+        "q": "An animal starting with B",
+        "mode": "rare",
+        "a": "bear 15, bee 10, butterfly 8, bat 8, buffalo 6, beaver 6, baboon 4, badger 4, bison 4, bull 4, bunny 3, beetle 3, barracuda, bobcat, boar, budgie, bloodhound, bulldog, beagle, blue whale, bongo, bandicoot, barn owl, bald eagle, blackbird, bluebird, bumblebee, bullfrog, basilisk, bearded dragon",
+        "alias": {
+          "budgerigar": "budgie"
+        }
+      },
+      {
+        "q": "Something you do when you can't sleep",
+        "mode": "crowd",
+        "a": "scroll on my phone 30, count sheep 20, read 12, watch tv 8, listen to music 5, drink water 4, toss and turn 4, snack 3, meditate, warm milk, get up, walk around, shower, journal, play games, yoga, overthink, podcast, drink tea, stretch, text someone, online shopping, breathing exercises, cry",
+        "alias": {
+          "phone": "scroll on my phone",
+          "scroll": "scroll on my phone",
+          "on my phone": "scroll on my phone",
+          "tiktok": "scroll on my phone",
+          "television": "watch tv",
+          "music": "listen to music",
+          "eat": "snack",
+          "water": "drink water",
+          "tea": "drink tea",
+          "milk": "warm milk",
+          "think": "overthink",
+          "read a book": "read"
+        }
+      },
+      {
+        "q": "A pizza topping",
+        "mode": "crowd",
+        "a": "pepperoni 35, mushroom 12, cheese 10, pineapple 8, sausage 6, ham 5, olive 5, onion 4, pepper 4, bacon 4, chicken 3, jalapeno 2, spinach, anchovy, tomato, basil, beef, salami, sweetcorn, pesto, garlic, artichoke, tuna, feta, chorizo, meatball, egg",
+        "alias": {
+          "mozzarella": "cheese",
+          "extra cheese": "cheese",
+          "corn": "sweetcorn",
+          "peppers": "pepper",
+          "green pepper": "pepper",
+          "anchovies": "anchovy",
+          "mushrooms": "mushroom"
+        }
+      },
+      {
+        "q": "A board game",
+        "mode": "rare",
+        "a": "monopoly 30, scrabble 15, chess 12, cluedo 6, clue 6, risk 5, snakes and ladders 5, checkers 5, connect four 3, battleship 3, guess who 3, operation, catan, ludo, backgammon, pictionary, trivial pursuit, game of life, sorry, mouse trap, candy land, ticket to ride, mancala, othello, go, stratego, cranium, draughts, trouble, boggle",
+        "alias": {
+          "settlers of catan": "catan",
+          "life": "game of life",
+          "connect": "connect four"
+        }
+      }
+    ],
+    [
+      {
+        "q": "A movie with an animal in the title",
+        "mode": "rare",
+        "a": "the lion king 25, finding nemo 4, the wolf of wall street 12, black swan 6, kung fu panda 8, the silence of the lambs 8, snakes on a plane 5, the fantastic mr fox 3, babe 3, the ugly duckling, reservoir dogs 4, planet of the apes 5, three little pigs, to kill a mockingbird 4, the birds 3, chicken run 4, hotel for dogs, isle of dogs, catwoman 3, black panther 6, the bee movie 5, kung fu panda two, the lobster, the eagle has landed, one flew over the cuckoo s nest 3, raging bull 3, big fish 3, bird box 3, the pelican brief, gorillas in the mist, cats 3, snake eyes, wolf children, the wolfman, teen wolf, mad dogs, war horse 4, dog day afternoon, the deer hunter, anaconda 3",
+        "alias": {
+          "lion king": "the lion king",
+          "wolf of wall street": "the wolf of wall street",
+          "silence of the lambs": "the silence of the lambs",
+          "fantastic mr fox": "the fantastic mr fox",
+          "mr fox": "the fantastic mr fox",
+          "bee movie": "the bee movie",
+          "cuckoos nest": "one flew over the cuckoo s nest",
+          "one flew over the cuckoos nest": "one flew over the cuckoo s nest",
+          "birds": "the birds"
+        }
+      },
+      {
+        "q": "A movie villain",
+        "mode": "crowd",
+        "a": "darth vader 30, joker 25, voldemort 12, thanos 8, hannibal lecter 4, scar 4, the grinch 2, ursula 2, jaws, freddy krueger 2, michael myers, ghostface, maleficent, cruella, jafar, loki, bane, sauron, gollum, terminator, pennywise, norman bates, hans gruber, green goblin, magneto, chucky, agent smith, captain hook, jack torrance, the wicked witch",
+        "alias": {
+          "vader": "darth vader",
+          "the joker": "joker",
+          "hannibal": "hannibal lecter",
+          "grinch": "the grinch",
+          "freddy": "freddy krueger",
+          "cruella de vil": "cruella",
+          "wicked witch": "the wicked witch",
+          "hook": "captain hook"
+        }
+      },
+      {
+        "q": "A Pixar movie",
+        "mode": "crowd",
+        "a": "toy story 35, finding nemo 15, up 10, monsters inc 8, cars 6, inside out 6, the incredibles 5, coco 5, ratatouille 4, wall e 3, a bugs life, brave, soul, turning red, onward, luca, elemental, finding dory, the good dinosaur, lightyear, monsters university, incredibles two, cars two, toy story four, inside out two, elio",
+        "alias": {
+          "incredibles": "the incredibles",
+          "walle": "wall e",
+          "bugs life": "a bugs life",
+          "nemo": "finding nemo",
+          "monsters": "monsters inc"
+        }
+      },
+      {
+        "q": "A movie starting with T",
+        "mode": "rare",
+        "a": "titanic 25, toy story 12, the lion king 8, top gun 6, the godfather 6, terminator 5, transformers 4, taken 3, twilight 4, the matrix 6, thor, tangled 3, tenet, the notebook 3, the dark knight 3, the shining, the avengers, the exorcist, the hunger games, the wizard of oz, the little mermaid, the incredibles, the hangover, the departed, the prestige, trolls, tarzan, ted, tropic thunder, top gun maverick, the social network, the truman show",
+        "alias": {
+          "lion king": "the lion king",
+          "godfather": "the godfather",
+          "the terminator": "terminator",
+          "matrix": "the matrix",
+          "notebook": "the notebook",
+          "dark knight": "the dark knight",
+          "shining": "the shining",
+          "avengers": "the avengers",
+          "hunger games": "the hunger games",
+          "hangover": "the hangover"
+        }
+      },
+      {
+        "q": "A movie snack",
+        "mode": "crowd",
+        "a": "popcorn 60, nachos 10, hot dog 5, candy 5, soda 5, m and ms 3, pretzel 2, ice cream 2, chocolate, gummy bears, skittles, maltesers, sour patch kids, licorice, peanuts, pick and mix, crisps, chips, slushie, twizzlers, milk duds, reeses pieces, raisinets, cookie, sweets",
+        "alias": {
+          "coke": "soda",
+          "pop": "soda",
+          "fizzy drink": "soda",
+          "mms": "m and ms",
+          "m ms": "m and ms",
+          "pretzels": "pretzel",
+          "hotdog": "hot dog",
+          "red vines": "licorice",
+          "nacho": "nachos",
+          "gummies": "gummy bears"
+        }
+      }
+    ],
+    [
+      {
+        "q": "Something cold and sweet",
+        "mode": "crowd",
+        "a": "ice cream 50, popsicle 10, slushie 6, milkshake 6, frozen yogurt 5, sorbet 4, gelato 3, smoothie 3, ice lolly 3, iced coffee 2, snow cone, frappuccino, lemonade, iced tea, cheesecake, jelly, frozen grapes, bubble tea, granita, mochi, choc ice, cola, ice pop, sundae",
+        "alias": {
+          "icecream": "ice cream",
+          "froyo": "frozen yogurt",
+          "shake": "milkshake",
+          "frappe": "frappuccino",
+          "boba": "bubble tea",
+          "slurpee": "slushie",
+          "lolly": "ice lolly"
+        }
+      },
+      {
+        "q": "A country starting with S",
+        "mode": "rare",
+        "a": "spain 25, sweden 12, switzerland 10, south africa 10, scotland 6, singapore 5, saudi arabia 5, south korea 5, serbia 3, senegal 3, somalia 2, sudan 2, syria 2, sri lanka 3, slovakia, slovenia, samoa, san marino, seychelles, sierra leone, solomon islands, suriname, south sudan, sao tome and principe, saint lucia, saint kitts and nevis, saint vincent",
+        "alias": {
+          "korea": "south korea",
+          "swiss": "switzerland"
+        }
+      },
+      {
+        "q": "Something you find in a bathroom",
+        "mode": "crowd",
+        "a": "toilet 35, toothbrush 12, shower 10, sink 8, toothpaste 6, bath 5, mirror 5, towel 5, soap 4, toilet paper 4, shampoo, hairdryer, razor, scales, plunger, bath mat, loofah, rubber duck, deodorant, cotton buds, mouthwash, comb, hairbrush, tiles, candle",
+        "alias": {
+          "loo": "toilet",
+          "bathtub": "bath",
+          "tub": "bath",
+          "toilet roll": "toilet paper",
+          "loo roll": "toilet paper",
+          "basin": "sink",
+          "q tips": "cotton buds"
+        }
+      },
+      {
+        "q": "Something that's round and you can eat",
+        "mode": "crowd",
+        "a": "pizza 25, orange 15, apple 12, donut 10, cookie 6, burger 5, pancake 4, grape 4, meatball 3, bagel 3, tomato, peas, cherry, egg, watermelon, melon, tortilla, cake, pie, biscuit, cheese wheel, onion, blueberry, pea, macaron, crumpet",
+        "alias": {
+          "doughnut": "donut",
+          "hamburger": "burger",
+          "biscuits": "biscuit",
+          "cookies": "cookie"
+        }
+      },
+      {
+        "q": "A word people say instead of hello",
+        "mode": "rare",
+        "a": "hi 30, hey 25, yo 8, hiya 5, howdy 5, sup 5, hola 4, greetings, wassup, aloha, good morning, morning, alright, bonjour, ciao, salut, g day, heya, what s up, hullo, ahoy, oi, namaste, wagwan, evening",
+        "alias": {
+          "whats up": "what s up",
+          "wazzup": "wassup",
+          "gday": "g day",
+          "yo yo": "yo",
+          "hai": "hi",
+          "heyy": "hey"
+        }
+      }
+    ],
+    [
+      {
+        "q": "Something cold and also a drink",
+        "mode": "crowd",
+        "a": "water 20, iced coffee 15, lemonade 10, iced tea 8, milkshake 8, smoothie 6, soda 6, beer 5, juice 4, slushie 4, milk 3, coke 3, frappuccino, cocktail, bubble tea, margarita, cider, energy drink, sprite, kombucha, cold brew, ice water",
+        "alias": {
+          "coca cola": "coke",
+          "pop": "soda",
+          "shake": "milkshake",
+          "boba": "bubble tea",
+          "red bull": "energy drink",
+          "orange juice": "juice"
+        }
+      },
+      {
+        "q": "A job starting with P",
+        "mode": "rare",
+        "a": "police officer 20, pilot 15, plumber 12, painter 8, pharmacist 6, photographer 6, professor 5, programmer 4, postman 4, paramedic 4, priest 3, psychologist 3, physiotherapist 2, pastry chef, producer, politician, president, porter, poet, publisher, personal trainer, pianist, prison guard, pediatrician, plasterer, potter, park ranger, paralegal, pirate",
+        "alias": {
+          "policeman": "police officer",
+          "police": "police officer",
+          "cop": "police officer",
+          "postwoman": "postman",
+          "mailman": "postman",
+          "postal worker": "postman",
+          "physio": "physiotherapist",
+          "coder": "programmer",
+          "psychiatrist": "psychologist"
+        }
+      },
+      {
+        "q": "Something you say when you're surprised",
+        "mode": "crowd",
+        "a": "oh my god 35, wow 20, what 10, no way 8, omg 4, oh 3, really 3, whoa 3, wait what, are you serious, holy cow, shut up, seriously, oh my gosh, yikes, damn, jeez, crikey, blimey, wtf, get out, goodness, oh snap, are you kidding",
+        "alias": {
+          "oh my gosh": "oh my gosh",
+          "omfg": "omg",
+          "oh my days": "oh my god",
+          "no wayy": "no way",
+          "woah": "whoa",
+          "shut up": "shut up",
+          "you serious": "are you serious"
+        }
+      },
+      {
+        "q": "A famous painting or painter",
+        "mode": "rare",
+        "a": "mona lisa 25, van gogh 15, picasso 12, starry night 8, da vinci 8, monet 5, the scream 5, michelangelo 4, frida kahlo 3, rembrandt 3, banksy 3, andy warhol 3, dali 3, the last supper, girl with a pearl earring, the birth of venus, sunflowers, water lilies, guernica, american gothic, the persistence of memory, bob ross, raphael, vermeer, munch, matisse, klimt, the kiss, pollock, botticelli",
+        "alias": {
+          "vincent van gogh": "van gogh",
+          "leonardo da vinci": "da vinci",
+          "leonardo": "da vinci",
+          "the starry night": "starry night",
+          "scream": "the scream",
+          "frida": "frida kahlo",
+          "warhol": "andy warhol",
+          "salvador dali": "dali",
+          "last supper": "the last supper",
+          "birth of venus": "the birth of venus"
+        }
+      },
+      {
+        "q": "Something you plug in",
+        "mode": "crowd",
+        "a": "phone charger 25, tv 12, laptop 10, kettle 8, lamp 6, toaster 6, hairdryer 5, phone 5, microwave, fridge, vacuum, straighteners, computer, fan, heater, iron, blender, speaker, game console, headphones, router, washing machine, fairy lights, air fryer",
+        "alias": {
+          "charger": "phone charger",
+          "television": "tv",
+          "hair dryer": "hairdryer",
+          "vacuum cleaner": "vacuum",
+          "hoover": "vacuum",
+          "xbox": "game console",
+          "playstation": "game console",
+          "console": "game console",
+          "christmas lights": "fairy lights"
+        }
+      }
+    ],
+    [
+      {
+        "q": "A 90s or 2000s toy",
+        "mode": "crowd",
+        "a": "tamagotchi 25, furby 20, beyblade 8, yo yo 6, pokemon cards 6, polly pocket 5, game boy 5, tech deck 3, bratz 3, barbie 3, lego, nerf gun, bop it, hit clips, littlest pet shop, slinky, rubiks cube, scooter, heelys, bey blade, power rangers, beanie babies, pogs, zhu zhu pets, diabolo, skip it, magna doodle, sea monkeys",
+        "alias": {
+          "tamagochi": "tamagotchi",
+          "furbie": "furby",
+          "gameboy": "game boy",
+          "yoyo": "yo yo",
+          "nerf": "nerf gun",
+          "pokemon": "pokemon cards",
+          "beanie baby": "beanie babies",
+          "rubix cube": "rubiks cube",
+          "beyblades": "beyblade"
+        }
+      },
+      {
+        "q": "A fruit starting with P",
+        "mode": "rare",
+        "a": "pear 25, peach 20, pineapple 18, plum 10, papaya 6, pomegranate 6, passion fruit 4, persimmon 2, plantain 2, pomelo, prickly pear, pawpaw, physalis, prune, pumpkin, pitaya, pluot, pepino",
+        "alias": {
+          "passionfruit": "passion fruit",
+          "dragon fruit": "pitaya"
+        }
+      },
+      {
+        "q": "Something from the 2000s that's gone now",
+        "mode": "rare",
+        "a": "myspace 20, flip phone 10, dvd 8, blockbuster 8, ipod 8, msn 6, limewire 5, blackberry 5, vine 4, bebo, walkman, cds, tamagotchi, polaroid, dial up, fax machine, pagers, club penguin, nokia, palm pilot, video tapes, landline, myspace top eight, aim, napster, flash games, windows xp, razr",
+        "alias": {
+          "msn messenger": "msn",
+          "dvds": "dvd",
+          "flip phones": "flip phone",
+          "cd": "cds",
+          "vhs": "video tapes",
+          "dial up internet": "dial up",
+          "motorola razr": "razr",
+          "aol": "aim"
+        }
+      },
+      {
+        "q": "A famous duo",
+        "mode": "crowd",
+        "a": "tom and jerry 15, batman and robin 15, sherlock and watson 6, romeo and juliet 8, bonnie and clyde 6, mario and luigi 5, ant and dec 5, simon and garfunkel 3, spongebob and patrick 4, timon and pumbaa 3, ben and jerry, laurel and hardy, woody and buzz, beyonce and jay z, kim and kanye, salt and pepper, phineas and ferb, rick and morty, shrek and donkey, key and peele, daft punk, the white stripes, frodo and sam, peanut butter and jelly, thelma and louise",
+        "alias": {
+          "batman robin": "batman and robin",
+          "tom jerry": "tom and jerry",
+          "sherlock holmes and watson": "sherlock and watson",
+          "holmes and watson": "sherlock and watson",
+          "pb and j": "peanut butter and jelly",
+          "spongebob patrick": "spongebob and patrick"
+        }
+      },
+      {
+        "q": "A word that rhymes with cat",
+        "mode": "rare",
+        "a": "hat 25, bat 20, mat 15, rat 12, sat 8, fat 6, pat 5, that 4, flat, chat, brat, splat, spat, gnat, vat, tat, format, acrobat, combat, thermostat, diplomat, habitat, aristocrat, doormat, laundromat, cravat, chitchat, at, scat, drat",
+        "alias": {}
+      }
+    ],
+    [
+      {
+        "q": "A sport played with a ball",
+        "mode": "crowd",
+        "a": "football 35, basketball 20, tennis 10, soccer 10, baseball 6, golf 4, volleyball 4, rugby 4, cricket 3, hockey, table tennis, netball, bowling, handball, squash, badminton, water polo, dodgeball, lacrosse, polo, snooker, pool, softball, american football, kickball, pickleball",
+        "alias": {
+          "ping pong": "table tennis",
+          "shuttlecock": "badminton"
+        }
+      },
+      {
+        "q": "A city starting with M",
+        "mode": "rare",
+        "a": "miami 18, madrid 15, manchester 12, milan 8, moscow 8, melbourne 8, mumbai 6, mexico city 6, montreal 4, munich 4, marseille 3, manila 3, memphis 3, minneapolis, monaco, monte carlo, malaga, mecca, medina, mombasa, montevideo, marrakech, minsk, manhattan, memphis, mykonos, mandalay, medellin, maputo, monterrey",
+        "alias": {
+          "bombay": "mumbai",
+          "marrakesh": "marrakech",
+          "munchen": "munich"
+        }
+      },
+      {
+        "q": "Something people are scared of",
+        "mode": "crowd",
+        "a": "spiders 30, heights 15, snakes 10, the dark 10, clowns 6, death 4, sharks 3, public speaking 3, needles 3, ghosts 2, flying, deep water, being alone, bees, rats, failure, small spaces, dentist, dogs, thunder, the ocean, commitment, spiders, zombies, dolls, the future",
+        "alias": {
+          "spider": "spiders",
+          "snake": "snakes",
+          "dark": "the dark",
+          "clown": "clowns",
+          "shark": "sharks",
+          "needle": "needles",
+          "ghost": "ghosts",
+          "injections": "needles",
+          "ocean": "the ocean",
+          "claustrophobia": "small spaces",
+          "dying": "death"
+        }
+      },
+      {
+        "q": "Something small and also fast",
+        "mode": "rare",
+        "a": "mouse 20, hummingbird 10, bullet 10, fly 8, rabbit 5, squirrel 5, mosquito 4, cockroach 3, hamster 3, sonic, flea, bee, lizard, race car, rocket, drone, chihuahua, ant, gecko, roadrunner, spark, electron, light, go kart, motorbike, shrew, dragonfly",
+        "alias": {
+          "mice": "mouse",
+          "bunny": "rabbit",
+          "sonic the hedgehog": "sonic",
+          "racecar": "race car",
+          "gokart": "go kart"
+        }
+      },
+      {
+        "q": "A breakfast food",
+        "mode": "crowd",
+        "a": "eggs 25, pancakes 15, cereal 12, toast 10, bacon 8, waffles 5, oatmeal 4, croissant 3, yogurt 3, sausage 2, french toast, bagel, porridge, granola, avocado toast, hash browns, muffin, fruit, smoothie, beans, omelette, crumpets, english muffin, grits, burrito",
+        "alias": {
+          "egg": "eggs",
+          "scrambled eggs": "eggs",
+          "fried egg": "eggs",
+          "pancake": "pancakes",
+          "waffle": "waffles",
+          "oats": "oatmeal",
+          "yoghurt": "yogurt",
+          "full english": "bacon",
+          "baked beans": "beans",
+          "omelet": "omelette"
+        }
+      }
+    ],
+    [
+      {
+        "q": "Something white and in the kitchen",
+        "mode": "rare",
+        "a": "fridge 15, milk 15, plates 10, sugar 10, flour 8, salt 6, eggs 5, rice 5, microwave, sink, oven, kettle, mugs, bowls, tea towel, napkins, butter, cream, garlic, onion, cauliflower, marshmallows, yogurt, coconut, mayonnaise, tiles, dishwasher, paper towel",
+        "alias": {
+          "refrigerator": "fridge",
+          "plate": "plates",
+          "egg": "eggs",
+          "mug": "mugs",
+          "bowl": "bowls",
+          "mayo": "mayonnaise",
+          "marshmallow": "marshmallows"
+        }
+      },
+      {
+        "q": "A body part starting with E",
+        "mode": "rare",
+        "a": "eye 35, ear 30, elbow 20, eyebrow 6, eyelash 4, eyelid 3, esophagus 2, eardrum, enamel, epidermis, earlobe, eyeball, elbow pit",
+        "alias": {
+          "eyes": "eye",
+          "ears": "ear",
+          "oesophagus": "esophagus"
+        }
+      },
+      {
+        "q": "A reason to call in sick",
+        "mode": "crowd",
+        "a": "flu 25, cold 15, headache 10, food poisoning 8, fever 8, stomach bug 6, migraine 6, covid 5, sore throat 4, back pain 2, mental health day, hangover, toothache, broken leg, period pain, family emergency, sick kid, vomiting, chickenpox, doctor appointment, cough, pink eye",
+        "alias": {
+          "influenza": "flu",
+          "the flu": "flu",
+          "a cold": "cold",
+          "stomach ache": "stomach bug",
+          "tummy bug": "stomach bug",
+          "throwing up": "vomiting",
+          "sick": "vomiting"
+        }
+      },
+      {
+        "q": "Something at a birthday party",
+        "mode": "crowd",
+        "a": "cake 40, balloons 20, presents 10, candles 6, party hats 4, music 3, friends 3, games, pinata, party bags, streamers, banners, ice cream, birthday song, cards, confetti, clown, bouncy castle, magician, pizza, sweets, party poppers, decorations",
+        "alias": {
+          "balloon": "balloons",
+          "gifts": "presents",
+          "gift": "presents",
+          "present": "presents",
+          "candle": "candles",
+          "party hat": "party hats",
+          "happy birthday": "birthday song",
+          "card": "cards"
+        }
+      },
+      {
+        "q": "A word that comes before 'ball'",
+        "mode": "rare",
+        "a": "foot 25, basket 20, base 12, snow 10, volley 6, hand 4, eye 3, meat 3, net 3, dodge 3, soft, pin, gum, fire, cannon, golf, beach, disco, odd, screw, curve, fur, moth, hair, paint, cotton, crystal, butter, cheese, black, mothball",
+        "alias": {}
+      }
     ]
   ]
 }

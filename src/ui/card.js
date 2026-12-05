@@ -7,20 +7,23 @@ import { blendTiles } from '../screens/blend.js';
 import { dropTiles } from '../screens/drop.js';
 import { emojiLine } from '../screens/emoji.js';
 import { imposterLine } from '../screens/imposter.js';
+import { lastwordLine } from '../screens/lastword.js';
+import { warmerLine } from '../screens/warmer.js';
 
 // Finished games for today, as lines for the card and the text share. Add new games here.
 // Benched 2026-11-21 (Job): Rush and Ladder left the lineup for Imposter and Emoji Decode; their screens and old results stay.
+// Benched 2026-12-05 (Job): The Shot and Missing Link made way for Last Word and Warmer, same rule.
 export const LINEUP = [
-  { k: 'shot', name: 'The Shot', color: '#3F7FC4', emoji: '🎯',
-    big: r => r.ok ? `Got it in ${(r.ms / 1000).toFixed(1)}s` : 'Missed', small: r => `${r.pct}% got today’s shot` },
+  { k: 'lastword', name: 'Last Word', color: '#3F7FC4', emoji: '📝',
+    big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'imposter', name: 'Imposter', color: '#C2334F', emoji: '🕵️',
     big: r => `${r.score} of 5`, small: r => imposterLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'blend', name: 'Blend', color: '#CF4F7D', emoji: '🥤',
     big: r => `${r.score} of 500`, small: r => blendTiles(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'hilo', name: 'Drop', color: '#C99A1E', emoji: '💰',
     big: r => r.bust ? `Busted on call ${r.rights + 1}` : `Banked ${r.banked.toLocaleString()}`, small: r => dropTiles(r) },
-  { k: 'link', name: 'Missing Link', color: '#2C9A88', emoji: '🔗',
-    big: r => `${r.score} of 15`, small: r => `${r.solved} of 5 links` + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
+    big: r => r.solved ? `Got it in ${r.guesses}` : 'Gave up', small: r => warmerLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'emoji', name: 'Emoji Decode', color: '#E0602F', emoji: '😀',
     big: r => `${r.score} of 25`, small: r => emojiLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
 ];
@@ -45,10 +48,11 @@ const FONT = '"Pixelify Sans", system-ui, sans-serif';
 const TAG = {
   shot: r => r.ok ? `${(r.ms / 1000).toFixed(1)}s` : 'Missed', rush: r => `${r.points} pts`, blend: r => `${r.score} pts`,
   hilo: r => r.bust ? 'Bust' : `${r.banked}`, link: r => `${r.score}/15`, ladder: r => r.solved ? (r.steps === r.par ? 'On par' : `${r.steps} steps`) : 'Gave up',
+  lastword: r => `${r.score}/${r.of}`, warmer: r => r.solved ? `${r.guesses}` : 'X',
 };
 // Same art and rim centres as the home counter (src/screens/hub.js).
-const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6 };
-const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498 };
+const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, lastword: 1, warmer: 5 };
+const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, lastword: .498, warmer: .388 };
 const pic = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 
 // The share image: the café counter. Today's six mugs on the counter, full ones carry your score.

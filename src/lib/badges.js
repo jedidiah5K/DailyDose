@@ -3,7 +3,7 @@
 import { countStreak } from './store.js';
 import { icon } from '../ui/icons.js';
 
-const GAMES = ['shot', 'imposter', 'blend', 'hilo', 'link', 'emoji'];   // today's lineup (retired games keep their old badges)
+const GAMES = ['lastword', 'imposter', 'blend', 'hilo', 'warmer', 'emoji'];   // today's lineup (retired games keep their old badges)
 const any = (results, k, test) => Object.values(results[k] || {}).some(test);
 
 export const BADGES = [
@@ -20,6 +20,8 @@ export const BADGES = [
   { id: 'rarefinds', k: 'blend', name: 'Rare finds', how: 'Two rare finds in one Blend', test: r => any(r, 'blend', x => (x.gems || []).filter(Boolean).length >= 2) },
   { id: 'decoder', k: 'emoji', name: 'Decoder', how: 'All five Emoji Decodes in one night', test: r => any(r, 'emoji', x => x.solved === 5) },
   { id: 'unfooled', k: 'imposter', name: 'Nobody fooled you', how: 'Spot all five imposters', test: r => any(r, 'imposter', x => x.score === 5) },
+  { id: 'lastone', k: 'lastword', name: 'Every last one', how: 'Name every answer in all three Last Word lists', test: r => any(r, 'lastword', x => x.score === x.of) },
+  { id: 'mindreader', k: 'warmer', name: 'Mind reader', how: 'Find the Warmer word in 10 guesses or fewer', test: r => any(r, 'warmer', x => x.solved && x.guesses <= 10) },
   { id: 'shortest', k: 'ladder', name: 'Shortest way', how: 'Finish Ladder in par steps', test: r => any(r, 'ladder', x => x.solved && x.steps === x.par) },
 ];
 
@@ -39,7 +41,8 @@ export function earned(results) {
   const perNight = {};
   for (const k of GAMES) for (const d in results[k] || {}) perNight[d] = (perNight[d] || 0) + 1;
   const n = {
-    total: Object.values(perNight).reduce((a, b) => a + b, 0),
+    // every game ever finished counts, benched ones too, so the total never drops when the lineup changes
+    total: Object.values(results).reduce((a, r) => a + Object.keys(r || {}).length, 0),
     fullNights: Object.values(perNight).filter(c => c >= GAMES.length).length,
     best: bestStreak(results),
   };

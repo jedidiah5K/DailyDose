@@ -4,9 +4,9 @@ import { playingToday, hasAccount, getMe } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { tabBar, burst } from '../ui/shell.js';
 import { emojiLine } from './emoji.js';
-import { linkLine } from './link.js';
+import { warmerLine } from './warmer.js';
 import { blendLine } from './blend.js';
-import { shotLine } from './shot.js';
+import { lastwordLine } from './lastword.js';
 import { imposterLine } from './imposter.js';
 import { dropLine } from './drop.js';
 import { shareDose } from '../ui/card.js';
@@ -15,16 +15,17 @@ import { sb } from '../lib/cloud.js';
 
 // The lineup, in counter order. New games plug in here: a key, a screen in main.js, a result line, a mug.
 export const GAMES = [
-  { k: 'shot', name: 'The Shot', c: '#FFC93C', share: r => `🎯 ${shotLine(r)}` },
+  { k: 'lastword', name: 'Last Word', c: '#FFC93C', share: r => `📝 ${lastwordLine(r)}` },
   { k: 'imposter', name: 'Imposter', c: '#C2334F', share: r => `🕵️ ${imposterLine(r)}` },
   { k: 'blend', name: 'Blend', c: '#FF8A5B', share: r => `🥤 ${blendLine(r)}` },
   { k: 'hilo', name: 'Drop', c: '#1F9A5D', share: r => `💰 ${dropLine(r)}` },
-  { k: 'link', name: 'Missing Link', c: '#3D6FD9', share: r => `🔗 ${linkLine(r)}` },
+  { k: 'warmer', name: 'Warmer', c: '#3D6FD9', share: r => `🔥 ${warmerLine(r)}` },
   { k: 'emoji', name: 'Emoji Decode', c: '#E0602F', share: r => `😀 ${emojiLine(r)}` },
 ];
 // Each game's mug and coaster in the art sheet, and where its rim is centred (handles push the picture off-centre).
-const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, emoji: 13, imposter: 14 };   // full mug = art + 6
-const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, emoji: .498, imposter: .393 };
+// Last Word and Warmer borrow The Shot's and Missing Link's mugs until they get their own art.
+const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, emoji: 13, imposter: 14, lastword: 1, warmer: 5 };   // full mug = art + 6
+const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, emoji: .498, imposter: .393, lastword: .498, warmer: .388 };
 const SHOW_PLAYERS_FROM = 25;   // below this many players we keep quiet; "3 playing" reads like an empty room
 const A = '/art/home/';
 const esc = s => String(s).replace(/[<>&"]/g, c => `&#${c.charCodeAt(0)};`);
