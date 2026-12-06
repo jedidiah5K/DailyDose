@@ -36,7 +36,7 @@ export class Hub extends Screen {
       <section class="bh-stage">
         <h2 class="bh-hello">${hello}</h2>
         <div class="bh-shelf" aria-hidden="true">${GAMES.map(g => miniCup(g.isDone ? g.color : '#8A6040')).join('')}</div>
-        ${cup(next ? next.name : 'Daily Dose', !next, [firstName || 'Regular', esc(next ? next.name : 'All done')])}
+        ${cup(next ? next.name : 'Daily Dose', !next, [firstName || 'Guest', esc(next ? next.name : 'All done')])}
         <div class="bh-order">
           <p>${next ? esc(next.blurb) + '.' : `All five served. New games in <b data-cd>${countdown()}</b>`}</p>
           <button class="bh-pull" id="pull" type="button">${next ? (next.isStarted ? `Finish ${esc(next.name)}` : 'Pull the shot') : 'Share your dose'}</button>

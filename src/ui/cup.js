@@ -32,9 +32,9 @@ export const cup = (_label, full = false, note = null) => {
   <path d="M29 50H171L151 236Q101 240 51 236Z" fill="#ECDBC5"/>
   <path d="M29 50H84L92 237Q70 238 51 236Z" fill="#F5E9D9"/>
   <path d="M149 50H171L151 236Q141 237 132 237Z" fill="#CDB49C"/>
-  <path d="M34 90H167L159 174H42Z" fill="#7C5335"/>
-  <path d="M34 90H80L78 174H42Z" fill="#8A5E3E"/>
-  <path d="M146 90H167L159 174H138Z" fill="#623F27"/>
+  <path d="M33.7 90H166.7L157.7 174H43.7Z" fill="#7C5335"/>
+  <path d="M33.7 90H85.7L89.3 174H43.7Z" fill="#8A5E3E"/>
+  <path d="M145.4 90H166.7L157.7 174H137.7Z" fill="#623F27"/>
   ${words}
   </g>
 </svg>`;
@@ -54,7 +54,7 @@ export const miniCup = (sleeve) => `<svg viewBox="16 0 168 246" aria-hidden="tru
   <path d="M29 50H171L151 236Q101 240 51 236Z" fill="#ECDBC5"/>
   <path d="M29 50H84L92 237Q70 238 51 236Z" fill="#F5E9D9"/>
   <path d="M149 50H171L151 236Q141 237 132 237Z" fill="#CDB49C"/>
-  <path d="M34 90H167L159 174H42Z" fill="${sleeve}"/>
-  <path d="M34 90H80L78 174H42Z" fill="${sleeve}"/>
-  <path d="M146 90H167L159 174H138Z" fill="#000" opacity=".22"/>
+  <path d="M33.7 90H166.7L157.7 174H43.7Z" fill="${sleeve}"/>
+  <path d="M33.7 90H85.7L89.3 174H43.7Z" fill="${sleeve}"/>
+  <path d="M145.4 90H166.7L157.7 174H137.7Z" fill="#000" opacity=".22"/>
 </svg>`;
