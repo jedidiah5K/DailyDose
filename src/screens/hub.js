@@ -4,7 +4,7 @@ import { playingToday, hasAccount, getMe } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { tabBar, burst } from '../ui/shell.js';
 import { warmerLine } from './warmer.js';
-import { blendLine } from './blend.js';
+import { ladderLine } from './ladder.js';
 import { lastwordLine } from './lastword.js';
 import { bothLine } from './both.js';
 import { dropLine } from './drop.js';
@@ -16,7 +16,7 @@ import { sb } from '../lib/cloud.js';
 export const GAMES = [
   { k: 'lastword', name: 'Last Word', c: '#FFC93C', share: r => `📝 ${lastwordLine(r)}` },
   { k: 'both', name: 'Both', c: '#C2334F', share: r => `🤝 ${bothLine(r)}` },
-  { k: 'blend', name: 'Blend', c: '#FF8A5B', share: r => `🥤 ${blendLine(r)}` },
+  { k: 'ladder', name: 'Ladder', c: '#C9A46A', share: r => `🪜 ${ladderLine(r)}` },
   { k: 'hilo', name: 'Drop', c: '#1F9A5D', share: r => `💰 ${dropLine(r)}` },
   { k: 'warmer', name: 'Warmer', c: '#3D6FD9', share: r => `🔥 ${warmerLine(r)}` },
 ];

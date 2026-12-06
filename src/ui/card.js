@@ -3,7 +3,7 @@
 import { puzzleNo } from '../lib/day.js';
 import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
-import { blendTiles } from '../screens/blend.js';
+import { ladderLine } from '../screens/ladder.js';
 import { dropTiles } from '../screens/drop.js';
 import { bothLine } from '../screens/both.js';
 import { lastwordLine } from '../screens/lastword.js';
@@ -13,14 +13,14 @@ import { warmerLine } from '../screens/warmer.js';
 // Benched 2026-11-21 (Job): Rush and Ladder left the lineup for Imposter and Emoji Decode; their screens and old results stay.
 // Benched 2026-12-05 (Job): The Shot and Missing Link made way for Last Word and Warmer, same rule.
 // 2026-12-06 (Job): five games, not six; Emoji Decode benched with no replacement ("a 6th bad game ruins the vibes").
-// Benched 2026-12-06 (Job): Imposter (no multiple choice), replaced by Both.
+// Benched 2026-12-06 (Job): Imposter (no multiple choice), replaced by Both; then Blend, replaced by Ladder (back from the bench).
 export const LINEUP = [
   { k: 'lastword', name: 'Last Word', color: '#3F7FC4', emoji: '📝',
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'both', name: 'Both', color: '#C2334F', emoji: '🤝',
     big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
-  { k: 'blend', name: 'Blend', color: '#CF4F7D', emoji: '🥤',
-    big: r => `${r.score} of 500`, small: r => blendTiles(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'ladder', name: 'Ladder', color: '#7D5FC6', emoji: '🪜',
+    big: r => r.solved ? `${r.steps} steps` : 'Gave up', small: r => ladderLine(r) },
   { k: 'hilo', name: 'Drop', color: '#C99A1E', emoji: '💰',
     big: r => r.bust ? `Busted on call ${r.rights + 1}` : `Banked ${r.banked.toLocaleString()}`, small: r => dropTiles(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
@@ -47,11 +47,11 @@ const FONT = '"Pixelify Sans", system-ui, sans-serif';
 const TAG = {
   shot: r => r.ok ? `${(r.ms / 1000).toFixed(1)}s` : 'Missed', rush: r => `${r.points} pts`, blend: r => `${r.score} pts`,
   hilo: r => r.bust ? 'Bust' : `${r.banked}`, link: r => `${r.score}/15`, ladder: r => r.solved ? (r.steps === r.par ? 'On par' : `${r.steps} steps`) : 'Gave up',
-  lastword: r => `${r.score}/${r.of}`, warmer: r => r.solved ? `${r.guesses}` : 'X',
+  lastword: r => `${r.score}/${r.of}`, both: r => `${r.score}/15`, warmer: r => r.solved ? `${r.guesses}` : 'X',
 };
 // Same art and rim centres as the home counter (src/screens/hub.js).
-const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, lastword: 1, warmer: 5 };
-const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, lastword: .498, warmer: .388 };
+const ART = { shot: 1, blend: 2, rush: 3, hilo: 4, link: 5, ladder: 6, lastword: 1, warmer: 5, both: 14 };
+const RIM = { shot: .498, blend: .447, rush: .393, hilo: .393, link: .388, ladder: .498, lastword: .498, warmer: .388, both: .393 };
 const pic = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 
 // The share image: the café counter. Today's five mugs on the counter, full ones carry your score.

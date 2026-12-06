@@ -1,11 +1,17 @@
 // Local-first state, saved on the phone. Finished games also live on the server and are merged back in
 // (mergeResults), so a signed-in player sees the same history on every phone.
-import { dayKey, prevKey } from './day.js';
+import { dayKey, prevKey, LAUNCH } from './day.js';
 
 const KEY = 'dose:v1';
 const blank = () => ({ settings: { sounds: true, haptics: true }, results: {}, progress: {} });
 export const state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch (e) { return blank(); } })();
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+// The Day 1 restart wiped the server's plays: once per phone, drop games saved before it and the badges they earned.
+if (state.since !== LAUNCH) {
+  for (const g of Object.values(state.results)) for (const d of Object.keys(g)) if (d < LAUNCH) delete g[d];
+  for (const [k, p] of Object.entries(state.progress)) if (!(p?.day >= LAUNCH)) delete state.progress[k];
+  delete state.badges; state.since = LAUNCH; save();
+}
 
 // results[game][day] = finished result; progress[game] = today's board (kept after finishing, to show it again).
 export const resultFor = (game, day = dayKey()) => state.results[game]?.[day];

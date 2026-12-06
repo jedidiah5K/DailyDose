@@ -1,6 +1,8 @@
 // The edition follows the player's local midnight: Australia gets a new paper at 12am there,
 // California at 12am there. Puzzle #1 is launch day in that local calendar.
-const LAUNCH_Y = 2026, LAUNCH_M = 9, LAUNCH_D = 25; // 25 Oct 2026
+// Day 1 of Daily Dose (Job restarted it 2026-12-06; the beta began 25 Oct). Plays before this were wiped.
+export const LAUNCH = '2026-12-06';
+const [LAUNCH_Y, LAUNCH_M, LAUNCH_D] = [2026, 11, 6];
 const DAY = 86400000;
 
 const localYmd = t => {
