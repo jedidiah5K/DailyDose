@@ -589,6 +589,9 @@ body { font-weight: 500; }
       linear-gradient(90deg, #162C25 2px, transparent 2px) 0 0 / 2.8rem 2.8rem,
       linear-gradient(90deg, #162C25 2px, transparent 2px) 1.4rem 1.4rem / 2.8rem 2.8rem, #1D3730; }
   .game .h-bottom { padding-top: 4.6rem; }
+  /* the counter belongs to the content, not the window (deslop A3): the paint scrolls with the page and the screen keeps
+     the counter's height free at the bottom, so the main button always lands above the counter, on every game and size */
+  .screen.game:has(.h-bottom) { background-attachment: local; padding-bottom: calc(9.6rem + env(safe-area-inset-bottom)); }
 }
 .game .back, .game .gm-help, .game .gm-right .eyebrow { background: rgba(0, 0, 0, .3); }
 

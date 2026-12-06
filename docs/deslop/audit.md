@@ -51,7 +51,7 @@ The first-visit screenshots each made one new anonymous guest in Supabase (two i
 | # | Where | Problem | Fix | Shot |
 |---|---|---|---|---|
 | A1 | `src/styles.css:229`, `src/ui/espresso.css:22` (About pop-up) | On phones the ✕ close button sits on top of the title ("Five games a day"). | Give the pop-up title right padding the width of the ✕ (`padding-right: 2.8rem`) on every `.ht-in h2`. | `02-about-modal-375` |
-| A2 | `src/styles.css:67` (tab bar) | The floating tab bar covers the last thing on the page: the 5th receipt on phone home, the badges on desktop You, and "Your name / Save" on desktop Friends. | Reserve the tab bar's real height below content on every tabbed screen at every width (one `--tabs-h` value used in both). | `01-home-first-visit-375`, `04-you-guest-1280`, `05-friends-empty-1280` |
+| A2 | `src/styles.css:67` (tab bar) | **False alarm (checked in batch 1).** Full-page screenshots draw the floating tab bar over the bottom. Scrolled to the real bottom, every screen already clears it (measured at 375 and 1280). | No change. | n/a |
 | A3 | `src/ui/espresso.css:575-591` (counter band on game screens) | At 1280×800, Ladder's Start is below the fold. On Both and Warmer it straddles the counter edge. | Pin the main button area to the same spot on every game (just under the receipt, above the counter), and let the receipt scroll if it's tall. | `06-ladder-intro-1280`, `06-both-intro-1280` |
 
 ### (b) Looks or reads AI-made
@@ -101,7 +101,7 @@ Verdicts become final in Phase 2 (fixed / fine as is / needs your call).
 | Home | Cup with name + hovered game | fix B13 |
 | Home | Friends row ("X has played 3 of 5") | fine |
 | Home | Footer countdown | fine |
-| Tab bar | Today / Friends / You | fix A2 |
+| Tab bar | Today / Friends / You | fine (A2 was a false alarm) |
 | About pop-up | ✕ | fix A1 |
 | About pop-up | Sign up / log in links | fine |
 | About pop-up | Sound: on/off | fix B4 |

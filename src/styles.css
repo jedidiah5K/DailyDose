@@ -228,7 +228,7 @@ p { margin: 0; }
 .ht-in { position: relative; display: grid; gap: .9rem; padding: 1.5rem 1.4rem 1.4rem; }
 .ht-x { position: absolute; right: .5rem; top: .5rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; color: var(--ink); }
 .ht-in .eyebrow { font-size: .85rem; }
-.ht-in h2 { font-size: 2.2rem; }
+.ht-in h2 { font-size: 2.2rem; padding-right: 2.8rem; }   /* clear of the ✕ (deslop A1) */
 .ht-in ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; color: var(--ink-2); font-size: .95rem; line-height: 1.4; }
 .ht-in li::marker { font-weight: 700; color: var(--ink); }
 .ht-foot { font-size: .8rem; color: var(--muted); }
