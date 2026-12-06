@@ -74,6 +74,7 @@ export class FriendsScreen extends Screen {
   let gone = false, me = null, list = [];
   app.innerHTML = `<main class="screen game friends has-tabs">
     ${pageHeader('Friends')}
+    <div class="paper-sheet">
     <section id="name" hidden></section>
     <section class="fr-me">
       <p class="eyebrow">Your friend code</p>
@@ -86,6 +87,7 @@ export class FriendsScreen extends Screen {
       <p class="err" id="msg" role="status"></p>
     </form>
     <section class="fr-sec"><p class="eyebrow" id="count">Today</p><ol class="fr-list" id="list"><li class="fr-skel"></li><li class="fr-skel"></li></ol></section>
+    </div>
     ${tabBar('friends')}
   </main>`;
   const $ = s => app.querySelector(s);

@@ -39,6 +39,7 @@ export class YouScreen extends Screen {
   let gone = false, who = { name: null, friends: null };
 
   app.innerHTML = `<main class="screen game you has-tabs">
+    <div class="paper-sheet">
     <section class="you-head">
       <h1 class="display" id="who">You</h1>
       <button class="link-quiet" id="rename" type="button">Add your name</button>
@@ -49,6 +50,7 @@ export class YouScreen extends Screen {
     <a class="you-friends" href="#friends"><span>Friends</span><span class="mono" id="fcount"></span><span aria-hidden="true">›</span></a>
     <section class="you-sec"><p class="eyebrow" id="bcount">Badges</p><ul class="badges" id="badges"></ul></section>
     <section class="you-sec"><p class="eyebrow">Your games</p><ol class="you-stats" id="stats"></ol></section>
+    </div>
     ${tabBar('me')}
   </main>`;
   const $ = s => app.querySelector(s);

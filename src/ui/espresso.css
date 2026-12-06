@@ -764,3 +764,38 @@ body { font-weight: 500; }
 .game .ld-tools .hint-btn, .game .ld-tools .link-quiet { color: rgba(242, 230, 216, .8); }
 .game .ld-tools { justify-content: center; gap: 1.4rem; } .game .ld-tools .link-quiet { flex-basis: auto; }
 .game .ld-rung span.new.hit { background: none; color: #9FE3B2; }
+
+/* Friends and You on one receipt each (Job, 2026-12-06: "1 receipt background for this entire thing"; You "sectioned out").
+   One sheet of paper with tape at the top and a torn bottom; inside it everything turns to dark ink, and on You
+   each part is split from the next by a dashed tear line. */
+.game .paper-sheet { --z: .4rem; --cream: #2B1B12; --muted: #7D6553; --line: #CDBFAE; position: relative; margin-top: 1.2rem;
+  padding: 1.8rem 1.4rem calc(1.6rem + var(--z)); background: #FBF8F2; color: #2B1B12; filter: drop-shadow(.25rem .4rem .35rem rgba(0, 0, 0, .35));
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat;
+          mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat; }
+.game .paper-sheet::before { content: ''; position: absolute; left: 50%; top: 0; translate: -50% 0; width: 3rem; height: .8rem; background: var(--gold, #E3A857); }
+.game .paper-sheet :is(p, label, .eyebrow, .muted, span, dt, dd, h1, h2, b, a, .link-quiet, .fr-code) { color: inherit; }
+.game .paper-sheet :is(.eyebrow, .muted, label, .b-how, .you-big span, .you-sec .you-stats .mono, .you-sec .you-stats dt) { color: #7D6553 !important; }
+.game .paper-sheet input { background: #F1E6D6 !important; color: #2B1B12 !important; box-shadow: none !important; border: 2px solid #D9CBB8 !important; }
+.game .paper-sheet .link-quiet, .game .paper-sheet a.link-quiet { color: #2B1B12 !important; }
+.game .paper-sheet .fr-list > li, .game .paper-sheet .fr-list > .fr-empty { color: #2B1B12 !important; border-color: var(--line) !important; }
+/* You: sections split by dashed tear lines */
+.screen.game.you .paper-sheet :is(.you-big, .you-sec, .you-friends) { color: #2B1B12; border-top: 2px dashed var(--line) !important; }
+.game.you .paper-sheet .you-big b, .game.you .paper-sheet .you-stats .ys-name, .game.you .paper-sheet .badges { color: #2B1B12 !important; }
+
+.game.you .paper-sheet .badges .bdg { border-color: #CDBFAE !important; color: #B3A491 !important; }
+.game.you .paper-sheet .badges .bdg.on { --ink: #C25A1C; border-color: #C25A1C !important; color: #C25A1C !important; background: rgba(194, 90, 28, .08) !important;
+  box-shadow: inset 0 0 0 3px #FBF8F2, inset 0 0 0 5px #C25A1C !important; }
+
+.game .paper-sheet .btn { color: #FBF8F2 !important; }
+.game .paper-sheet #share { color: #2B1B12 !important; }
+.game .paper-sheet .fr-list, .game .paper-sheet .fr-list > li { background: none !important; box-shadow: none !important; }
+.game .paper-sheet .fr-code { font-size: clamp(1.6rem, 9vw, 2.6rem); white-space: nowrap; }
+.game .paper-sheet :is(.b-name, .you-big span, .eyebrow, .muted, .b-how) { opacity: 1 !important; }
+.game .paper-sheet { border: 0; border-radius: 0; }
+.screen.game .paper-sheet :is(.you-big, .you-sec, .you-friends) { --muted: #7D6553; --line: #CDBFAE; --cream: #2B1B12; }
+.game .paper-sheet .fr-sec { background: none !important; box-shadow: none !important; padding-inline: 0; }
+.game .paper-sheet .fr-sec, .game .paper-sheet .fr-empty { color: #2B1B12 !important; }
+.game.friends .paper-sheet { display: flex; flex-direction: column; gap: 1.2rem; }
+.game.friends .paper-sheet > * { margin: 0; }
+.game.friends .paper-sheet #name { order: 9; padding-top: 1.2rem; border-top: 2px dashed #CDBFAE; }
+.game .paper-sheet .fr-sec, .game .paper-sheet .fr-empty, .game .paper-sheet .fr-list { border: 0 !important; outline: 0; padding-inline: 0 !important; }
