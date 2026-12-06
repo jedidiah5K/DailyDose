@@ -690,3 +690,30 @@ body { font-weight: 500; }
 .game.you .badges .bdg.on { --ink: var(--gold); border-color: var(--gold) !important; color: var(--gold); background: rgba(227, 168, 87, .1);
   box-shadow: inset 0 0 0 3px #1D3730, inset 0 0 0 5px var(--gold); -webkit-mask: none; mask: none; }
 .game.you .you-friends { border-bottom: 0; }
+
+/* Worked example on the start card (src/ui/examples.js): a small board on the receipt, rows arriving one by one */
+.game .ex { width: 100%; display: grid; gap: .6rem; margin: .4rem 0 .2rem; padding: .9rem; border-radius: 12px; background: #F1E6D6; text-align: left; color: var(--esp); }
+.game .ex-q { margin: 0; display: flex; justify-content: space-between; gap: .5rem; font: 600 1rem/1.25 var(--read); }
+.game .ex-q span { color: #7D5C40; font-weight: 500; font-size: .85rem; } .game .ex-q b { color: var(--c); }
+.game .ex-note { margin: 0; font-size: .85rem; line-height: 1.35; color: #7D5C40 !important; }
+.game .ex ul, .game .ex ol { list-style: none; margin: 0; padding: 0; }
+.game .ex li { animation: ex-in .25s ease-out both; animation-delay: calc(.3s + var(--i) * .45s); }
+@keyframes ex-in { from { opacity: 0; translate: 0 .4rem; } }
+.game .ex-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.game .ex-chips li { padding: .3rem .7rem; border-radius: 999px; background: #FFFDF8; font-weight: 600; }
+.game .ex-chips li.x { background: none; color: var(--bad); text-decoration: line-through; box-shadow: inset 0 0 0 2px var(--bad); }
+.game .ex-pts { display: grid; gap: .35rem; }
+.game .ex-pts li { display: flex; justify-content: space-between; padding: .35rem .7rem; border-radius: 8px; background: #FFFDF8; font-weight: 600; }
+.game .ex-pts em { font-style: normal; color: var(--c); font-weight: 700; }
+.game .ex-ladder { display: grid; justify-items: center; gap: .3rem; }
+.game .ex-ladder li { display: flex; gap: .25rem; }
+.game .ex-ladder b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; background: #FFFDF8; font-weight: 700; }
+.game .ex-ladder b.n { background: var(--gold); }
+.game .ex-heat { display: grid; gap: .35rem; }
+.game .ex-heat li { display: grid; grid-template-columns: 4.2rem 1fr 3rem; align-items: center; gap: .6rem; font-weight: 600; }
+.game .ex-heat i { height: .55rem; border-radius: 99px; background: #E4D5C1; position: relative; overflow: hidden; }
+.game .ex-heat i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: #8FB3D9; }
+.game .ex-heat .warm i::after { background: #E3A857; } .game .ex-heat .hot i::after { background: #E2603A; } .game .ex-heat .hit i::after { background: #C2334F; }
+.game .ex-heat em { font-style: normal; text-align: right; color: #7D5C40; } .game .ex-heat .hit { color: #C2334F; } .game .ex-heat .hit em { color: #C2334F; }
+@media (prefers-reduced-motion: reduce) { .game .ex li { animation: none; } }
+.game .ex-both .ex-q { display: block; }

@@ -1,5 +1,6 @@
 import { Game } from '../core/Game.js';
 import { cup } from '../ui/cup.js';
+import { example } from '../ui/examples.js';
 import { dayKey, countdown } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -26,8 +27,8 @@ export class LastWord extends Game {
     ${gameHeader('lastword', 'Last Word', '<span class="eyebrow mono" id="left"></span>')}
     <div class="g-play"><section id="body" class="em-body">
       <div class="h-intro g-intro rise">
-        ${cup('Last Word')}
         <h2 class="display">Name them <em>all</em></h2>
+        ${example('lastword')}
         <p>Three lists tonight, like “the planets”. Keep naming them. One wrong answer ends the list, so think before you type.</p>
       </div>
       <div class="h-bottom"><button class="btn wide" id="begin">Start</button></div>

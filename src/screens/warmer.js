@@ -1,5 +1,6 @@
 import { Game } from '../core/Game.js';
 import { cup } from '../ui/cup.js';
+import { example } from '../ui/examples.js';
 import { dayKey, countdown } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -28,8 +29,8 @@ export class Warmer extends Game {
     ${gameHeader('warmer', 'Warmer', '<span class="eyebrow mono" id="left"></span>')}
     <div class="g-play"><section id="body" class="em-body">
       <div class="h-intro g-intro rise">
-        ${cup('Warmer')}
         <h2 class="display">Get <em>warmer</em></h2>
+        ${example('warmer')}
         <p>There’s one secret word. Guess any word and see how close it is in meaning: #1 is the word itself. Follow the heat.</p>
       </div>
       <div class="h-bottom"><button class="btn wide" id="begin">Start</button></div>

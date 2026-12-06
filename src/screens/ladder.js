@@ -1,5 +1,6 @@
 import { Game } from '../core/Game.js';
 import { cup } from '../ui/cup.js';
+import { example } from '../ui/examples.js';
 import { dayKey, countdown, clock } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -26,8 +27,8 @@ export class Ladder extends Game {
     ${gameHeader('ladder', 'Ladder', '<span class="eyebrow mono" id="steps"></span>')}
     <div class="g-play"><section id="body" class="ld-body">
       <div class="h-intro g-intro rise">
-        ${cup('Ladder')}
         <h2 class="display">One letter <br>at a <em>time</em></h2>
+        ${example('ladder')}
         <p>Turn the top word into the bottom word. Change one letter per step, and every step has to be a real word. Fewest steps wins.</p>
       </div>
       <div class="h-bottom"><button class="btn wide" id="begin">Start</button></div>
