@@ -108,13 +108,13 @@ html, body { background: #2B1B12; }
   /* (Job, 2026-12-06, from his picture) the wall only takes the height it needs, the greeting sits right under the logo,
      and the floor below holds the tickets; no tall empty wall on laptops or phones on their side */
   .bh-in { max-width: 64rem; padding: 0 2.5rem; }
-  .bh-scene { flex: none; }
-  .bh-stage { margin-top: 0; }
+  .bh-scene { flex: 1 0 auto; }   /* spare height goes to the wall, split above and below the stage, not dumped on the floor */
+  .bh-stage { margin-block: auto 0; padding-top: 1rem; }
   .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
   .bh-mark { font-size: 1.35rem; }
-  .bh-stage { grid-template-columns: 1fr 15rem; column-gap: 3rem; }
+  .bh-stage { grid-template-columns: 1fr clamp(15rem, 30vh, 26rem); column-gap: 3rem; }
   .bh-top { margin-bottom: 1.5rem; }
-  .bh-hello { font-size: clamp(3rem, 5vw, 4.2rem); margin-top: .5rem; }
+  .bh-hello { font-size: clamp(3rem, min(5.5vw, 8vh), 6rem); margin-top: .5rem; }
   .bh-shelf { width: fit-content; gap: .9rem; height: 2.6rem; padding-right: 2rem; }
   .bh-shelf svg { width: 1.5rem; }
   .bh-order p { font-size: 1.05rem; max-width: none; }
