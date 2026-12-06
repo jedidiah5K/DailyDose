@@ -1,6 +1,6 @@
 // Local-first state, saved on the phone. Finished games also live on the server and are merged back in
 // (mergeResults), so a signed-in player sees the same history on every phone.
-import { dayKey, prevKey } from './day.js';
+import { dayKey, prevKey, LAUNCH } from './day.js';
 
 const blank = () => ({ settings: { sounds: true, haptics: true }, results: {}, progress: {} });
 const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
@@ -12,6 +12,13 @@ export class Store {
   constructor(key) {
     this.#key = key;
     try { this.#data = { ...blank(), ...JSON.parse(localStorage.getItem(key)) }; } catch (e) { this.#data = blank(); }
+    // The Day 1 restart (2026-12-06) wiped the server's plays: once per phone, drop games saved before it and the badges they earned.
+    const d = this.#data;
+    if (d.since !== LAUNCH) {
+      for (const g of Object.values(d.results)) for (const k of Object.keys(g)) if (k < LAUNCH) delete g[k];
+      for (const [k, p] of Object.entries(d.progress)) if (!(p?.day >= LAUNCH)) delete d.progress[k];
+      delete d.badges; d.since = LAUNCH; this.save();
+    }
   }
 
   // The live state object (settings, results, progress). Change it, then call save().

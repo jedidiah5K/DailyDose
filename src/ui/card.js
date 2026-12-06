@@ -3,7 +3,7 @@
 import { puzzleNo } from '../lib/day.js';
 import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
-import { blendTiles } from '../screens/blend.js';
+import { ladderLine } from '../screens/ladder.js';
 import { dropTiles } from '../screens/drop.js';
 import { bothLine } from '../screens/both.js';
 import { lastwordLine } from '../screens/lastword.js';
@@ -17,8 +17,8 @@ export const LINEUP = [
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'both', name: 'Both', color: '#C2334F', emoji: '🤝',
     big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
-  { k: 'blend', name: 'Blend', color: '#CF4F7D', emoji: '🥤',
-    big: r => `${r.score} of 500`, small: r => blendTiles(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'ladder', name: 'Ladder', color: '#C9A46A', emoji: '🪜',
+    big: r => r.solved ? `${r.steps} steps` : 'Gave up', small: r => ladderLine(r) },
   { k: 'hilo', name: 'Drop', color: '#C99A1E', emoji: '💰',
     big: r => r.bust ? `Busted on call ${r.rights + 1}` : `Banked ${r.banked.toLocaleString()}`, small: r => dropTiles(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',

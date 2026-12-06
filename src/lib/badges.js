@@ -3,7 +3,7 @@
 import { countStreak } from './store.js';
 import { icon } from '../ui/icons.js';
 
-const GAMES = ['lastword', 'both', 'blend', 'hilo', 'warmer'];   // today's lineup (retired games keep their old badges)
+const GAMES = ['lastword', 'both', 'ladder', 'hilo', 'warmer'];   // today's lineup (retired games keep their old badges)
 const any = (results, k, test) => Object.values(results[k] || {}).some(test);
 
 export const BADGES = [
