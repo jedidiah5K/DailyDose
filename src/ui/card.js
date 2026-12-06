@@ -4,7 +4,6 @@ import { puzzleNo } from '../lib/day.js';
 import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
 import { ladderLine } from '../screens/ladder.js';
-import { dropTiles } from '../screens/drop.js';
 import { bothLine } from '../screens/both.js';
 import { lastwordLine } from '../screens/lastword.js';
 import { warmerLine } from '../screens/warmer.js';
@@ -19,8 +18,6 @@ export const LINEUP = [
     big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'ladder', name: 'Ladder', color: '#C9A46A', emoji: '🪜',
     big: r => r.solved ? `${r.steps} steps` : 'Gave up', small: r => ladderLine(r) },
-  { k: 'hilo', name: 'Drop', color: '#C99A1E', emoji: '💰',
-    big: r => r.bust ? `Busted on call ${r.rights + 1}` : `Banked ${r.banked.toLocaleString()}`, small: r => dropTiles(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
     big: r => r.solved ? `Got it in ${r.guesses}` : 'Gave up', small: r => warmerLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
 ];
@@ -30,7 +27,7 @@ export const doneTonight = () => LINEUP.filter(g => resultFor(g.k)).map(g => ({ 
 export const nextUp = k => { const i = LINEUP.findIndex(g => g.k === k); return [...LINEUP.slice(i + 1), ...LINEUP.slice(0, i)].find(g => !resultFor(g.k)) || null; };
 
 // Every result screen ends the same way: the next shot is the main button while games are left;
-// once all five are done, sharing the whole dose is. (#share and #all are wired by each game.)
+// once all four are done, sharing the whole dose is. (#share and #all are wired by each game.)
 export function resultButtons(k) {
   const n = nextUp(k), name = LINEUP.find(g => g.k === k).name;
   return n ? `<a class="btn wide" href="#${n.k}">Next: ${n.name}</a>
@@ -43,7 +40,7 @@ const SITE = 'daily-dose-azure.vercel.app';   // the game's address, printed on 
 const TITLE = '"Fredoka", system-ui, sans-serif', READ = TITLE;
 const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
-// The share image: the espresso bar. Your night in big type, the cup, and today's five tickets with your
+// The share image: the espresso bar. Your night in big type, the cup, and today's four tickets with your
 // scores stamped on them. only: a game key to share just that game (one big ticket); leave it out for the whole dose.
 export async function drawCard(format = 'story', only) {
   const S = 3, W = 360 * S, H = 640 * S;   // drawn on a 360x640 grid, three times over

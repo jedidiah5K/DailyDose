@@ -101,7 +101,7 @@ html, body { background: #2B1B12; }
 @media (prefers-reduced-motion: reduce) { .cup .steam { animation: none !important; opacity: .35; } .tk, .bh-pull { transition: none; } }
 
 /* wide screens (tablet on its side, laptop, desktop): the bar runs the full width, the cup grows,
-   and all five tickets hang in one row under the counter */
+   and all four tickets hang in one row under the counter */
 @media (min-width: 52rem) {
   .bh-in { max-width: 60rem; padding: 0 2.5rem; }
   .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
