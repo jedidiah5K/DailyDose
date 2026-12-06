@@ -815,9 +815,10 @@ body { font-weight: 500; }
 }
 
 /* headline font picker on You: each choice written in its own font, the current one gold */
-/* all text bold (Job, 2026-12-06). Young Serif has one weight, so the browser thickens it */
+/* Young Serif has one weight: titles and buttons get a light browser bold, reading text stays regular
+   (Job, 2026-12-06: all-bold looked squashed) */
 html { font-synthesis: weight; }
-body, .screen, .screen.game { font-weight: 700; }
+body, .screen, .screen.game { font-weight: 400; }
 .game .you-font { margin-top: 1.8rem; }
 .game .you-font .eyebrow { color: #C9D6CF; }
 .game .you-fonts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }

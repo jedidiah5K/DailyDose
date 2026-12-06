@@ -14,6 +14,8 @@ import { gameHeader, wireHelp, burst, esc } from '../ui/shell.js';
 // Bands match the server's share counts (dose_warmer_guess): hot <= 20, warm <= 100, cool <= 500.
 const band = r => r === 1 ? 'hot' : r <= 20 ? 'hot' : r <= 100 ? 'warm' : r <= 500 ? 'cool' : 'cold';
 const WORDS = { hot: 'Hot!', warm: 'Warm', cool: 'Cool', cold: 'Cold' };
+// a new best guess: still cold reads as "but", anything warmer as good news
+const closer = b => ({ hot: 'Hot! Your closest yet.', warm: 'Warm. Your closest yet.', cool: 'Cool, but your closest yet.', cold: 'Cold, but your closest yet.' })[b];
 export const warmerLine = r => [r.solved ? `✅${r.guesses}` : '❌', r.hot && `🔥${r.hot}`, r.warm && `🌡️${r.warm}`, (r.cool + r.cold) && `🧊${r.cool + r.cold}`, r.hints && `💡${r.hints}`].filter(Boolean).join(' ');
 
 export class Warmer extends Game {
@@ -92,7 +94,7 @@ export class Warmer extends Game {
       // a new best rings higher the closer it gets; anything else is a soft tick
       if (g.r < best) { SOUNDS.link(g.r <= 20 ? 8 : g.r <= 100 ? 5 : g.r <= 500 ? 3 : 1); buzz(g.r <= 20 ? 25 : 10); }
       else SOUNDS.tick();
-      say(g.h ? `Hint: ${g.w} is #${g.r}.` : g.r < best && best !== Infinity ? `${WORDS[band(g.r)]} Your closest yet.` : WORDS[band(g.r)]);
+      say(g.h ? `Hint: ${g.w} is #${g.r}.` : g.r < best && best !== Infinity ? closer(band(g.r)) : WORDS[band(g.r)]);
     }
     draw(s.done ? null : g);
     if (s.result) { finish('warmer', s.result, day); result(s.result, true); }
