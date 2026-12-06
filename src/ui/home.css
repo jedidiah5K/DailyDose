@@ -121,7 +121,7 @@ html, body { background: #2B1B12; }
   .bh-tickets li:nth-child(2n+1)::before, .bh-tickets li:nth-child(2n)::before { left: -.3rem; right: -.3rem; border-radius: 0; }
   .bh-tickets li:first-child::before { left: -.6rem; border-radius: .4rem 0 0 .4rem; }
   .bh-tickets li:last-child::before { right: -.6rem; border-radius: 0 .4rem .4rem 0; }
-  .bh-tickets li:last-child:nth-child(odd) { grid-column: auto; width: auto; }
+  .bh-tickets li:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; }
   .tk { padding-inline: .7rem; } .tk b { font-size: 1rem; } .tk span, .tk em { font-size: .82rem; }
   .bh-friends { justify-content: center; }
 }
