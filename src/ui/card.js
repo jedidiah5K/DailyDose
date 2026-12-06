@@ -40,10 +40,10 @@ export function resultButtons(k) {
 }
 
 const SITE = 'daily-dose-azure.vercel.app';   // the game's address, printed on the card even when made on a test copy
-const TITLE = '"Fredoka", system-ui, sans-serif', READ = TITLE;
+const TITLE = '"Young Serif", Georgia, serif', READ = TITLE;   // the app's one font
 const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
-// The share image: the espresso bar. Your night in big type, the cup, and today's four tickets with your
+// The share image: the espresso bar. Your night in big type, the cup, and today's five tickets with your
 // scores stamped on them. only: a game key to share just that game (one big ticket); leave it out for the whole dose.
 export async function drawCard(format = 'story', only) {
   const S = 3, W = 360 * S, H = 640 * S;   // drawn on a 360x640 grid, three times over

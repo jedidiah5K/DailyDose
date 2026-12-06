@@ -1,4 +1,3 @@
-import { FONTS, fontNow, setFont } from '../lib/font.js';
 import { Screen } from '../core/Screen.js';
 import { tabBar } from '../ui/shell.js';
 // You: your name, your account, nights in a row, badges, and how you're doing at each game.
@@ -51,7 +50,6 @@ export class YouScreen extends Screen {
     <a class="you-friends" href="#friends"><span>Friends</span><span class="mono" id="fcount"></span><span aria-hidden="true">›</span></a>
     <section class="you-sec"><p class="eyebrow" id="bcount">Badges</p><ul class="badges" id="badges"></ul></section>
     <section class="you-sec"><p class="eyebrow">Your games</p><ol class="you-stats" id="stats"></ol></section>
-    <section class="you-font"><p class="eyebrow">Font</p><div class="you-fonts" role="radiogroup" aria-label="Font">${FONTS.map(([k, n, css]) => `<button type="button" role="radio" aria-checked="${k === fontNow()}" data-font="${k}" style="font-family:${css.replace(/"/g, '&quot;')}">${n}</button>`).join('')}</div></section>
     </div>
     ${tabBar('me')}
   </main>`;
@@ -87,11 +85,6 @@ export class YouScreen extends Screen {
     $('#acc-in')?.addEventListener('click', () => openAccount('in'));
   }
 
-  $('.you-fonts').addEventListener('click', e => {
-    const b = e.target.closest('[data-font]'); if (!b) return;
-    setFont(b.dataset.font, true);
-    app.querySelectorAll('.you-fonts button').forEach(x => x.setAttribute('aria-checked', x === b));
-  });
 
   $('#rename').addEventListener('click', () => {
     SOUNDS.tap();

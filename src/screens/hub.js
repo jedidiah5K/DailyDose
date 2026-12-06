@@ -108,8 +108,8 @@ export class Hub extends Screen {
       const d = document.createElement('dialog'); d.className = 'howto';
       const sound = () => state.settings.sounds ? 'Sound: on' : 'Sound: off';
       d.innerHTML = `<div class="ht-in"><button class="ht-x" aria-label="Close" title="Close">✕</button>
-        <h2 class="display">Six games a day</h2>
-        <ol><li>Pull a shot, play the game. Your score gets stamped on its ticket.</li><li>New games every night at midnight, your time.</li>
+        <h2 class="display">Five games a day</h2>
+        <ol><li>Tap a receipt to play. Your score gets stamped on it.</li><li>New games every night at midnight, your time.</li>
         <li>${state.name ? `Playing as ${esc(state.name)}.` : 'Add a name on the You tab so friends can find you.'}</li></ol>
         <p class="ht-acct" id="acct" hidden><button type="button" class="link" data-acct="new">Sign up</button> or <button type="button" class="link" data-acct="in">log in</button> to keep your streaks on any phone</p>
         <button type="button" class="link center" id="snd" aria-pressed="${!state.settings.sounds}">${sound()}</button>

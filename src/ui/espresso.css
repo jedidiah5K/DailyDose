@@ -1,7 +1,7 @@
 /* Espresso bar look (Job, 2026-12-05, replaces the pixel café): dark roast background, foam-coloured cards,
-   crema-gold buttons with a raised edge. One font, Fredoka, for everything (Job,
-   2026-12-05): weight does the work, 700 titles and buttons, 400 to read. */
-:root { --serif: 'Fredoka', system-ui, sans-serif; --marker: var(--read); --read: 'Fredoka', system-ui, sans-serif; --sans: var(--read); --mono: var(--read); }
+   crema-gold buttons with a raised edge. One font, Young Serif, for everything (Job,
+   2026-12-06): titles and buttons bold, reading text regular. */
+:root { --serif: 'Young Serif', Georgia, serif; --marker: var(--read); --read: 'Young Serif', Georgia, serif; --sans: var(--read); --mono: var(--read); }
 body { font-weight: 500; }
 .display, em { font-style: normal; }
 
@@ -837,11 +837,6 @@ body { font-weight: 500; }
    (Job, 2026-12-06: all-bold looked squashed) */
 html { font-synthesis: weight; }
 body, .screen, .screen.game { font-weight: 400; }
-.game .you-font { margin-top: 1.8rem; }
-.game .you-font .eyebrow { color: #C9D6CF; }
-.game .you-fonts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
-.game .you-fonts button { padding: .55rem 1rem; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .3); color: var(--cream); font-size: 1.15rem; cursor: pointer; }
-.game .you-fonts button[aria-checked="true"] { background: var(--gold); color: var(--esp); }
 
 /* tab bar: words only, no icons (Job, 2026-12-06) */
 .tabbar .tab svg { display: none; }

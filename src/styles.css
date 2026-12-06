@@ -6,9 +6,9 @@
   --line: #DEDAD2; --line-2: #C8C3B9; --card: #161616; --accent: #D2502E; --moon-ink: #C9A54A;
   --on-c: #FFFFFF; --wire: #B3AEA4; --good: #3E8E5A; --bad: #C8423A;
   --c-rewire: #3F7FC4; --c-hunch: #C99A1E; --c-tangle: #DD7444; --c-ladder: #7D5FC6; --c-link: #2C9A88; --c-anagram: #CF4F7D; --c-blend: #CF4F7D; --c-shot: #3F7FC4; --c-rush: #DD7444; --c-hilo: #C99A1E;
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Geist Variable', system-ui, sans-serif;
-  --mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --serif: 'Young Serif', Georgia, serif;
+  --sans: var(--serif);
+  --mono: var(--serif);   /* one font everywhere, numbers included (Job) */
   --spring: cubic-bezier(.34, 1.4, .64, 1);
   --out: cubic-bezier(.2, .9, .25, 1);
   color-scheme: light;
