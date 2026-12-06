@@ -43,7 +43,7 @@ export class Warmer extends Game {
   const say = t => { const m = $('#msg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(toastT); if (t) toastT = setTimeout(() => { m.textContent = ''; }, 2800); };
   const shake = () => { const b = $('.em-card'); b?.classList.remove('nope'); void b?.offsetWidth; b?.classList.add('nope'); $('#w')?.select(); };
   const bar = r => r === 1 ? 100 : Math.max(3, Math.round(100 * (1 - Math.log(r) / Math.log(s.n || 5000))));
-  const row = (g, cls = '') => `<li class="wm-${band(g.r)} ${cls}"><i style="width:${bar(g.r)}%"></i><span>${esc(g.w)}${g.h ? ' 💡' : ''}</span><b>#${g.r}</b></li>`;
+  const row = (g, cls = '') => `<li class="wm-${band(g.r)} ${cls}"><i style="width:${bar(g.r)}%"></i><span>${esc(g.w)}${g.h ? ' <small>hint</small>' : ''}</span><b>#${g.r}</b></li>`;
 
   // the last guess on top, then every guess from closest to coldest
   function draw(last) {
@@ -104,7 +104,7 @@ export class Warmer extends Game {
       ${cup('Warmer', r.solved)}
       <p class="eyebrow">${r.solved ? 'Found it' : 'Not today'}</p>
       <h2 class="display">${r.solved ? `<em>${r.guesses}</em> guesses` : `<em>${esc(r.word)}</em>`}</h2>
-      <p class="em-share">${warmerLine(r)}</p>
+      <p class="em-share">${[r.hot && `${r.hot} hot`, r.warm && `${r.warm} warm`, (r.cool + r.cold) && `${r.cool + r.cold} cold`, r.hints && `${r.hints} hint${r.hints > 1 ? 's' : ''}`].filter(Boolean).join(' · ')}</p>
       <p class="muted">${[beat, streak('warmer') > 1 ? `${streak('warmer')} days in a row` : ''].filter(Boolean).join(' · ')}</p>
       <div class="fr-on" id="fr-on"></div>
       ${resultButtons('warmer')}

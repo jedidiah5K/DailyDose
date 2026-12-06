@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tab bar icon drafts</title>
+<style>
+  @font-face { font-family: Fredoka; font-weight: 600; src: url(http://localhost:5182/node_modules/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2); }
+  @font-face { font-family: Fredoka; font-weight: 400; src: url(http://localhost:5182/node_modules/@fontsource/fredoka/files/fredoka-latin-400-normal.woff2); }
+  body { margin: 0; padding: 2rem; background: #2B1B12; color: #F2E6D8; font-family: Fredoka, system-ui, sans-serif; display: grid; gap: 1.6rem; justify-items: center; }
+  h1 { font-size: 1.3rem; margin: 0; } h2 { font: 600 1rem Fredoka; margin: 0 0 .5rem; color: #E3A857; } p { margin: .3rem 0 0; color: #C9B8A4; font-size: .9rem; }
+  .set { width: 22rem; }
+  nav { display: flex; gap: .3rem; padding: .35rem; border-radius: 999px; background: #1C110B; width: fit-content; }
+  a { display: grid; justify-items: center; gap: .15rem; min-width: 5.2rem; padding: .5rem .9rem; border-radius: 999px; color: #C9B8A4; font: 600 .85rem Fredoka; text-decoration: none; }
+  a.on { background: #E3A857; color: #2B1B12; }
+  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .solid svg { fill: currentColor; stroke: none; }
+  .words a { padding: .75rem 1.1rem; font-size: 1rem; }
+</style></head><body>
+<h1>Tab bar icon drafts</h1>
+<script>
+const sets = [
+  ['A', 'Café things', 'Today is a takeaway cup, Friends is two cups clinking, You is your receipt.', '', [
+    '<path d="M6.5 8h11l-1.3 12H7.8z"/><path d="M5.5 8h13M7.5 4.5h9l1 3.5h-11z"/><path d="M7 12.5h10"/>',
+    '<g transform="rotate(-14 8 13)"><path d="M4.5 8h7l-.9 11H5.4z"/><path d="M4 8h8"/></g><g transform="rotate(14 16 13)"><path d="M12.5 8h7l-.9 11h-5.2z"/><path d="M12 8h8"/></g><path d="M12 3.5v2M9.5 4.5l.8 1.4M14.5 4.5l-.8 1.4"/>',
+    '<path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/>']],
+  ['B', 'Plain shapes', 'Today is the day\'s page, Friends is two mugs, You is one mug.', '', [
+    '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M11 13.5l1.5-1v5"/>',
+    '<path d="M2.5 9h7v6a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z"/><path d="M12.5 9h7v6a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3z"/><path d="M19.5 10.5h.6a1.9 1.9 0 0 1 0 3.8h-.6M9.5 10.5h.6a1.9 1.9 0 0 1 0 3.8h-.6"/>',
+    '<path d="M5 8h11v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8.5 3.5c-.6 1 .6 1.5 0 2.5M12 3.5c-.6 1 .6 1.5 0 2.5"/>']],
+  ['C', 'Solid beans', 'Filled, chunky shapes: one bean for Today, two for Friends, a filled mug for You.', 'solid', [
+    '<path d="M15.6 3.6c3.3 2.3 3.6 8 .6 12.6s-8.4 6-11.6 3.7S1 11.9 4 7.3s8.3-6 11.6-3.7zM8 17.5c2.5-2.7 1.7-5.5 3.4-8.2 1-1.6 2.6-2.8 4.4-3.4-1.4-.6-3.6.2-5.5 2.2-2.5 2.7-1.7 5.5-3.4 8.2-.4.6-.9 1.1-1.5 1.5.8.2 1.8 0 2.6-.3z" fill-rule="evenodd"/>',
+    '<g transform="translate(-3.5 1) scale(.72)"><path d="M15.6 3.6c3.3 2.3 3.6 8 .6 12.6s-8.4 6-11.6 3.7S1 11.9 4 7.3s8.3-6 11.6-3.7z"/></g><g transform="translate(9 3.5) scale(.72)"><path d="M15.6 3.6c3.3 2.3 3.6 8 .6 12.6s-8.4 6-11.6 3.7S1 11.9 4 7.3s8.3-6 11.6-3.7z"/></g>',
+    '<path d="M4 7h12.5v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16.5 9h1.3a3 3 0 0 1 0 6h-1.3v-2h1.3a1 1 0 0 0 0-2h-1.3z"/>']],
+  ['D', 'Words only', 'No icons at all: three words in the pill. The plainest, least "app template" option.', 'words', ['', '', '']],
+];
+for (const [id, name, note, cls, icons] of sets) {
+  const tabs = ['Today', 'Friends', 'You'].map((t, i) => `<a class="${i === 0 ? 'on' : ''}">${icons[i] ? `<svg viewBox="0 0 24 24">${icons[i]}</svg>` : ''}<span>${t}</span></a>`).join('');
+  document.body.insertAdjacentHTML('beforeend', `<div class="set"><h2>${id} · ${name}</h2><nav class="${cls}">${tabs}</nav><p>${note}</p></div>`);
+}
+</script>
+</body></html>

@@ -51,7 +51,7 @@ export class Hub extends Screen {
         </a></li>`).join('')}</ul>
       </section>
       <p class="bh-friends" id="friends" hidden></p>
-      <p class="bh-foot">No. ${puzzleNo()} · new games in <span data-cd>${countdown()}</span><span id="live"></span></p>
+      <p class="bh-foot">Daily Dose #${puzzleNo()} · new games in <span data-cd>${countdown()}</span><span id="live"></span></p>
       </div>
       ${tabBar('today')}
     </main>`;

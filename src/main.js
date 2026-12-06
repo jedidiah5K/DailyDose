@@ -4,6 +4,8 @@ import '@fontsource/fredoka/700';
 import './styles.css';
 import './ui/espresso.css';
 import './ui/home.css';
+import { setFont, fontNow } from './lib/font.js';
+setFont(fontNow());
 import { countdown, dayKey } from './lib/day.js';
 import { Hub } from './screens/hub.js';
 import { YouScreen } from './screens/me.js';

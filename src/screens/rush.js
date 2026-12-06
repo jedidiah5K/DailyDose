@@ -68,7 +68,7 @@ export class Rush extends Game {
     s = r;
     if (r.last.p) {
       const now = Date.now(); combo = now - lastHit < 3500 ? combo + 1 : 1; lastHit = now;
-      SOUNDS.link(combo); buzz(combo > 2 ? 14 : 8); $('#found').innerHTML = chips(s.found, true); streakFx(); roll($('#pts'), s.points); if (r.last.p === 3) say(`💎 ${nice(r.last.a)}: rare, +3`); }
+      SOUNDS.link(combo); buzz(combo > 2 ? 14 : 8); $('#found').innerHTML = chips(s.found, true); streakFx(); roll($('#pts'), s.points); if (r.last.p === 3) say(`${nice(r.last.a)}: rare, +3`); }
     else { combo = 0; streakFx(); SOUNDS.miss(); say(r.last.a ? `Already got ${nice(r.last.a)}.` : `“${w}” isn’t on our list.`); }
   }
 
@@ -99,7 +99,7 @@ export class Rush extends Game {
     $('#body').innerHTML = `<div class="bl-reveal"><p class="bl-mode">${esc(s.q)}</p><ul class="ru-found">${chips(s.found)}${r.missed.map((m, i) => `<li class="ghost" style="--i:${i}">${esc(nice(m))}</li>`).join('')}</ul>${r.missed.length ? '<p class="ru-legend">Faded ones: answers you missed</p>' : ''}</div>`;
     $('#bottom').innerHTML = `<div class="result rise">
       ${cup('rush', true)}
-      <p class="eyebrow">${r.found} found${r.rare ? ` · ${r.rare} rare 💎` : ''}</p>
+      <p class="eyebrow">${r.found} found${r.rare ? ` · ${r.rare} rare` : ''}</p>
       <h2 class="display"><em>${r.points}</em> points</h2>
       <p class="muted">${[r.beat != null && r.players >= 10 ? `Better than ${r.beat}% of players today` : 'You’re one of the first to play today', streak('rush') > 1 ? `${streak('rush')} days in a row` : ''].filter(Boolean).join(' · ')}</p>
       <div class="fr-on" id="fr-on"></div>

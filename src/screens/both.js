@@ -114,8 +114,7 @@ export class Both extends Game {
       ${cup('Both', r.score >= 8)}
       <p class="eyebrow">${r.score >= 12 ? 'Nobody thinks like you' : 'Points'}</p>
       <h2 class="display"><em>${r.score}</em> of 15</h2>
-      <p class="em-share">${bothLine(r)}</p>
-      ${s?.prompts ? `<p class="muted">${s.prompts.map(p => `${esc(p.q.replace(' AND ', ' and '))}: ${p.got ? esc(p.got) : '—'}`).join('<br>')}</p>` : ''}
+            ${s?.prompts ? `<p class="muted">${s.prompts.map(p => `${esc(p.q.replace(' AND ', ' and '))}: ${p.got ? esc(p.got) : '—'}`).join('<br>')}</p>` : ''}
       <p class="muted">${[beat, streak('both') > 1 ? `${streak('both')} days in a row` : ''].filter(Boolean).join(' · ')}</p>
       <div class="fr-on" id="fr-on"></div>
       ${resultButtons('both')}

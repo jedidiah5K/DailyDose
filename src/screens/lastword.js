@@ -49,7 +49,7 @@ export class LastWord extends Game {
     const l = s.lists[i];
     $('#left').textContent = `${i + 1}/${s.lists.length}`;
     $('#body').innerHTML = `<div class="em-card">
-      <p class="eyebrow">${l.e} ${esc(l.q)}</p>
+      <p class="eyebrow">${esc(l.q)}</p>
       <p class="lw-count"><b>${l.found.length}</b> of ${l.total}</p>
       <form id="form" autocomplete="off"><ul class="lw-list" aria-label="Named so far">${l.found.map((n, k) => `<li class="${k === fresh ? 'new' : ''}">${esc(n)}</li>`).join('')}<li class="lw-slot"><input id="w" maxlength="40" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="type…"></li>${'<li class="off"></li>'.repeat(l.total - l.found.length - 1)}</ul></form>
       <button class="lw-out" id="out" type="button">I’m out of ideas, end this list</button>
@@ -66,7 +66,7 @@ export class LastWord extends Game {
   // a finished list shows the whole thing: yours in bold, the ones you missed faded
   function reveal(l) {
     $('#body').innerHTML = `<div class="em-card">
-      <p class="eyebrow">${l.e} ${esc(l.q)}</p>
+      <p class="eyebrow">${esc(l.q)}</p>
       <p class="lw-count"><b>${l.found.length}</b> of ${l.total}</p>
       <ul class="lw-list">${l.all.map(n => `<li class="${l.found.includes(n) ? '' : 'miss'}">${esc(n)}</li>`).join('')}</ul>
     </div>`;
@@ -82,6 +82,8 @@ export class LastWord extends Game {
     catch (e) { busy = false; say(navigator.onLine ? 'Couldn’t check that. Try again.' : 'You’re offline. Answers need a connection.'); buzz(15); return; }
     if (gone) return;
     s = r;
+    // nearly there: the server names it instead of ending the list (3 a day); Enter takes it
+    if (r.nudge) { busy = false; SOUNDS.tick(); say(`Did you mean ${r.nudge}?`); const b = $('#w'); b.value = r.nudge; b.focus(); b.select(); return; }
     const l = s.lists[i], got = l.found.length > before;
     if (!l.done) {
       busy = false;
@@ -110,7 +112,7 @@ export class LastWord extends Game {
       <p class="eyebrow">${r.score === r.of ? 'Every last one' : 'Named'}</p>
       <h2 class="display"><em>${r.score}</em> of ${r.of}</h2>
       <p class="em-share">${lastwordLine(r)}</p>
-      ${s?.lists ? `<p class="muted">${s.lists.map(l => `${l.e} ${esc(l.q)}: ${l.all.filter(n => !l.found.includes(n)).map(esc).join(', ') || 'all named'}`).join('<br>')}</p>` : ''}
+      ${s?.lists ? `<p class="muted">${s.lists.map(l => `${esc(l.q)}: ${l.all.filter(n => !l.found.includes(n)).map(esc).join(', ') || 'all named'}`).join('<br>')}</p>` : ''}
       <p class="muted">${[beat, streak('lastword') > 1 ? `${streak('lastword')} days in a row` : ''].filter(Boolean).join(' · ')}</p>
       <div class="fr-on" id="fr-on"></div>
       ${resultButtons('lastword')}

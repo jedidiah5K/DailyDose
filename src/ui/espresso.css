@@ -156,7 +156,7 @@ body { font-weight: 500; }
 .game .ru-found li b { font: 700 .8rem var(--read); color: var(--esp); background: var(--c); border-radius: 6px; padding: .05rem .3rem; }
 .game .ru-found li.p2 { background: #FFE0CF; }
 .game .ru-found li.p3 { background: var(--gold); box-shadow: 0 3px 0 var(--wood), 0 0 0 3px #FFF1C2; }
-.game .ru-found li.p3::before { content: '💎 '; }
+.game .ru-found li.p3::before { content: '+3 '; font-size: .75em; opacity: .7; }
 .game .bl-now .ru-found li:last-child { animation: ru-pop .28s var(--spring) both; }
 @keyframes ru-pop { from { scale: .4; opacity: 0; } }
 .game .ru-missed b { color: var(--bad); }
@@ -799,3 +799,25 @@ body { font-weight: 500; }
 .game.friends .paper-sheet > * { margin: 0; }
 .game.friends .paper-sheet #name { order: 9; padding-top: 1.2rem; border-top: 2px dashed #CDBFAE; }
 .game .paper-sheet .fr-sec, .game .paper-sheet .fr-empty, .game .paper-sheet .fr-list { border: 0 !important; outline: 0; padding-inline: 0 !important; }
+
+/* Job, 2026-12-06: the main button sits right under the receipt in the middle of the screen, not down on the counter;
+   on desktop the game name is bigger and the receipt is wider with bigger text, centred on the page. */
+.game .h-bottom { margin-top: 0; padding-top: 1.4rem; }
+.screen.game:not(.friends):not(.me) > .g-play { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 52rem) and (min-height: 561px) {
+  .screen.game:not(.friends):not(.me) { font-size: 1.2rem; }
+  .screen.game:not(.friends):not(.me) > :not(.tabbar) { max-width: 44rem; }
+  .game .gm-title b { font-size: 2.2rem; }
+  .game .gm-title span { font-size: 1.1rem; }
+  .game :is(.h-intro, .result, .em-card, .bl-now) { padding: 2rem 2.2rem 1.8rem; }
+  .game :is(.h-intro, .result, .em-card) p { font-size: 1.15rem; }
+  .game .h-bottom .btn { min-height: 3.6rem; font-size: 1.15rem; }
+}
+
+/* headline font picker on You: each choice written in its own font, the current one gold */
+html { font-synthesis: none; }   /* one-weight fonts (Instrument Serif) stay true instead of a smeared fake bold */
+.game .you-font { margin-top: 1.8rem; }
+.game .you-font .eyebrow { color: #C9D6CF; }
+.game .you-fonts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.game .you-fonts button { padding: .55rem 1rem; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .3); color: var(--cream); font-size: 1.15rem; cursor: pointer; }
+.game .you-fonts button[aria-checked="true"] { background: var(--gold); color: var(--esp); }

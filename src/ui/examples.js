@@ -5,7 +5,7 @@ const word = (w, prev) => [...w].map((ch, i) => `<b class="${prev && prev[i] !==
 const ladder = ['COLD', 'CORD', 'WORD', 'WARD', 'WARM'];
 
 const EXAMPLES = {
-  lastword: `<p class="ex-q">🪐 The planets <span>3 of 8</span></p>
+  lastword: `<p class="ex-q">The planets <span>3 of 8</span></p>
     <ul class="ex-chips">${rows(['<li>Mars</li>', '<li>Venus</li>', '<li>Earth</li>', '<li class="x">Pluto</li>'])}</ul>
     <p class="ex-note">Pluto isn’t a planet, so that list ends at 3.</p>`,
   both: `<p class="ex-q">Has wings <b>and</b> isn’t a bird</p>

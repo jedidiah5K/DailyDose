@@ -21,9 +21,9 @@ html, body { background: #2B1B12; }
 .bh-scene > .bh-in { position: relative; z-index: 1; }
 .bar-home > * { flex-shrink: 0; }   /* the page scrolls; nothing gets squashed (the scene clips its overflow) */
 /* the lamp and its glow: Job's ChatGPT picture (design: public/art/lamp.webp, white cut to transparent), cord from the top edge */
-.bh-lamp { position: absolute; left: 50%; top: 0; width: 10rem; height: auto; translate: -50% 0; z-index: 0; pointer-events: none; user-select: none; }
+.bh-lamp { position: absolute; left: 50%; top: 0; width: 14rem; height: auto; translate: -50% 0; z-index: 0; pointer-events: none; user-select: none; }
 /* a shelf of cups: one per game, coloured in once you've played it */
-.bh-shelf { grid-column: 1; grid-row: 2; position: relative; display: flex; gap: .55rem; margin-top: 1rem; padding: 0 .25rem; height: 2rem; align-items: flex-end;
+.bh-shelf { grid-column: 1; grid-row: 2; position: relative; display: flex; justify-content: center; gap: .55rem; margin-top: 1rem; padding: 0 .25rem; height: 2rem; align-items: flex-end;
   border-bottom: .45rem solid var(--wood); box-shadow: 0 3px 0 #1C110B; }
 .bh-shelf svg { width: 1.15rem; height: auto; filter: drop-shadow(.14rem 0 0 rgba(28, 17, 11, .35)); }
 /* the wooden counter the cup stands on */
@@ -109,12 +109,12 @@ html, body { background: #2B1B12; }
   .bh-in { max-width: clamp(64rem, 110vh, 84rem); padding: 0 2.5rem; }
   .bh-scene { flex: 1 0 auto; }   /* spare height goes to the wall, split above and below the stage, not dumped on the floor */
   .bh-stage { margin-block: auto 0; padding-top: 1rem; }
-  .bh-lamp { width: clamp(14rem, 22vh, 20rem); }
+  .bh-lamp { width: clamp(20rem, 36vh, 32rem); }
   .bh-mark { font-size: 1.35rem; }
   .bh-stage { grid-template-columns: 1fr clamp(15rem, 30vh, 26rem); column-gap: 3rem; }
   .bh-top { margin-bottom: 1.5rem; }
   .bh-hello { font-size: clamp(3rem, min(5.5vw, 8vh), 6rem); margin-top: .5rem; }
-  .bh-shelf { width: fit-content; gap: .9rem; height: 2.6rem; padding-right: 2rem; }
+  .bh-shelf { width: fit-content; gap: .9rem; height: 2.6rem; padding-inline: 1.4rem; }
   .bh-shelf svg { width: 1.5rem; }
   .bh-order p { font-size: 1.05rem; max-width: none; }
   .bh-pull { min-height: 3.75rem; padding: 0 2.2rem; font-size: 1.15rem; }
