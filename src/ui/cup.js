@@ -5,10 +5,12 @@ let n = 0; // ids must be unique per cup (the steam blur filter)
 
 // note = [your name, game] written on the sleeve; only home passes it, game screens keep the plain sleeve.
 // Both come in already escaped. Long words squeeze to fit the sleeve.
+// the name shrinks to fit the sleeve (down to 17), the hub cuts anything longer
+const nameSize = t => Math.max(17, Math.min(28, Math.floor(112 / (t.length * .58))));
 const fit = (t, w, per) => t.length * per > w ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : '';
 export const cup = (_label, full = false, note = null) => {
   const id = 'cup' + (++n);
-  const words = note ? `<g class="cup-note"><text x="101" y="130" font-size="28"${fit(note[0], 112, 16)}>${note[0]}</text>
+  const words = note ? `<g class="cup-note"><text x="101" y="130" font-size="${nameSize(note[0])}">${note[0]}</text>
     <text class="cup-game" x="100" y="158" font-size="17"${fit(note[1], 104, 9)}>${note[1]}</text></g>` : '';
   return `<svg class="cup${full ? ' full' : ''}" viewBox="0 -10 204 260" aria-hidden="true">
   <defs>

@@ -1,5 +1,5 @@
 /* Home: the espresso bar (Job, 2026-12-05). Dark roast, your next game written on a cup, today's games as
-   order tickets on a rail. One main button: Pull the shot. */
+   order tickets on a rail. One main button: Play the next game. */
 html, body { background: #2B1B12; }
 .screen.hub.bar-home { --esp: #2B1B12; --foam: #F2E6D8; --crema: #E3A857; --mute: #C9B39C; --edge: #A8732F; --wood: #8A6040;
   max-width: none; margin: 0; padding: 0 0 calc(6.5rem + env(safe-area-inset-bottom)); min-height: 100dvh; color: var(--foam);
@@ -83,10 +83,9 @@ html, body { background: #2B1B12; }
   transition: transform 140ms cubic-bezier(.23, 1, .32, 1);
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat;
           mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat; }
-.tk small { display: block; font-size: .68rem; color: #8A7F74; }
-.tk b { display: block; margin-top: .1rem; font: 700 .9rem/1.1 var(--read); }
-.tk span { display: block; margin-top: .2rem; padding-bottom: .4rem; border-bottom: 1px dashed #B5AA9D; font-size: .76rem; color: #7D6553; }
-.tk em { display: block; margin-top: .4rem; font-style: normal; font-weight: 700; font-size: .78rem; color: #8A7F74; }
+.tk b { display: block; font: 700 1.05rem/1.1 var(--read); }
+.tk span { display: block; margin-top: .2rem; padding-bottom: .4rem; border-bottom: 1px dashed #B5AA9D; font-size: .875rem; color: #6E5646; }   /* 14px, darker for contrast (deslop B2) */
+.tk em { display: block; margin-top: .4rem; font-style: normal; font-weight: 700; font-size: .875rem; color: #7A6F64; }
 .tk.next em { color: #B5651D; } .tk.done em { color: #2E7D4F; }
 .tk:active { transform: scale(.97); }
 .tk:focus-visible { outline: 3px solid var(--crema); outline-offset: 3px; }

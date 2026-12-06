@@ -21,6 +21,8 @@ export class Hub extends Screen {
     const next = GAMES.find(g => g.isStarted) || GAMES.find(g => !g.isDone);
     const run = streak();
     const firstName = state.name ? esc(state.name.split(' ')[0]) : '';
+    // the name on the cup: past 11 letters it's cut with an ellipsis, so it stays readable (deslop B13)
+    const cupName = () => { const n = state.name ? state.name.split(' ')[0] : ''; return esc(n.length > 11 ? n.slice(0, 10) + '…' : n); };
     const hello = !next ? 'That’s your dose' : next.isStarted ? `Finish your ${esc(next.name)}` : `${esc(next.name)}’s up${firstName ? `, <em>${firstName}</em>` : ''}`;
 
     app.innerHTML = `<main class="screen hub bar-home has-tabs">
@@ -36,10 +38,10 @@ export class Hub extends Screen {
       <section class="bh-stage">
         <h2 class="bh-hello">${hello}</h2>
         <div class="bh-shelf" aria-hidden="true">${GAMES.map(g => miniCup(g.isDone ? g.color : '#8A6040')).join('')}</div>
-        ${cup(next ? next.name : 'Daily Dose', !next, [firstName || 'Guest', esc(next ? next.name : 'All done')])}
+        ${cup(next ? next.name : 'Daily Dose', !next, [cupName() || 'Guest', esc(next ? next.name : 'All done')])}
         <div class="bh-order">
           <p>${next ? esc(next.blurb) + '.' : `All five served. New games in <b data-cd>${countdown()}</b>`}</p>
-          <button class="bh-pull" id="pull" type="button">${next ? (next.isStarted ? `Finish ${esc(next.name)}` : 'Pull the shot') : 'Share your dose'}</button>
+          <button class="bh-pull" id="pull" type="button">${next ? (next.isStarted ? 'Keep going' : `Play ${esc(next.name)}`) : 'Share your dose'}</button>
         </div>
       </section>
       </div></div>
@@ -47,7 +49,7 @@ export class Hub extends Screen {
       <div class="bh-in bh-lower">
       <section class="bh-rail" aria-label="Today’s games">
         <ul class="bh-tickets">${GAMES.map(g => `<li style="--c:${g.color}"><a href="#${g.key}" class="tk${g.isDone ? ' done' : g === next ? ' next' : ''}">
-          <small>Order ${puzzleNo()}</small><b>${esc(g.name)}</b><span>${esc(g.blurb)}</span>
+          <b>${esc(g.name)}</b><span>${esc(g.blurb)}</span>
           <em>${g.isDone ? `Done · ${esc(g.stamp(g.result))}` : g === next ? 'Your turn' : 'Waiting'}</em>
         </a></li>`).join('')}</ul>
       </section>
