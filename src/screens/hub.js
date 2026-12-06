@@ -7,6 +7,7 @@ import { SOUNDS, buzz } from '../ui/feedback.js';
 import { tabBar, burst, esc } from '../ui/shell.js';
 import { shareDose } from '../ui/card.js';
 import { cup, miniCup } from '../ui/cup.js';
+import { mark } from '../ui/mark.js';
 import { openAccount } from './account.js';
 import { friendsNow } from './friends.js';
 
@@ -25,7 +26,7 @@ export class Hub extends Screen {
     app.innerHTML = `<main class="screen hub bar-home has-tabs">
       <div class="bh-scene"><img class="bh-lamp" src="/art/lamp.webp" alt="" aria-hidden="true" width="512" height="768"><div class="bh-in">
       <header class="bh-top">
-        <h1 class="bh-mark">Daily Dose</h1>
+        <h1 class="bh-mark">${mark()}Daily Dose</h1>
         <div class="bh-right">
           <button class="bh-signup" id="signup" type="button" hidden>Sign up</button>
           ${run ? `<span class="bh-streak" title="Days in a row"><svg viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="7" rx="5" ry="6.5" transform="rotate(25 7 7)"/><path d="M5 2.5c2.5 2 1.5 6.5 4 9"/></svg>${run} day${run > 1 ? 's' : ''}</span>` : ''}

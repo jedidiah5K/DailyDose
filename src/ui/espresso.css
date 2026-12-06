@@ -729,8 +729,13 @@ body { font-weight: 500; }
 .game .lw-slot input { width: 100%; height: 100%; min-height: 0; padding: .3rem .4rem; border: 0; background: none; outline: 0; text-align: center;
   font: 600 1rem var(--read); color: var(--esp); }
 .game .lw-slot input::placeholder { color: rgba(43, 27, 18, .4); }
-.game .lw-out { display: block; margin: .9rem auto 0; padding: .6rem .4rem; min-height: 44px; background: none; border: 0; color: rgba(43, 27, 18, .7);
-  font: 600 .9rem var(--read); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* "I'm out" is a real button you press (Job, 2026-12-06): outlined in ink on the paper, a firm edge underneath, sinks when pressed.
+   Outline only, so the gold Enter stays the main button. */
+.game .lw-out { display: block; margin: 1rem auto 0; padding: .55rem 1.2rem; min-height: 44px; background: #FBF8F2; border: 2px solid rgba(43, 27, 18, .55); border-radius: 99px;
+  box-shadow: 0 3px 0 rgba(43, 27, 18, .55); color: var(--esp); font: 700 .9rem var(--read); cursor: pointer;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), box-shadow 120ms cubic-bezier(.23, 1, .32, 1); }
+.game .lw-out:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(43, 27, 18, .55); }
+@media (hover: hover) and (pointer: fine) { .game .lw-out:hover { background: #F3EADC; } }
 
 /* Side actions in every game (Undo, Hint, Give up): quiet underlined words, never a second pill next to the gold one (Job, 2026-12-06). */
 .game .hint-btn { min-height: 44px; padding: .55rem .5rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: rgba(43, 27, 18, .7);
@@ -803,6 +808,7 @@ body { font-weight: 500; }
 /* Job, 2026-12-06: the main button sits right under the receipt in the middle of the screen, not down on the counter;
    on desktop the game name is bigger and the receipt is wider with bigger text, centred on the page. */
 .game .h-bottom { margin-top: 0; padding-top: 1.4rem; }
+.game .h-bottom .btn.wide { display: block; width: 100%; max-width: 20rem; margin-inline: auto; }   /* Enter: a button, not a bar (Job, 2026-12-06) */
 .screen.game:not(.friends):not(.me) > .g-play { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 52rem) and (min-height: 561px) {
   .screen.game:not(.friends):not(.me) { font-size: 1.2rem; }

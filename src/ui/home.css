@@ -32,7 +32,8 @@ html, body { background: #2B1B12; }
   box-shadow: 0 .4rem 0 #22120A, 0 .9rem 1.2rem rgba(0, 0, 0, .35); }   /* wood slab, measured from the ChatGPT redesign: lit top face, dark front */
 
 .bh-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
-.bh-mark { font: 800 1.15rem/1 var(--serif); text-transform: none; margin: 0; white-space: nowrap; }
+.bh-mark { display: flex; align-items: center; gap: .45rem; font: 800 1.15rem/1 var(--serif); text-transform: none; margin: 0; white-space: nowrap; }
+.bh-mark .logo { width: 1.6em; height: 1.6em; flex: none; }   /* the bean logo, in the text colour */
 .bh-streak, .bh-signup { white-space: nowrap; }
 .bh-right { display: flex; align-items: center; gap: .4rem; }
 .bh-streak { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 99px; background: rgba(0,0,0,.35); font-weight: 700; font-size: .9rem; }

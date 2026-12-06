@@ -1,0 +1,2 @@
+// The Daily Dose mark: two Ds back to back make a coffee bean (Job picked it, 2026-12-06). Same drawing as the app icon.
+export const mark = (cls = 'logo') => `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-24 100 100)" fill="currentColor" fill-rule="evenodd"><path d="M94 38Q86 100 94 162H76A56 62 0 0 1 76 38ZM84 70Q80 100 84 130H78A24 30 0 0 1 78 70Z"/><path d="M106 38H124A56 62 0 0 1 124 162H106Q114 100 106 38ZM116 70H122A24 30 0 0 1 122 130H116Q120 100 116 70Z"/></g></svg>`;
