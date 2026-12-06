@@ -1,7 +1,7 @@
 /* Espresso bar look (Job, 2026-12-05, replaces the pixel café): dark roast background, foam-coloured cards,
-   crema-gold buttons with a raised edge. One font, Bitter, for everything (Job,
-   2026-12-05): weight does the work, 800 titles, 700 buttons, 400 to read. */
-:root { --serif: 'Bitter', Georgia, serif; --marker: var(--read); --read: 'Bitter', Georgia, serif; --sans: var(--read); --mono: var(--read); }
+   crema-gold buttons with a raised edge. One font, Fredoka, for everything (Job,
+   2026-12-05): weight does the work, 700 titles and buttons, 400 to read. */
+:root { --serif: 'Fredoka', system-ui, sans-serif; --marker: var(--read); --read: 'Fredoka', system-ui, sans-serif; --sans: var(--read); --mono: var(--read); }
 body { font-weight: 500; }
 .display, em { font-style: normal; }
 
@@ -562,3 +562,39 @@ body { font-weight: 500; }
 
 /* Both: the prompt, with AND set apart in the game colour */
 .bo-q { font: 600 1.35rem/1.25 var(--read); color: var(--esp); text-wrap: balance; } .bo-and { display: block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin: .2em 0; }
+
+/* Game screens on the back bar (Job, 2026-12-06, draft A): the same green tile wall and lamp as home, the card is a receipt
+   taped to a silver rail, and the main button sits on the floor below the wooden counter. Paint only, no markup changes:
+   the counter is a background band pinned 6.5rem above the bottom, where .h-bottom leaves room for it. */
+.screen.game { --paper: #FBF8F2; color: var(--cream);
+  background: radial-gradient(26rem 20rem at 50% 0, rgba(255, 214, 140, .15), transparent),
+    linear-gradient(#162C25 2px, transparent 2px) 0 0 / 100% 1.4rem,
+    linear-gradient(90deg, #162C25 2px, transparent 2px) 0 0 / 2.8rem 2.8rem,
+    linear-gradient(90deg, #162C25 2px, transparent 2px) 1.4rem 1.4rem / 2.8rem 2.8rem, #1D3730; }
+@media (orientation: portrait), (min-height: 561px) {
+  .screen.game:has(.h-bottom) {
+    background: radial-gradient(26rem 20rem at 50% 0, rgba(255, 214, 140, .15), transparent),
+      linear-gradient(#2B1B12, #2B1B12) bottom / 100% 6.5rem no-repeat,
+      linear-gradient(#22120A, #22120A) 0 calc(100% - 6.1rem) / 100% .4rem no-repeat,
+      linear-gradient(#685A35 0 1px, #F9B966 1px 2px, #E8AB5F 2px 30%, #EFB66B 30% 32%, #DAAF7B 32% 34%, #996239 34% calc(100% - 2px), #59371F calc(100% - 2px))
+        0 calc(100% - 6.5rem) / 100% 2.6rem no-repeat,
+      linear-gradient(#162C25 2px, transparent 2px) 0 0 / 100% 1.4rem,
+      linear-gradient(90deg, #162C25 2px, transparent 2px) 0 0 / 2.8rem 2.8rem,
+      linear-gradient(90deg, #162C25 2px, transparent 2px) 1.4rem 1.4rem / 2.8rem 2.8rem, #1D3730; }
+  .game .h-bottom { padding-top: 4.6rem; }
+}
+.game .back, .game .gm-help, .game .gm-right .eyebrow { background: rgba(0, 0, 0, .3); }
+
+/* the receipt: square paper, a rail across the top with the game's tape over it, a torn bottom edge, a short shadow */
+.game :is(.h-intro, .result, .em-card, .bl-now) { --z: .35rem; position: relative; margin-top: 1.4rem; margin-bottom: var(--z);
+  background: var(--paper); color: var(--esp); border: 0; border-radius: 0; box-shadow: none; -webkit-mask: none; mask: none;
+  filter: drop-shadow(.2rem .4rem .3rem rgba(0, 0, 0, .4)); }
+.game .bl-now.rare { --paper: #2E1B10; color: var(--cream); }
+.game :is(.h-intro, .result, .em-card, .bl-now)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none;
+  background: linear-gradient(var(--c), var(--c)) 50% 0 / 2.6rem 100% no-repeat,
+    linear-gradient(#E8ECEF 0 33%, #B9C0C6 33% 66%, #8E979E 66%) 0 0 / 100% .6rem no-repeat; border-radius: .3rem .3rem 0 0; }
+.game :is(.h-intro, .result, .em-card, .bl-now)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
+  background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, #0000 0) 50% 0 / calc(2 * var(--z)) var(--z) repeat-x; }
+.game :is(.h-intro, .result, .em-card, .bl-now) :is(p, .muted, .eyebrow) { color: inherit; }
+.game .em-card input { border: 0; border-bottom: 3px solid var(--esp); border-radius: 0; background: transparent; }
+.game .em-card input:focus { box-shadow: none; border-bottom-color: var(--c); }

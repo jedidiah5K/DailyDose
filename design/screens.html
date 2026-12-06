@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Game screen drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;600;700&family=Gluten:wght@400;600;800&family=Shantell+Sans:wght@400;600;800&family=Bitter:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:'Shantell Sans'}
+*{box-sizing:border-box}body{margin:0;background:#120B07;color:#F2E6D8;font-family:var(--f),sans-serif;padding:24px}
+h1{font-size:22px;margin:0 0 6px}.note{opacity:.7;margin:0 0 16px;font-size:14px}
+.fonts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fonts button{font:600 15px/1 var(--bf);padding:10px 14px;border-radius:999px;border:2px solid #5a3a22;background:#2B1B12;color:#F2E6D8;cursor:pointer}
+.fonts button.on{background:#E3A857;color:#2B1B12;border-color:#E3A857}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:34px}.col h2{font-size:17px;margin:0 0 4px}.col p{font-size:13px;opacity:.7;margin:0 0 10px;max-width:620px}
+.pair{display:flex;gap:16px}
+.ph{width:290px;height:600px;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column;border:6px solid #000;font-family:var(--f)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0;position:relative;z-index:3}
+.ic{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-weight:800;color:#F2E6D8}
+.ttl{font-weight:800;font-size:17px;color:#F2E6D8}.ttl small{color:#E3A857;font-size:11px;margin-left:5px}
+.gold{display:block;width:calc(100% - 32px);margin:0 16px;padding:14px;border:0;border-radius:999px;background:#E3A857;color:#2B1B12;font:800 17px var(--f);box-shadow:0 4px 0 #A8732F}
+.cup svg{width:100%;height:auto;display:block}
+/* A: green tile wall, receipt taped to the rail, counter at the bottom (same place as home) */
+.wall{background:#1D3730}
+.wall::before{content:'';position:absolute;inset:0;opacity:.55;background:linear-gradient(#10221C 2px,transparent 2px) 0 0/100% 22px,linear-gradient(90deg,#10221C 2px,transparent 2px) 0 0/44px 44px,linear-gradient(90deg,#10221C 2px,transparent 2px) 22px 22px/44px 44px}
+.wall::after{content:'';position:absolute;left:0;right:0;top:-40px;height:330px;background:radial-gradient(260px 230px at 50% 40px,rgba(255,214,140,.17),transparent)}
+.rail{position:relative;z-index:2;margin:22px 10px 0;height:9px;border-radius:9px;background:linear-gradient(#E8ECEF 0 33%,#B9C0C6 33% 66%,#8E979E 66%)}
+.rc{position:relative;z-index:1;margin:-2px 26px 0;max-height:300px;background:#FBF8F2;color:#2B1B12;padding:22px 16px 20px;text-align:center;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.4));
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+.rc .tape{position:absolute;top:-8px;left:50%;translate:-50% 0;width:44px;height:18px;background:var(--t,#FFC93C);opacity:.92}
+.rc h3{font-size:30px;line-height:1;margin:4px 0 8px;font-weight:800}.rc p{font-size:13px;line-height:1.4;margin:0;color:#5A3A22}
+.rc .ord{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7D5C40}
+.rc hr{border:0;border-top:2px dashed #DCCDB9;margin:12px 0}
+.counter{position:relative;z-index:2;margin-top:auto;height:44px;background:linear-gradient(#685A35 0 1px,#F9B966 1px 2px,#E8AB5F 2px 30%,#EFB66B 30% 32%,#DAAF7B 32% 34%,#996239 34% calc(100% - 2px),#59371F calc(100% - 2px));box-shadow:0 6px 0 #22120A}
+.floor{position:relative;z-index:2;background:#2B1B12;padding:22px 0 26px}
+.wall .cup{position:absolute;z-index:3;right:14px;bottom:134px;width:62px}
+.line{border:0;border-bottom:2px solid #2B1B12;background:transparent;width:100%;font:600 18px var(--f);text-align:center;padding:8px 0;color:#2B1B12}
+.line::placeholder{color:#A88E74}
+.and{font-size:12px;font-weight:800;letter-spacing:.14em;color:#C2334F;margin:2px 0}
+.big{font-size:23px;font-weight:800;line-height:1.1}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:9px;height:9px;border-radius:50%;background:#DCCDB9}.dots i:first-child{background:#C2334F}
+.pass{background:none;border:0;font:600 13px var(--f);color:#7D5C40;text-decoration:underline;margin-top:10px}
+/* B: letter board on the wall */
+.board{position:relative;z-index:2;margin:24px 16px 0;padding:16px 12px;background:#161412;border:9px solid #8A6040;border-radius:4px;box-shadow:0 8px 0 rgba(0,0,0,.35);text-align:center;color:#F4F1EA;
+ background-image:repeating-linear-gradient(#161412 0 7px,#0B0A09 7px 9px)}
+.board .bl{text-transform:uppercase;font-weight:700;letter-spacing:.08em;line-height:1.25}
+.board .bl.big{font-size:24px}.board .bl.sm{font-size:12px;opacity:.85}
+.board .bl.red{color:#FF7A8A;font-size:13px}
+.pad{position:relative;z-index:2;margin:18px 30px 0;background:#FBF8F2;color:#2B1B12;border-radius:3px;padding:12px 14px 14px;box-shadow:0 5px 0 rgba(0,0,0,.3);text-align:center;font-size:13px}
+.pad b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7D5C40;margin-bottom:4px}
+/* C: counter seen from above */
+.wood{background:repeating-linear-gradient(90deg,#9A6339 0 58px,#8E5A33 58px 60px,#A06A3E 60px 118px,#8E5A33 118px 120px)}
+.wood .rc{margin-top:30px}
+.lid{position:relative;z-index:2;align-self:flex-end;margin:16px 26px 0 0;width:86px;height:86px;border-radius:50%;background:#F0E1CD;box-shadow:inset -10px -6px 0 #D4BCA3,4px 6px 0 rgba(40,20,10,.35);display:grid;place-items:center}
+.lid::after{content:'';width:46px;height:46px;border-radius:50%;background:#F7ECDB;box-shadow:inset -4px -3px 0 #E2CFB6}
+.lid::before{content:'';position:absolute;top:18px;left:34px;width:16px;height:5px;border-radius:3px;background:#5A3A22}
+.wood .gold{margin-top:auto;margin-bottom:26px}
+</style></head><body>
+<h1>Game screens: drafts</h1>
+<p class="note">Choose a font, then compare three places for the game to happen. Each one shows Last Word's start screen and a Both prompt. Bitter (the current font) is there for comparison.</p>
+<div class="fonts" id="fonts"></div>
+<div class="row">
+ <div class="col"><h2>A. On the wall (the same place as home)</h2><p>The green tiles and lamp from home. The game is a receipt taped to the silver rail, and the button sits on the counter, so the game feels like part of the bar.</p>
+ <div class="pair">
+  <div class="ph wall"><div class="top"><span class="ic">‹</span><span class="ttl">Last Word<small>No.43</small></span><span class="ic">?</span></div>
+   <div class="rail"></div><div class="rc" style="--t:#FFC93C"><span class="tape"></span><div class="ord">Order 43 · Last Word</div><h3>Name them all</h3><hr><p>Three lists tonight, like “the planets”. Keep naming them. One wrong answer ends the list.</p></div>
+   <div class="counter"></div><div class="floor"><button class="gold">Start</button></div></div>
+  <div class="ph wall"><div class="top"><span class="ic">‹</span><span class="ttl">Both<small>1/5</small></span><span class="ic">?</span></div>
+   <div class="rail"></div><div class="rc" style="--t:#C2334F"><span class="tape"></span><div class="ord">Prompt 1 of 5 · 3 tries</div><div class="big" style="margin-top:8px">Has wings</div><div class="and">AND</div><div class="big">isn't a bird</div><hr><input class="line" placeholder="One thing that fits both"><button class="pass">Pass</button><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+   <div class="counter"></div><div class="floor"><button class="gold">Enter</button></div></div>
+ </div></div>
+ <div class="col"><h2>B. Letter board</h2><p>A black felt letter board hangs on the tiles, like a café's menu, and spells out tonight's game. You type your answer on a small order pad under it.</p>
+ <div class="pair">
+  <div class="ph wall"><div class="top"><span class="ic">‹</span><span class="ttl">Last Word<small>No.43</small></span><span class="ic">?</span></div>
+   <div class="board"><div class="bl sm">Tonight</div><div class="bl big">Name<br>them all</div><div class="bl sm" style="margin-top:8px">3 lists · one miss ends a list</div></div>
+   <div class="cup" style="bottom:118px;right:auto;left:50%;translate:-50% 0;width:96px"><svg class="cup" viewBox="0 -10 204 260" aria-hidden="true">
+  <defs>
+    <filter id="cup1f" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <g class="steam" filter="url(#cup1f)">
+    <path d="M96 56C86 42 110 32 98 16S104-2 98-10"/><path d="M110 58C120 46 100 36 112 22S106 6 112-4"/>
+  </g>
+  <g transform="translate(0 -10)">
+  <ellipse class="cup-contact" cx="104" cy="243" rx="76" ry="4.5" fill="#402313" opacity=".85"/>
+  <path d="M41 3H160Q164 3 165 8L168 27H32L36 8Q37 3 41 3Z" fill="#F1E3D0"/>
+  <path d="M41 3H88L86 27H32L36 8Q37 3 41 3Z" fill="#F7ECDB"/>
+  <path d="M144 3H160Q164 3 165 8L168 27H146Z" fill="#D1B89F"/>
+  <rect x="29" y="44" width="142" height="7" fill="#C2AB91"/>
+  <rect x="146" y="44" width="25" height="7" fill="#9D826C"/>
+  <rect x="18" y="26" width="164" height="20" rx="6" fill="#F0E1CD"/>
+  <path d="M24 26H84V46H24A6 6 0 0 1 18 40V32A6 6 0 0 1 24 26Z" fill="#F8EDDD"/>
+  <path d="M153 26H176A6 6 0 0 1 182 32V40A6 6 0 0 1 176 46H153Z" fill="#D4BCA3"/>
+  <path d="M53 235Q101 239 149 235L147 242Q101 245 55 242Z" fill="#D6B88C"/>
+  <path d="M29 50H171L151 236Q101 240 51 236Z" fill="#ECDBC5"/>
+  <path d="M29 50H84L92 237Q70 238 51 236Z" fill="#F5E9D9"/>
+  <path d="M149 50H171L151 236Q141 237 132 237Z" fill="#CDB49C"/>
+  <path d="M34 90H167L159 174H42Z" fill="#7C5335"/>
+  <path d="M34 90H80L78 174H42Z" fill="#8A5E3E"/>
+  <path d="M146 90H167L159 174H138Z" fill="#623F27"/>
+  </g>
+</svg></div><div class="counter"></div><div class="floor"><button class="gold">Start</button></div></div>
+  <div class="ph wall"><div class="top"><span class="ic">‹</span><span class="ttl">Both<small>1/5</small></span><span class="ic">?</span></div>
+   <div class="board"><div class="bl big">Has wings</div><div class="bl red">and</div><div class="bl big">isn't a bird</div></div>
+   <div class="pad"><b>3 tries left</b><input class="line" placeholder="One thing that fits both"><button class="pass">Pass</button></div>
+   <div class="counter"></div><div class="floor"><button class="gold">Enter</button></div></div>
+ </div></div>
+ <div class="col"><h2>C. On the counter, seen from above</h2><p>You look down at the wood counter: the receipt lies on it next to your cup's lid. Warmer and calmer, but it doesn't match home.</p>
+ <div class="pair">
+  <div class="ph wood"><div class="top"><span class="ic">‹</span><span class="ttl">Last Word<small>No.43</small></span><span class="ic">?</span></div>
+   <div class="lid"></div><div class="rc" style="margin-top:-30px;--t:#FFC93C"><span class="tape"></span><div class="ord">Order 43 · Last Word</div><h3>Name them all</h3><hr><p>Three lists tonight, like “the planets”. Keep naming them. One wrong answer ends the list.</p></div>
+   <button class="gold">Start</button></div>
+  <div class="ph wood"><div class="top"><span class="ic">‹</span><span class="ttl">Both<small>1/5</small></span><span class="ic">?</span></div>
+   <div class="rc" style="--t:#C2334F"><span class="tape"></span><div class="ord">Prompt 1 of 5 · 3 tries</div><div class="big" style="margin-top:8px">Has wings</div><div class="and">AND</div><div class="big">isn't a bird</div><hr><input class="line" placeholder="One thing that fits both"><button class="pass">Pass</button><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+   <button class="gold">Enter</button></div>
+ </div></div>
+</div>
+<script>
+const F=[['Shantell Sans','marker pen, like a chalkboard menu'],['Gluten','hand-painted shop sign'],['Fredoka','round and friendly'],['Baloo 2','chunky and bold'],['Bitter','current (slab serif, the NYT look)']];
+const el=document.getElementById('fonts');
+F.forEach(([f,d],i)=>{const b=document.createElement('button');b.style.setProperty('--bf',`'${f}'`);b.textContent=`${f}: ${d}`;
+ b.onclick=()=>{document.documentElement.style.setProperty('--f',`'${f}'`);[...el.children].forEach(c=>c.classList.toggle('on',c===b))};
+ if(!i)b.classList.add('on');el.appendChild(b)});
+</script></body></html>

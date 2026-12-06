@@ -1,6 +1,6 @@
-import '@fontsource/bitter/400';
-import '@fontsource/bitter/700';
-import '@fontsource/bitter/800';
+import '@fontsource/fredoka/400';
+import '@fontsource/fredoka/600';
+import '@fontsource/fredoka/700';
 import './styles.css';
 import './ui/espresso.css';
 import './ui/home.css';

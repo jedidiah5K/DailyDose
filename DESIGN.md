@@ -25,7 +25,7 @@ colors:
     warmer: "#3D6FD9"
 
 typography:
-  family: "Bitter, Georgia, serif"   # the ONLY family. Weights 400, 700, 800.
+  family: "Fredoka, system-ui, sans-serif"   # the ONLY family. Weights 400, 600, 700.
   display: { size: "clamp(2.6rem, 12vw, 3.2rem)", weight: 800, lineHeight: 1.0 }
   title:   { size: 1.7rem, weight: 800 }
   ticket-name: { size: .9rem, weight: 700, lineHeight: 1.1 }
@@ -47,7 +47,7 @@ shape:
 You're standing at a coffee bar at night. Behind the counter: a green tile wall, a lamp, a shelf of small cups (one per game, its sleeve turns the game's colour once played). Under the counter: the order rail, with today's games hanging as paper receipts. Every screen should feel like part of that bar.
 
 ## Rules from Job (do not break)
-- **One font family everywhere: Bitter.** Mixed fonts read as AI.
+- **One font family everywhere: Fredoka** (round and friendly). Mixed fonts read as AI, and slab serifs like Bitter read as NYT Games/Wordle (Job, 2026-12-06).
 - **Flat colours, one light.** The lamp is the only light: a soft warm pool on the wall under it. Objects are lit from the top left and shaded with one hard-edged darker strip (cel shading), never smooth 3D gradients. The silver rail keeps its rounded look (Job wants it). Things that sit on something cast a small contact shadow: the cup on the counter, shelf cups, receipts under the rail.
 - **The cup is plain.** No game name, no curved text. Two tones only. One cup drawing for home, intros, results, shelf and share image.
 - **Receipts, not cards.** Sections are paper receipts (square, torn bottom, taped on top). Not rounded cards, corkboards, loyalty cards or sticky notes, and nothing tilted.
@@ -73,4 +73,8 @@ You're standing at a coffee bar at night. Behind the counter: a green tile wall,
 `src/ui/espresso.css` (colours, buttons, game screens, You/Friends), `src/ui/home.css` (back bar, shelf, rail, receipts), `src/ui/cup.js` (the cup), `src/ui/card.js` (share image).
 
 ## Prompt for an agent
-"Build this screen in the Daily Dose back-bar style from DESIGN.md: espresso-brown background, content on paper receipts with a torn bottom and a strip of tape, Bitter only, one gold pill button, flat colours, nothing tilted."
+"Build this screen in the Daily Dose back-bar style from DESIGN.md: green tile wall with a lamp glow, a wooden counter above the main button, content on paper receipts with a torn bottom and a strip of tape, Fredoka only, one gold pill button, flat colours, nothing tilted."
+
+## Game screens (Job, 2026-12-06, draft A in design/screens.html)
+The same back bar as home: green tile wall, lamp glow at the top, the card is a receipt hanging from the silver rail with the game's tape over it,
+and the gold button sits on the brown floor below the wooden counter. All paint lives at the end of `src/ui/espresso.css`.

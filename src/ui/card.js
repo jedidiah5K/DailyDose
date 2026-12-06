@@ -40,7 +40,7 @@ export function resultButtons(k) {
 }
 
 const SITE = 'daily-dose-azure.vercel.app';   // the game's address, printed on the card even when made on a test copy
-const TITLE = '"Bitter", Georgia, serif', READ = TITLE;
+const TITLE = '"Fredoka", system-ui, sans-serif', READ = TITLE;
 const TILT = [-2, 1.5, -1, 2, -1.5, 1];
 
 // The share image: the espresso bar. Your night in big type, the cup, and today's five tickets with your
