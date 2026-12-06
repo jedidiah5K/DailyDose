@@ -7,7 +7,7 @@ import { state, save, finish, resultFor, streak } from '../lib/store.js';
 import { lastwordStart, lastwordGuess } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { friendsOn } from './friends.js';
-import { gameHeader, wireHelp, burst, esc } from '../ui/shell.js';
+import { gameHeader, wireHelp, burst, esc, toaster } from '../ui/shell.js';
 
 // Last Word (Job, 2026-12-05): three closed lists a day ("The planets"). Keep naming them; one wrong answer
 // ends that list, a repeat costs nothing. The server holds the lists until each one ends.
@@ -37,8 +37,7 @@ export class LastWord extends Game {
   </main>`;
   wireHelp(app, 'lastword');
   const $ = q => app.querySelector(q);
-  let toastT = 0;
-  const say = t => { const m = $('#msg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(toastT); if (t) toastT = setTimeout(() => { m.textContent = ''; }, 2800); };
+  const say = toaster($('#msg'));
   const shake = () => { const b = $('.em-card'); b?.classList.remove('nope'); void b?.offsetWidth; b?.classList.add('nope'); };
   const cur = () => s.lists.findIndex(l => !l.done);
 
@@ -104,7 +103,7 @@ export class LastWord extends Game {
     if (got) { SOUNDS.link(Math.min(l.found.length, 12)); }
     if (l.found.length === l.total) { SOUNDS.chime(); buzz(30); burst('var(--c)'); say(`All ${l.total}!`); }
     else if (l.miss) { SOUNDS.miss(); buzz(10); shake(); say(`Not ${l.miss}. That ends it: ${l.found.length} of ${l.total}.`); }
-    else { SOUNDS.tap(); say(`${l.found.length} of ${l.total}.`); }
+    else { SOUNDS.tap(); say(''); }   // the counter on the receipt already says how many
     reveal(l);
     // a beat on the full list before the next one, so the ones you missed sink in
     setTimeout(() => {

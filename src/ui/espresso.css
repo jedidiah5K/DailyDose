@@ -85,7 +85,14 @@ body { font-weight: 500; }
 .game .bl-secs { color: var(--ink-2); font-weight: 800; }
 
 /* toast and loading */
-.game .v-msg.top { background: var(--esp); color: var(--cream); border: 3px solid var(--gold); border-radius: 999px; font-weight: 700; }
+/* game messages sit between the receipt and the main button, never over the title (Job, 2026-12-06).
+   On a game they float in the gap above the button, so nothing jumps when a message comes and goes. */
+.game .h-bottom { position: relative; }
+.game .v-msg.top { position: static; display: block; translate: none; width: auto; max-width: none; min-height: 0; margin: 0; padding: 0 .5rem;
+  background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--cream); font-weight: 700; text-align: center; text-wrap: balance; }
+.game .h-bottom > .v-msg.top { position: absolute; left: 0; right: 0; bottom: calc(100% - 2.2rem); }   /* in the gap above the button: nothing moves */
+.game .v-msg.top.pop { animation: msg-in .2s cubic-bezier(.23, 1, .32, 1); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(-.3rem); } }
 .game .h-skel i { background: linear-gradient(90deg, #EAD3AA, var(--cream), #EAD3AA); background-size: 200% 100%; }
 .game .next-in b { color: var(--esp); }
 
@@ -737,10 +744,14 @@ body { font-weight: 500; }
 .game .lw-out:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(43, 27, 18, .55); }
 @media (hover: hover) and (pointer: fine) { .game .lw-out:hover { background: #F3EADC; } }
 
-/* Side actions in every game (Undo, Hint, Give up): quiet underlined words, never a second pill next to the gold one (Job, 2026-12-06). */
-.game .hint-btn { min-height: 44px; padding: .55rem .5rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: rgba(43, 27, 18, .7);
-  font: 600 .9rem var(--read); text-decoration: underline; text-underline-offset: 3px; }
-.game .hint-btn:disabled { opacity: .35; text-decoration: none; }
+/* Side actions in every game (Undo, Hint, Give up, I'm out): small outlined buttons you can press, same as "I'm out"
+   (Job, 2026-12-06). Outline only, never gold, so the main button stays the one that stands out. */
+.game .hint-btn { min-height: 44px; padding: .5rem 1rem; background: #FBF8F2; border: 2px solid rgba(43, 27, 18, .55); border-radius: 99px;
+  box-shadow: 0 3px 0 rgba(43, 27, 18, .55); color: var(--esp); font: 700 .9rem var(--read); text-decoration: none;
+  transition: transform 120ms cubic-bezier(.23, 1, .32, 1), box-shadow 120ms cubic-bezier(.23, 1, .32, 1); }
+.game .hint-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 rgba(43, 27, 18, .55); }
+@media (hover: hover) and (pointer: fine) { .game .hint-btn:hover:not(:disabled) { background: #F3EADC; } }
+.game .hint-btn:disabled { opacity: .4; box-shadow: none; }
 .game .em-tools { gap: 1.2rem; }
 
 /* Ladder play: same look as its example. Words sit on wooden rungs, no letter boxes (Job: boxes read as Wordle).
@@ -766,7 +777,8 @@ body { font-weight: 500; }
 .game .ld-rung.goal { background: var(--cream); } .game .ld-rung.goal span { color: var(--esp); }
 .game .ld-input input { color: var(--cream); border-bottom-color: var(--cream); } .game .ld-input input::placeholder { color: rgba(242, 230, 216, .45); }
 .game .ld-input input:focus { border-bottom-color: var(--gold); }
-.game .ld-tools .hint-btn, .game .ld-tools .link-quiet { color: rgba(242, 230, 216, .8); }
+.game .ld-tools .link-quiet { color: rgba(242, 230, 216, .8); }
+.game .ld-tools .hint-btn { background: transparent; color: var(--cream); border-color: rgba(242, 230, 216, .7); box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }   /* on the dark wall */
 .game .ld-tools { justify-content: center; gap: 1.4rem; } .game .ld-tools .link-quiet { flex-basis: auto; }
 .game .ld-rung span.new.hit { background: none; color: #9FE3B2; }
 
@@ -807,7 +819,7 @@ body { font-weight: 500; }
 
 /* Job, 2026-12-06: the main button sits right under the receipt in the middle of the screen, not down on the counter;
    on desktop the game name is bigger and the receipt is wider with bigger text, centred on the page. */
-.game .h-bottom { margin-top: 0; padding-top: 1.4rem; }
+.game .h-bottom { margin-top: 0; padding-top: 2.6rem; }   /* room for a message above the button */
 .game .h-bottom .btn.wide { display: block; width: 100%; max-width: 20rem; margin-inline: auto; }   /* Enter: a button, not a bar (Job, 2026-12-06) */
 .screen.game:not(.friends):not(.me) > .g-play { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 52rem) and (min-height: 561px) {

@@ -109,7 +109,9 @@ export function burst(color) {
 // Messages pop up at the top, where the phone keyboard can't cover them, then fade.
 export function toaster(el) {
   let t = 0;
-  return msg => { el.textContent = msg; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); clearTimeout(t); if (msg) t = setTimeout(() => { el.textContent = ''; }, 2800); };
+  // the message sits just above the screen's main button (games redraw it, so find it each time); no button, it stays put
+  return msg => { const hb = el.closest('main')?.querySelector('.g-play .h-bottom'); if (hb && el.parentElement !== hb) hb.prepend(el);
+    el.textContent = msg; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); clearTimeout(t); if (msg) t = setTimeout(() => { el.textContent = ''; }, 2800); };
 }
 
 // Numbers roll up to their value instead of jumping.

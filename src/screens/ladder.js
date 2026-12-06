@@ -7,7 +7,7 @@ import { state, save, finish, resultFor, streak } from '../lib/store.js';
 import { ladderStart, ladderStep } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { friendsOn } from './friends.js';
-import { gameHeader, wireHelp, burst } from '../ui/shell.js';
+import { gameHeader, wireHelp, burst, toaster } from '../ui/shell.js';
 
 export const ladderLine = r => r.solved ? `${r.steps} step${r.steps === 1 ? '' : 's'}${r.steps === r.par ? ' · par' : ` · par ${r.par}`}` : 'Gave up';
 const WHY = { 'not a word': w => `${w.toUpperCase()} isn’t in our word list.`, 'change one letter': () => 'Change exactly one letter.', 'already used': () => 'You’ve used that word already.', 'four letters': () => 'Words have four letters.' };
@@ -39,8 +39,7 @@ export class Ladder extends Game {
   wireHelp(app, 'ladder');
   const $ = q => app.querySelector(q);
   // messages pop up at the top, where the phone keyboard can't cover them, then fade
-  let toastT = 0;
-  const say = t => { const m = $('#msg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(toastT); if (t) toastT = setTimeout(() => { m.textContent = ''; }, 2800); };
+  const say = toaster($('#msg'));
   // a wrong or rejected word shakes the ladder
   // …and selects the word, so typing the next try replaces it instead of doing nothing
   const shake = () => { const b = $('#body'); b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#w')?.select(); };

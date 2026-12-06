@@ -7,7 +7,7 @@ import { state, save, finish, resultFor, streak } from '../lib/store.js';
 import { warmerStart, warmerGuess } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { friendsOn } from './friends.js';
-import { gameHeader, wireHelp, burst, esc } from '../ui/shell.js';
+import { gameHeader, wireHelp, burst, esc, toaster } from '../ui/shell.js';
 
 // Warmer (Job, 2026-12-05): one secret word a day. Every guess gets a rank by meaning: #1 is the word,
 // #2 its nearest neighbour, and so on through the whole word list. The server holds the word and the ranks.
@@ -41,8 +41,7 @@ export class Warmer extends Game {
   </main>`;
   wireHelp(app, 'warmer');
   const $ = q => app.querySelector(q);
-  let toastT = 0;
-  const say = t => { const m = $('#msg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(toastT); if (t) toastT = setTimeout(() => { m.textContent = ''; }, 2800); };
+  const say = toaster($('#msg'));
   const shake = () => { const b = $('.em-card'); b?.classList.remove('nope'); void b?.offsetWidth; b?.classList.add('nope'); $('#w')?.select(); };
   const bar = r => r === 1 ? 100 : Math.max(3, Math.round(100 * (1 - Math.log(r) / Math.log(s.n || 5000))));
   const row = (g, cls = '') => `<li class="wm-${band(g.r)} ${cls}"><i style="width:${bar(g.r)}%"></i><span>${esc(g.w)}${g.h ? ' <small>hint</small>' : ''}</span><b>#${g.r}</b></li>`;

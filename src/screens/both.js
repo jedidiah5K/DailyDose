@@ -7,7 +7,7 @@ import { state, save, finish, resultFor, streak } from '../lib/store.js';
 import { bothStart, bothGuess } from '../lib/cloud.js';
 import { SOUNDS, buzz } from '../ui/feedback.js';
 import { friendsOn } from './friends.js';
-import { gameHeader, wireHelp, burst, esc } from '../ui/shell.js';
+import { gameHeader, wireHelp, burst, esc, toaster } from '../ui/shell.js';
 
 // Both (Job, 2026-12-06, in Imposter's place): five two-part prompts ("Has wings AND isn't a bird").
 // Type one thing that fits both. Three tries a prompt; rarer answers score more (1-3 points, out of 15).
@@ -40,8 +40,7 @@ export class Both extends Game {
   </main>`;
   wireHelp(app, 'both');
   const $ = q => app.querySelector(q);
-  let toastT = 0;
-  const say = t => { const m = $('#msg'); m.textContent = t; m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop'); clearTimeout(toastT); if (t) toastT = setTimeout(() => { m.textContent = ''; }, 2800); };
+  const say = toaster($('#msg'));
   const shake = () => { const b = $('.em-card'); b?.classList.remove('nope'); void b?.offsetWidth; b?.classList.add('nope'); };
   const cur = () => s.prompts.findIndex(p => !p.done);
   // "Has wings AND isn't a bird" -> both halves, the AND set apart
