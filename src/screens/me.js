@@ -89,7 +89,7 @@ export class YouScreen extends Screen {
 
   $('.you-fonts').addEventListener('click', e => {
     const b = e.target.closest('[data-font]'); if (!b) return;
-    setFont(b.dataset.font);
+    setFont(b.dataset.font, true);
     app.querySelectorAll('.you-fonts button').forEach(x => x.setAttribute('aria-checked', x === b));
   });
 

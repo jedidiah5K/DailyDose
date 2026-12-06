@@ -14,10 +14,12 @@ export const FONTS = [
   ['fredoka', 'Fredoka', "'Fredoka', system-ui, sans-serif"],
 ];
 const tryOut = new URLSearchParams(location.search).get('font');
-export const fontNow = () => { if (tryOut) return tryOut; try { return localStorage.getItem('dose:font') || 'young'; } catch { return 'young'; } };
-export function setFont(k) {
+export const fontNow = () => { if (tryOut) return tryOut; try { return localStorage.getItem('dose:font2') || 'young'; } catch { return 'young'; } };
+// keep = the player picked it; on start-up nothing is saved, so changing the default reaches everyone
+// ('dose:font2': the first version saved the default on every visit and pinned phones to it)
+export function setFont(k, keep = false) {
   const f = FONTS.find(x => x[0] === k) || FONTS[0];
   for (const v of ['--serif', '--read']) document.documentElement.style.setProperty(v, f[2]);
-  if (tryOut) return;
-  try { localStorage.setItem('dose:font', f[0]); } catch {}
+  if (tryOut || !keep) return;
+  try { localStorage.setItem('dose:font2', f[0]); } catch {}
 }
