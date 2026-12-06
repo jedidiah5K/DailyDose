@@ -56,6 +56,8 @@ const HOWTO = {
     demo: `<div class="demo"><p>🧙 👓 ⚡</p><b>HARRY POTTER</b></div>` },
   imposter: { name: 'Imposter', steps: ['Four names. Three of them share something.', 'Tap the one that doesn’t belong. One tap, no take-backs.', 'The link is shown after every round.', 'Five rounds a day.'],
     demo: `<div class="demo"><p>Drake · The Weeknd · Bieber · <b>Rihanna</b></p></div>` },
+  both: { name: 'Both', steps: ['Five prompts a night, like “has wings AND isn’t a bird”.', 'Type one thing that fits both halves. Small typos are fine.', 'Three tries a prompt. Stuck? Pass.', 'Rarer answers score more: 1 point for a popular pick, 2 for a good one, 3 for a rare one. Out of 15.'],
+    demo: `<div class="demo"><p>Has wings AND isn’t a bird</p><b>BAT · +1  ·  PEGASUS · +3</b></div>` },
   queue: { name: 'Queue', steps: ['Put five things in order, like oldest to youngest.', 'Tap two cards to swap them, then Serve.', 'Right spots turn green and lock. The rest show an arrow: move up or move down.', 'Five tries to get the whole queue right.'],
     demo: `<div class="demo"><p>🟩⬛⬛🟩⬛</p><p>🟩🟩⬛🟩🟩</p><p>🟩🟩🟩🟩🟩</p></div>` },
   lastword: { name: 'Last Word', steps: ['Three lists a night, like “the planets” or “the Spice Girls”.', 'Keep naming them, one at a time. Small typos are fine, and a repeat costs nothing.', 'One wrong answer ends the list. Out of ideas? Tap I’m out.', 'Your score is every answer you named, across all three.'],

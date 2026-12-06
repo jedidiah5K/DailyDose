@@ -29,7 +29,7 @@ body { font-weight: 500; }
 .game.drop { --c: #1F9A5D; }
 .game.mlink { --c: #3D6FD9; }
 .game.ladder { --c: #C9A46A; }
-.g-emoji, .game.emoji { --c: #E0602F; --on-c: #fff; } .g-imposter, .game.imposter { --c: #C2334F; --on-c: #fff; }
+.g-emoji, .game.emoji { --c: #E0602F; --on-c: #fff; } .g-imposter, .game.imposter, .g-both, .game.both { --c: #C2334F; --on-c: #fff; }
 .game.emoji { }
 .game.imposter { }
 
@@ -559,3 +559,6 @@ body { font-weight: 500; }
 .game .h-intro h2 em { font-style: normal; }
 /* one look for every game header: name and number, no per-game icon badge */
 .game .gm-title .gi { display: none; }
+
+/* Both: the prompt, with AND set apart in the game colour */
+.bo-q { font: 600 1.35rem/1.25 var(--read); color: var(--esp); text-wrap: balance; } .bo-and { display: block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin: .2em 0; }

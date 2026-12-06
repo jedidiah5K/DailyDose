@@ -73,6 +73,8 @@ export const lastwordGuess = (k, w) => rpc('dose_lastword_guess', { p_k: k, p_gu
 export const warmerStart = () => rpc('dose_warmer_start');
 export const warmerGuess = w => rpc('dose_warmer_guess', { p_guess: w });
 export const imposterStart = () => rpc('dose_imposter_start');
+export const bothStart = () => rpc('dose_both_start');
+export const bothGuess = (k, guess) => rpc('dose_both_guess', { p_k: k, p_guess: guess });
 export const imposterPick = (k, name) => rpc('dose_imposter_pick', { p_k: k, p_name: name });
 export const blendStart = () => rpc('dose_blend_start');
 export const blendOpen = k => rpc('dose_blend_open', { p_k: k });
