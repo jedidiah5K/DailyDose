@@ -132,5 +132,17 @@ html, body { background: #2B1B12; }
 }
 
 /* the name written on the home cup in marker, and the game under it (the one you're pointing at, else the next one) */
-.cup-note text { font-family: var(--serif); font-weight: 700; fill: #FBF3E6; text-anchor: middle; }
-.cup-note .cup-game { font-weight: 400; fill: #EBD3B4; }
+.cup-note text { font-family: var(--serif); font-weight: 700; fill: #140C07; text-anchor: middle; }   /* black marker (Job, 2026-12-06) */
+.cup-note .cup-game { font-weight: 400; }
+
+/* picking a game: its receipt tears off the rail, the bottom-right corner lifting first, then the paper flips away
+   and the game opens (Job, 2026-12-06). The tape stays behind on the rail. */
+.bh-tickets li.tearing { z-index: 5; filter: none; }
+.bh-tickets li.tearing .tk { transform-origin: 0 0; animation: tk-tear 520ms cubic-bezier(.5, 0, .75, 0) forwards; }
+@keyframes tk-tear {
+  0%   { transform: none; }
+  30%  { transform: rotate(-3deg) skewY(2deg) translateY(.2rem); }
+  55%  { transform: perspective(40rem) rotate(9deg) rotateY(-25deg) translate(.4rem, 1rem); opacity: 1; }
+  100% { transform: perspective(40rem) rotate(24deg) rotateY(-90deg) translate(2rem, 7rem) scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bh-tickets li.tearing .tk { animation: none; } }

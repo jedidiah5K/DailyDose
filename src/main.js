@@ -40,6 +40,14 @@ function show() {
   } else go();
 }
 addEventListener('hashchange', show);
+// a soft sound when a mouse moves onto a button, link or ticket (mouse only: phones have no hover)
+let lastHover = null;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const t = e.target.closest('button:not(:disabled), a[href], .tk');
+  if (t && t !== lastHover) SOUNDS.hover();
+  lastHover = t;
+});
 
 // Every countdown on screen ([data-cd]) ticks from here; at local midnight the new puzzles load.
 // Checked by date, not by the exact second, so a phone that slept through midnight still catches up.

@@ -50,6 +50,10 @@ const play = fn => (...a) => { if (!state.settings.sounds) return; unlock(); if 
 const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093];
 export const SOUNDS = {
   tap: play(() => tone(1500, 0, .05, 'sine', .04)),
+  // pointer over a button or ticket: a soft paper flick, quieter than a tap
+  hover: play(() => { noise(0, .025, .035, 4200); tone(2100, 0, .02, 'sine', .012); }),
+  // a receipt torn off the rail: a few quick rough bursts sliding down in pitch, then the paper flips
+  rip: play(() => { [5200, 4300, 3500, 2800, 2200].forEach((f, i) => noise(i * .035, .05, .11, f)); tone(700, .2, .12, 'triangle', .04, 1400); }),
   // a tile clicking round a quarter turn
   turn: play(() => { noise(0, .02, .12, 3200); tone(1900, 0, .03, 'triangle', .025); }),
   // another building joins the circuit: a small rising blip

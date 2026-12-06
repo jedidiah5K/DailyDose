@@ -67,6 +67,14 @@ export class Hub extends Screen {
     // the cup shows the game your pointer (or keyboard focus) is on, back to the next game when you leave the rail
     const onCup = $('.cup-game'), rail = $('.bh-tickets'), base = onCup.textContent;
     const point = e => { const t = e.target.closest('.tk'); onCup.textContent = t ? t.querySelector('b').textContent : base; };
+    // a ticket tears off and flips you into its game; one tear at a time
+    rail.addEventListener('click', e => {
+      const t = e.target.closest('.tk'); if (!t || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); if (rail.classList.contains('busy')) return;
+      rail.classList.add('busy'); t.parentElement.classList.add('tearing'); SOUNDS.rip(); buzz();
+      const go = () => { location.hash = t.getAttribute('href'); };
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? go() : setTimeout(go, 480);
+    });
     rail.addEventListener('pointerover', point); rail.addEventListener('focusin', point);
     rail.addEventListener('pointerleave', () => { onCup.textContent = base; }); rail.addEventListener('focusout', () => { onCup.textContent = base; });
     // guests: Sign up stays one tap away (Job, 2026-11-16: "easier to find the register")
