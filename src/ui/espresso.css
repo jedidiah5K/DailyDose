@@ -829,3 +829,10 @@ body, .screen, .screen.game { font-weight: 400; }
 .tabbar .tab svg { display: none; }
 .tabbar .tab { padding-block: .75rem; }
 .tabbar .tab span { font-size: 1rem; }
+
+/* Last Word "did you mean": the name is one tap */
+.game .lw-sugg { margin: .7rem 0 0; text-align: center; font-size: 1rem; animation: rise .2s ease-out; }
+.game .lw-sugg button { margin: 0 .15rem; padding: .3rem .8rem; border: 0; border-radius: 999px; background: var(--c); color: var(--esp); font: inherit; font-weight: 700; cursor: pointer; }
+.game .lw-sugg button:active { transform: scale(.96); }
+.game .lw-sugg span { color: #7D5C40; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .game .lw-sugg { animation: none; } }

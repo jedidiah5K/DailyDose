@@ -52,6 +52,7 @@ export class LastWord extends Game {
       <p class="eyebrow">${esc(l.q)}</p>
       <p class="lw-count"><b>${l.found.length}</b> of ${l.total}</p>
       <form id="form" autocomplete="off"><ul class="lw-list" aria-label="Named so far">${l.found.map((n, k) => `<li class="${k === fresh ? 'new' : ''}">${esc(n)}</li>`).join('')}<li class="lw-slot"><input id="w" maxlength="40" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="type…"></li>${'<li class="off"></li>'.repeat(l.total - l.found.length - 1)}</ul></form>
+      <p class="lw-sugg" id="sugg" hidden></p>
       <button class="lw-out" id="out" type="button">I’m out of ideas, end this list</button>
     </div>
     <div class="em-dots">${s.lists.map((q, k) => `<i class="${q.done ? (q.found.length === q.total ? 'ok' : 'x') : k === i ? 'now' : ''}"></i>`).join('')}</div>
@@ -83,7 +84,16 @@ export class LastWord extends Game {
     if (gone) return;
     s = r;
     // nearly there: the server names it instead of ending the list (3 a day); Enter takes it
-    if (r.nudge) { busy = false; SOUNDS.tick(); say(`Did you mean ${r.nudge}?`); const b = $('#w'); b.value = r.nudge; b.focus(); b.select(); return; }
+    if (r.nudge) {
+      busy = false; SOUNDS.tick(); buzz(6);
+      // one tap takes it; typing anything else just carries on
+      const box = $('#sugg'), b = $('#w');
+      box.innerHTML = `Did you mean <button type="button">${esc(r.nudge)}</button>?${r.nudges_left > 0 ? '' : ' <span>(last one today)</span>'}`;
+      box.hidden = false; box.querySelector('button').onclick = () => { box.hidden = true; send(r.nudge); };
+      b.value = ''; b.oninput = () => { box.hidden = true; b.oninput = null; }; b.focus();
+      return;
+    }
+    if ($('#sugg')) $('#sugg').hidden = true;
     const l = s.lists[i], got = l.found.length > before;
     if (!l.done) {
       busy = false;
