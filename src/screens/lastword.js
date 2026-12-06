@@ -51,9 +51,8 @@ export class LastWord extends Game {
     $('#body').innerHTML = `<div class="em-card">
       <p class="eyebrow">${l.e} ${esc(l.q)}</p>
       <p class="lw-count"><b>${l.found.length}</b> of ${l.total}</p>
-      <ul class="lw-list" aria-label="Named so far">${l.found.map((n, k) => `<li class="${k === fresh ? 'new' : ''}">${esc(n)}</li>`).join('')}${'<li class="off"></li>'.repeat(l.total - l.found.length)}</ul>
-      <form id="form" autocomplete="off"><input id="w" maxlength="40" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="Name one"></form>
-      <div class="em-tools"><button class="hint-btn" id="out" type="button">I’m out</button></div>
+      <form id="form" autocomplete="off"><ul class="lw-list" aria-label="Named so far">${l.found.map((n, k) => `<li class="${k === fresh ? 'new' : ''}">${esc(n)}</li>`).join('')}<li class="lw-slot"><input id="w" maxlength="40" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="type…"></li>${'<li class="off"></li>'.repeat(l.total - l.found.length - 1)}</ul></form>
+      <button class="lw-out" id="out" type="button">I’m out of ideas, end this list</button>
     </div>
     <div class="em-dots">${s.lists.map((q, k) => `<i class="${q.done ? (q.found.length === q.total ? 'ok' : 'x') : k === i ? 'now' : ''}"></i>`).join('')}</div>
     <div class="h-bottom"><button class="btn wide" id="go" type="button">Enter</button></div>`;

@@ -722,3 +722,45 @@ body { font-weight: 500; }
 .game .ex-heat em { font-style: normal; text-align: right; color: #7D5C40; } .game .ex-heat .hit { color: #C2334F; } .game .ex-heat .hit em { color: #C2334F; }
 @media (prefers-reduced-motion: reduce) { .game .ex li { animation: none; } }
 .game .ex-both .ex-q { display: block; }
+
+/* Last Word play (Job, 2026-12-06): you type straight into the next empty square, which is wider and solid; the rest stay dashed.
+   "I'm out" is a quiet underlined line under the card, so the gold Enter is the only button that looks like a button. */
+.game .lw-list .lw-slot { flex: none; width: 6.5rem; min-height: 0; padding: 0; border: 2px solid var(--esp); background: #FFFDF8; box-shadow: 0 0 0 3px var(--gold); }
+.game .lw-slot input { width: 100%; height: 100%; min-height: 0; padding: .3rem .4rem; border: 0; background: none; outline: 0; text-align: center;
+  font: 600 1rem var(--read); color: var(--esp); }
+.game .lw-slot input::placeholder { color: rgba(43, 27, 18, .4); }
+.game .lw-out { display: block; margin: .9rem auto 0; padding: .6rem .4rem; min-height: 44px; background: none; border: 0; color: rgba(43, 27, 18, .7);
+  font: 600 .9rem var(--read); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Side actions in every game (Undo, Hint, Give up): quiet underlined words, never a second pill next to the gold one (Job, 2026-12-06). */
+.game .hint-btn { min-height: 44px; padding: .55rem .5rem; border: 0; border-radius: 0; background: none; box-shadow: none; color: rgba(43, 27, 18, .7);
+  font: 600 .9rem var(--read); text-decoration: underline; text-underline-offset: 3px; }
+.game .hint-btn:disabled { opacity: .35; text-decoration: none; }
+.game .em-tools { gap: 1.2rem; }
+
+/* Ladder play: same look as its example. Words sit on wooden rungs, no letter boxes (Job: boxes read as Wordle).
+   Changed letter = orange underlined, letter already matching the goal = green, the goal word sits on a dark rung. */
+.game .ld-ladder { gap: .5rem; }
+.game .ld-rung { display: flex; justify-content: center; gap: .5rem; padding: .35rem 0; border-top: 6px solid #B07B4C; }
+.game .ld-rung::before { display: none; }
+.game .ld-rung span, .game .ld-rung span.new, .game .ld-rung span.hit, .game .ld-rung.top span, .game .ld-rung.goal span {
+  width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--esp); font: 700 1.6rem var(--read); }
+.game .ld-rung span.hit { color: #2F8A4E; }
+.game .ld-rung span.new { color: #C25A1C; text-decoration: underline 3px; text-underline-offset: 5px; }
+.game .ld-rung.goal { border-radius: 6px; border-top: 0; background: var(--esp); }
+.game .ld-rung.goal span { color: var(--gold); }
+.game .ld-input input { width: 8rem; border: 0; border-bottom: 3px solid var(--esp); border-radius: 0; background: none; box-shadow: none; text-align: center;
+  letter-spacing: .5rem; font: 700 1.6rem var(--read); }
+.game .ld-input input:focus { box-shadow: none; border-bottom-color: #C25A1C; }
+.game .ld-ladder::before, .game .ld-ladder::after { width: 8px; border: 0; border-radius: 4px; background: #8A5A34; box-shadow: none; }
+.game .ld-rung { margin-inline: -1.6rem; }
+/* Ladder plays on the green wall, not a receipt: cream letters, light green hits, gold changes, the goal on a cream rung. */
+.game .ld-rung span, .game .ld-rung.top span { color: var(--cream); }
+.game .ld-rung span.hit { color: #9FE3B2; }
+.game .ld-rung span.new { color: var(--gold); }
+.game .ld-rung.goal { background: var(--cream); } .game .ld-rung.goal span { color: var(--esp); }
+.game .ld-input input { color: var(--cream); border-bottom-color: var(--cream); } .game .ld-input input::placeholder { color: rgba(242, 230, 216, .45); }
+.game .ld-input input:focus { border-bottom-color: var(--gold); }
+.game .ld-tools .hint-btn, .game .ld-tools .link-quiet { color: rgba(242, 230, 216, .8); }
+.game .ld-tools { justify-content: center; gap: 1.4rem; } .game .ld-tools .link-quiet { flex-basis: auto; }
+.game .ld-rung span.new.hit { background: none; color: #9FE3B2; }
