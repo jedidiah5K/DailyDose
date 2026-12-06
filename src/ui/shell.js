@@ -25,7 +25,7 @@ const TABS = [['today', '#', 'Today', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
   ['friends', '#friends', 'Friends', '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.7-3.2 2.8-5 5.5-5s4.8 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.5 14.2c2.3-.3 4.3 1.2 5 4.3"/>'],
   ['me', '#me', 'You', '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>']];
 export const tabBar = (active, fab = '') => `<nav class="tabbar" aria-label="Main">
-  ${TABS.map(([k, href, label, d]) => `<a href="${href}" class="tab${k === active ? ' on' : ''}"${k === active ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span>${label}</span></a>`).join('')}
+  ${TABS.map(([k, href, label, d]) => `<a href="${href}" class="tab${k === active ? ' on' : ''}"${k === active ? ' aria-current="page"' : ''}><span>${label}</span></a>`).join('')}
   ${fab}
 </nav>`;
 

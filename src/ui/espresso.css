@@ -821,3 +821,8 @@ html { font-synthesis: none; }   /* one-weight fonts (Instrument Serif) stay tru
 .game .you-fonts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .game .you-fonts button { padding: .55rem 1rem; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .3); color: var(--cream); font-size: 1.15rem; cursor: pointer; }
 .game .you-fonts button[aria-checked="true"] { background: var(--gold); color: var(--esp); }
+
+/* tab bar: words only, no icons (Job, 2026-12-06) */
+.tabbar .tab svg { display: none; }
+.tabbar .tab { padding-block: .75rem; }
+.tabbar .tab span { font-size: 1rem; }
