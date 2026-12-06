@@ -5,11 +5,15 @@ html, body { background: #2B1B12; }
   max-width: none; margin: 0; padding: 0 0 calc(6.5rem + env(safe-area-inset-bottom)); min-height: 100dvh; color: var(--foam);
   font-family: var(--read); display: flex; flex-direction: column; }
 .bh-in { width: 100%; max-width: 30rem; margin: 0 auto; padding: 0 1.25rem; }
-.bh-lower { flex: 1; display: flex; flex-direction: column; }
+.bh-lower { display: flex; flex-direction: column; }
 
-/* the back bar: green subway tiles, flat (Job: every shape one colour, no glow or shading) */
-.bh-scene { position: relative; overflow: hidden; padding-top: calc(env(safe-area-inset-top) + 1rem);
-  background: #1D3730; }
+/* the back bar: green subway tiles. One light source, the lamp (Job, 2026-12-06): a soft pool of warm light on the wall
+   under it; everything else is lit from the top left and shaded in flat strips. The wall takes any spare height, so a
+   tall phone shows more wall instead of an empty floor. */
+.bh-scene { position: relative; overflow: hidden; padding-top: calc(env(safe-area-inset-top) + 1rem); flex: 1 0 auto; display: flex; flex-direction: column;
+  background: radial-gradient(26rem 22rem at 50% 2.5rem, rgba(255, 214, 140, .17), rgba(255, 214, 140, .06) 55%, transparent 100%), #1D3730; }
+.bh-scene > .bh-in { flex: 1; display: flex; flex-direction: column; }
+.bh-top { margin-bottom: 2.5rem; }
 .bh-scene::before { content: ''; position: absolute; inset: 0; opacity: .55; pointer-events: none;
   background: linear-gradient(#10221C 2px, transparent 2px) 0 0 / 100% 1.4rem,
     linear-gradient(90deg, #10221C 2px, transparent 2px) 0 0 / 2.8rem 2.8rem,
@@ -18,13 +22,14 @@ html, body { background: #2B1B12; }
 .bar-home > * { flex-shrink: 0; }   /* the page scrolls; nothing gets squashed (the scene clips its overflow) */
 .bh-lamp { position: absolute; left: 50%; top: 0; width: 2px; height: 2.2rem; translate: -50% 0; background: #0D1A15; z-index: 1; }
 .bh-lamp::after { content: ''; position: absolute; left: 50%; top: 2.1rem; width: 3.4rem; height: 1.4rem; translate: -50% 0; border-radius: 1.7rem 1.7rem .25rem .25rem;
-  background: var(--crema); }
+  background: linear-gradient(90deg, var(--crema) 0 58%, #C48A3F 58%); box-shadow: inset 0 -.22rem 0 #FFE4A8; }
 /* a shelf of cups: one per game, coloured in once you've played it */
 .bh-shelf { grid-column: 1; grid-row: 2; position: relative; display: flex; gap: .55rem; margin-top: 1rem; padding: 0 .25rem; height: 2rem; align-items: flex-end;
   border-bottom: .45rem solid var(--wood); box-shadow: 0 3px 0 #1C110B; }
-.bh-shelf svg { width: 1.15rem; height: auto; }
+.bh-shelf svg { width: 1.15rem; height: auto; filter: drop-shadow(.14rem 0 0 rgba(28, 17, 11, .35)); }
 /* the wooden counter the cup stands on */
-.bh-counter { position: relative; z-index: 2; height: 1.8rem; margin-top: -1rem; background: linear-gradient(#A8733F 0 .4rem, #7A4F2C .4rem); box-shadow: 0 .4rem 0 #1C110B; }
+/* a thick slab: lit top surface, a bright line along the front edge, darker front face, a shadow on the floor */
+.bh-counter { position: relative; z-index: 2; height: 2.1rem; margin-top: -1.1rem; background: linear-gradient(#B07A43 0 .6rem, #D9A263 .6rem .72rem, #7A4F2C .72rem); box-shadow: 0 .45rem 0 #1C110B, 0 .9rem 1.2rem rgba(0, 0, 0, .35); }
 
 .bh-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
 .bh-mark { font: 800 1.15rem/1 var(--serif); text-transform: none; margin: 0; white-space: nowrap; }
@@ -38,17 +43,17 @@ html, body { background: #2B1B12; }
 .bh-menu svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
 
 /* the stage: greeting top-left, the cup on the right, the order and the button under the greeting */
-.bh-stage { position: relative; display: grid; grid-template-columns: 1fr minmax(9rem, 44%); align-items: end; column-gap: .5rem; margin-top: 2.5rem; }
+.bh-stage { position: relative; display: grid; grid-template-columns: 1fr minmax(9rem, 44%); align-items: end; column-gap: .5rem; margin-top: auto; }
 .bh-hello { grid-column: 1; grid-row: 1; align-self: start; margin: .5rem 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.35); font: 800 clamp(2rem, 9vw, 2.4rem)/1.02 var(--serif); text-wrap: balance; }
 .bh-hello em { font-style: normal; color: var(--crema); }
 /* the cup stands ON the counter: drawn in front of it, its base and shadow resting on the counter's lit top edge */
-.bh-stage .cup { position: relative; z-index: 3; grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; margin-bottom: -.4rem; }
+.bh-stage .cup { position: relative; z-index: 3; grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; margin-bottom: -.75rem; }
 .bh-order { grid-column: 1; grid-row: 3; padding-bottom: 2.2rem; }   /* the button sits well clear of the counter */
 .bh-order p { margin: .75rem 0 0; color: var(--mute); font-size: .95rem; max-width: 18ch; }
 .bh-order b { color: var(--foam); font-variant-numeric: tabular-nums; }
 .bh-pull { margin-top: 1rem; min-height: 3.4rem; padding: 0 1.5rem; border-radius: 99px; border: 0; background: var(--crema); color: var(--esp);
-  font: 800 1.05rem var(--serif); box-shadow: 0 4px 0 var(--edge); transition: transform 140ms cubic-bezier(.23, 1, .32, 1), box-shadow 140ms cubic-bezier(.23, 1, .32, 1); }
-.bh-pull:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+  font: 800 1.05rem var(--serif); box-shadow: 0 4px 0 var(--edge), .25rem .6rem .9rem rgba(0, 0, 0, .3); transition: transform 140ms cubic-bezier(.23, 1, .32, 1), box-shadow 140ms cubic-bezier(.23, 1, .32, 1); }
+.bh-pull:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge), .1rem .25rem .4rem rgba(0, 0, 0, .3); }
 .bh-pull:disabled { opacity: .7; }
 
 /* the cup (shared with the game screens): colours live in the SVG, here only type and steam */
@@ -62,14 +67,16 @@ html, body { background: #2B1B12; }
    small receipts taped to it, each with tape in the game's colour, torn at the bottom (Job, 2026-12-05) */
 .bh-rail { position: relative; margin-top: 1.6rem; }
 .bh-tickets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem .5rem; align-items: start; }
-.bh-tickets li { position: relative; padding-top: .45rem; }
+/* each receipt (and the rail) casts a short soft shadow down and to the right; drop-shadow follows the torn edge */
+.bh-tickets li { position: relative; padding-top: .45rem; filter: drop-shadow(.2rem .35rem .3rem rgba(0, 0, 0, .4)); }
 /* each slot draws its piece of the rail; side by side they join into one bar per row */
 .bh-tickets li::before { content: ''; position: absolute; z-index: 2; left: -.3rem; right: -.3rem; top: 0; height: .75rem; pointer-events: none;
   background: linear-gradient(#E8ECEF 0 .25rem, #B9C0C6 .25rem .55rem, #8E979E .55rem); }
 .bh-tickets li:nth-child(3n+1)::before { left: -.5rem; border-radius: .4rem 0 0 .4rem; }
 .bh-tickets li:is(:nth-child(3n), :last-child)::before { right: -.5rem; border-radius: 0 .4rem .4rem 0; }
 .bh-tickets li::after { content: ''; position: absolute; z-index: 3; left: 50%; top: .1rem; translate: -50% 0; width: 1.9rem; height: 1.1rem; background: var(--c); opacity: .92; pointer-events: none; }
-.tk { --z: .25rem; display: block; padding: 1rem .55rem calc(.6rem + var(--z)); background: #FBF8F2; color: #2B1B12; text-decoration: none;
+.tk { --z: .25rem; display: block; padding: 1rem .55rem calc(.6rem + var(--z)); background: linear-gradient(#ECE5DA, #FBF8F2 .45rem) #FBF8F2;   /* paper curls a little under the tape */
+  color: #2B1B12; text-decoration: none;
   transition: transform 140ms cubic-bezier(.23, 1, .32, 1);
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat;
           mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat; }
@@ -87,7 +94,7 @@ html, body { background: #2B1B12; }
   font-style: normal; color: var(--esp); background: var(--crema); box-shadow: 0 0 0 3px var(--esp); }
 .bh-friends i:nth-child(2) { background: #7BC8A4; } .bh-friends i:nth-child(3) { background: var(--foam); }
 .bh-friends span { margin-left: 1rem; } .bh-friends b { color: var(--foam); }
-.bh-foot { margin: auto 0 0; padding-top: 1.5rem; text-align: center; font-size: .8rem; color: #8F7864; font-variant-numeric: tabular-nums; }
+.bh-foot { margin: 0; padding-top: 1.5rem; text-align: center; font-size: .8rem; color: #8F7864; font-variant-numeric: tabular-nums; }
 
 @media (hover: hover) and (pointer: fine) { .tk:hover { transform: translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .cup .steam { animation: none !important; opacity: .35; } .tk, .bh-pull { transition: none; } }
@@ -98,13 +105,14 @@ html, body { background: #2B1B12; }
   .bh-in { max-width: 60rem; padding: 0 2.5rem; }
   .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
   .bh-mark { font-size: 1.35rem; }
-  .bh-stage { grid-template-columns: 1fr 18rem; column-gap: 3rem; margin-top: 4rem; }
+  .bh-stage { grid-template-columns: 1fr 18rem; column-gap: 3rem; }
+  .bh-top { margin-bottom: 4rem; }
   .bh-hello { font-size: clamp(2.8rem, 4.6vw, 3.6rem); margin-top: 1rem; }
   .bh-shelf { width: fit-content; gap: .9rem; height: 2.6rem; padding-right: 2rem; }
   .bh-shelf svg { width: 1.5rem; }
   .bh-order p { font-size: 1.05rem; max-width: none; }
   .bh-pull { min-height: 3.75rem; padding: 0 2.2rem; font-size: 1.15rem; }
-  .bh-counter { height: 2.4rem; margin-top: -1.3rem; }
+  .bh-counter { height: 2.6rem; margin-top: -1.4rem; }
   .bh-rail { margin-top: 2.4rem; }
   .bh-tickets { grid-template-columns: repeat(6, 1fr); gap: .8rem; }
   .bh-tickets li:nth-child(3n+1)::before, .bh-tickets li:nth-child(3n)::before { left: -.3rem; right: -.3rem; border-radius: 0; }

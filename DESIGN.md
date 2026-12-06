@@ -38,7 +38,7 @@ shape:
   rail: "silver bar, light/mid/dark stripes (#E8ECEF / #B9C0C6 / #8E979E), rounded ends"
   button: "pill (999px), gold fill, espresso text, 4px hard shadow in gold-edge; pressed = moves down 3px"
   input: "3px espresso border, 12px radius, #FFF8EA fill"
-  cup: "flat takeaway cup, src/ui/cup.js. No shading, no writing on the sleeve, soft blurred steam only when finished"
+  cup: "flat takeaway cup, src/ui/cup.js. Two flat tones (lit left, shaded right strip), a small contact shadow, no writing on the sleeve, soft blurred steam only when finished"
 ---
 
 # Daily Dose back bar
@@ -48,8 +48,8 @@ You're standing at a coffee bar at night. Behind the counter: a green tile wall,
 
 ## Rules from Job (do not break)
 - **One font family everywhere: Bitter.** Mixed fonts read as AI.
-- **Flat colours.** No gradients or 3D shading on cups, cards or icons. The only exception is the silver rail, which Job wants round-looking.
-- **The cup is plain.** No game name, no curved text, no shading. One cup drawing for home, intros, results, shelf and share image.
+- **Flat colours, one light.** The lamp is the only light: a soft warm pool on the wall under it. Objects are lit from the top left and shaded with one hard-edged darker strip (cel shading), never smooth 3D gradients. The silver rail keeps its rounded look (Job wants it). Things that sit on something cast a small contact shadow: the cup on the counter, shelf cups, receipts under the rail.
+- **The cup is plain.** No game name, no curved text. Two tones only. One cup drawing for home, intros, results, shelf and share image.
 - **Receipts, not cards.** Sections are paper receipts (square, torn bottom, taped on top). Not rounded cards, corkboards, loyalty cards or sticky notes, and nothing tilted.
 - **Receipts stay small.** Name, one short line, a status. No icons stuffed in.
 - **One main button per screen**, the gold pill. Everything else is a quiet text link.
@@ -65,7 +65,7 @@ You're standing at a coffee bar at night. Behind the counter: a green tile wall,
 ## Don't
 - Fake messiness (random tilts, scattered pins, wobbly borders).
 - Stock shapes (sine-wave steam, emoji as decoration, generic mugs).
-- Purple/blue gradients, glow, glassmorphism, drop shadows that blur.
+- Purple/blue gradients, glow, glassmorphism, big blurry glow shadows (keep shadows short and close to the object).
 - A second display font, a typewriter font, a pixel font.
 - Two equally loud buttons.
 
