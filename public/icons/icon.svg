@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FAF7F2"/><rect x="104" y="104" width="140" height="140" rx="22" fill="#6AA5EC"/><rect x="268" y="104" width="140" height="140" rx="22" fill="#F2C94C"/><rect x="104" y="268" width="140" height="140" rx="22" fill="#F2906F"/><rect x="268" y="268" width="140" height="140" rx="22" fill="#B9A0EC"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Daily Dose icon (Job, 2026-12-06): the takeaway cup on the green tile wall, flat colours, no text -->
+  <rect width="512" height="512" rx="112" fill="#1D3730"/>
+  <circle cx="256" cy="236" r="190" fill="#24453B"/>
+  <ellipse cx="256" cy="426" rx="118" ry="9" fill="#11221D"/>
+  <g transform="translate(121 92) scale(1.35)">
+  <path d="M41 3H160Q164 3 165 8L168 27H32L36 8Q37 3 41 3Z" fill="#F1E3D0"/>
+  <path d="M41 3H88L86 27H32L36 8Q37 3 41 3Z" fill="#F7ECDB"/>
+  <path d="M144 3H160Q164 3 165 8L168 27H146Z" fill="#D1B89F"/>
+  <rect x="29" y="44" width="142" height="7" fill="#C2AB91"/>
+  <rect x="146" y="44" width="25" height="7" fill="#9D826C"/>
+  <rect x="18" y="26" width="164" height="20" rx="6" fill="#F0E1CD"/>
+  <path d="M24 26H84V46H24A6 6 0 0 1 18 40V32A6 6 0 0 1 24 26Z" fill="#F8EDDD"/>
+  <path d="M153 26H176A6 6 0 0 1 182 32V40A6 6 0 0 1 176 46H153Z" fill="#D4BCA3"/>
+  <path d="M53 235Q101 239 149 235L147 242Q101 245 55 242Z" fill="#D6B88C"/>
+  <path d="M29 50H171L151 236Q101 240 51 236Z" fill="#ECDBC5"/>
+  <path d="M29 50H84L92 237Q70 238 51 236Z" fill="#F5E9D9"/>
+  <path d="M149 50H171L151 236Q141 237 132 237Z" fill="#CDB49C"/>
+  <path d="M34 90H167L159 174H42Z" fill="#7C5335"/>
+  <path d="M34 90H80L78 174H42Z" fill="#8A5E3E"/>
+  <path d="M146 90H167L159 174H138Z" fill="#623F27"/>
+  </g>
+</svg>
