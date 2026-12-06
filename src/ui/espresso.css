@@ -598,3 +598,47 @@ body { font-weight: 500; }
 .game :is(.h-intro, .result, .em-card, .bl-now) :is(p, .muted, .eyebrow) { color: inherit; }
 .game .em-card input { border: 0; border-bottom: 3px solid var(--esp); border-radius: 0; background: transparent; }
 .game .em-card input:focus { box-shadow: none; border-bottom-color: var(--c); }
+
+/* Friends and You on the back bar (deslop, 2026-12-06). Before: every block was its own boxed card (four stacked receipts with the same gold
+   tape, thick outlined inputs, a dashed tilted loyalty card, a dark chalkboard). Now: content that is *a thing you'd read* hangs as a receipt
+   (your friend code, tonight's friends, your numbers, badges, games); controls sit straight on the wall; secondary buttons are small dark pills
+   so the one gold button per screen stays the main action. Nothing tilted. */
+.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec) { --z: .35rem; position: relative; margin-top: 1.8rem; margin-bottom: var(--z); padding: 1.3rem 1.1rem 1.1rem;
+  background: var(--paper); color: var(--esp); border: 0; border-radius: 0; outline: 0; box-shadow: none; -webkit-mask: none; mask: none;
+  filter: drop-shadow(.2rem .4rem .3rem rgba(0, 0, 0, .4)); }
+.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none; inset-inline: -.9rem; font-size: 0;
+  background: linear-gradient(var(--t, var(--gold)), var(--t, var(--gold))) 50% 0 / 2.6rem 100% no-repeat,
+    linear-gradient(#E8ECEF 0 33%, #B9C0C6 33% 66%, #8E979E 66%) 0 0 / 100% .6rem no-repeat; border-radius: .3rem .3rem 0 0; }
+.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
+  background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, #0000 0) 50% 0 / calc(2 * var(--z)) var(--z) repeat-x; }
+/* each receipt gets its own tape colour, borrowed from the games, so the stack isn't one repeated block */
+.game .fr-me { --t: #FFC93C; } .game .fr-sec { --t: #3D6FD9; }
+.game .you-big { --t: #FF8A5B; } .game .you-sec:has(.badges) { --t: #C2334F; } .game .you-sec:has(.you-stats) { --t: #1F9A5D; }
+.game :is(.fr-me, .fr-sec, .you-sec) .eyebrow, .game.friends .fr-me .eyebrow { color: #7D5C40; }
+
+/* controls on the wall: cream labels, paper fields, small dark pill buttons */
+.game.friends > form, .game.friends > section#name, .game .you-head, .game .you-friends { background: none; border: 0; border-radius: 0; box-shadow: none; outline: 0;
+  -webkit-mask: none; mask: none; padding: 0; margin-top: 1.4rem; color: var(--cream); filter: none; }
+.game.friends > form::before, .game.friends > section#name::before { display: none; }
+.game.friends > form .eyebrow, .game.friends .fr-form label, .game .you-head p { color: #C9D6CF; }
+.game :is(.fr-form, .fr-row) input { border: 0; border-radius: 10px; background: var(--paper); box-shadow: inset 0 -3px 0 #D6C1A6; font: 600 1.1rem var(--read); }
+.game :is(.fr-form, .fr-row) input:focus { box-shadow: inset 0 -3px 0 var(--gold), 0 0 0 3px rgba(227, 168, 87, .45); }
+.game :is(.fr-row, .fr-form) .btn { min-height: 2.9rem; background: var(--esp); color: var(--cream); box-shadow: none; font-size: .95rem; }
+.game .you-head h1 { color: var(--cream); }
+.game .you-head .link-quiet, .game .you-head a { color: var(--cream); }
+.game .you-friends { padding: .9rem 0; border-block: 1px solid rgba(242, 230, 216, .2); color: var(--cream); }
+.game .you-friends :is(.mono, span:last-child) { color: #C9D6CF; }
+
+/* your numbers: three plain figures on the receipt, no stamps or tilt */
+.game .you-big::before { content: ''; }
+.game .you-big { padding-top: 1.4rem; text-align: center; }
+.game .you-big b { width: auto; height: auto; border: 0; border-radius: 0; rotate: none; box-shadow: none; color: var(--esp); font: 700 2.2rem/1 var(--read); }
+.game .you-big li:nth-child(2) b { rotate: none; }
+.game .you-big span { color: #7D5C40; font-weight: 500; }
+/* games list: ink on paper instead of the dark chalkboard */
+.game .you-sec:has(.you-stats) .eyebrow, .game .you-stats .ys-name, .game .you-stats .ys.off .ys-name { color: var(--esp); font-family: var(--read); }
+.game .you-sec .you-stats :is(.mono, dt) { color: #7D5C40 !important; }
+.game .you-stats, .game .you-stats .ys { border: 0; border-bottom: 1px dashed #DCCDB9; border-radius: 0; background: none; }
+.game .you-stats { border-bottom: 0; border-top: 1px dashed #DCCDB9; }
+/* badges: red-ink stamps stay (a loyalty card is a real café thing) but sit straight */
+.game .badges .bdg.on, .game .badges li:nth-child(3n+2) .bdg.on, .game .badges li:nth-child(3n) .bdg.on { rotate: none; }
