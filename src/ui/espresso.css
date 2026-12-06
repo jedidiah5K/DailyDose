@@ -673,3 +673,20 @@ body { font-weight: 500; }
   .tab.on { background: none; color: var(--gold, #E3A857); }
   .tab.on::before { content: ''; position: absolute; top: -.36rem; left: 32%; right: 32%; height: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
 }
+
+/* You, take 2 (Job, 2026-12-06: plain like Friends, no receipts). Sections sit on the wall, split by thin lines;
+   numbers are big cream figures; badges earned = gold stamps (red ink vanished on the green), not yet = faint dotted rings. */
+.screen.game.you :is(.you-big, .you-sec) { background: none; filter: none; padding: 1.4rem 0 0; margin-top: 1.4rem; border-top: 1px solid rgba(242, 230, 216, .16);
+  color: var(--cream); --ink: var(--cream); --muted: #C9D6CF; --line: rgba(242, 230, 216, .16); }
+.screen.game.you :is(.you-big, .you-sec)::before, .screen.game.you :is(.you-big, .you-sec)::after { display: none; }
+.game.you .you-big { border-top: 0; padding-top: .4rem; }
+.game.you .you-big b { color: var(--cream); font-size: 2.6rem; }
+.game.you .you-big span, .game.you .you-sec .eyebrow, .game.you .you-sec:has(.you-stats) .eyebrow { color: #C9D6CF; }
+.game.you .you-stats .ys-name, .game.you .you-stats .ys.off .ys-name { color: var(--cream); }
+.game.you .you-sec .you-stats :is(.mono, dt) { color: #C9D6CF !important; }
+.game.you .you-stats, .game.you .you-stats .ys { border-color: var(--line); border-style: solid; }
+.game.you .badges { color: var(--cream); }
+.game.you .badges .bdg { border-color: rgba(242, 230, 216, .3) !important; color: rgba(242, 230, 216, .4); }
+.game.you .badges .bdg.on { --ink: var(--gold); border-color: var(--gold) !important; color: var(--gold); background: rgba(227, 168, 87, .1);
+  box-shadow: inset 0 0 0 3px #1D3730, inset 0 0 0 5px var(--gold); -webkit-mask: none; mask: none; }
+.game.you .you-friends { border-bottom: 0; }
