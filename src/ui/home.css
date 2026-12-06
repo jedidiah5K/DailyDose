@@ -10,7 +10,7 @@ html, body { background: #2B1B12; }
 /* the back bar: green subway tiles. One light source, the lamp (Job, 2026-12-06): a soft pool of warm light on the wall
    under it; everything else is lit from the top left and shaded in flat strips. The wall takes any spare height, so a
    tall phone shows more wall instead of an empty floor. */
-.bh-scene { position: relative; overflow: hidden; padding-top: calc(env(safe-area-inset-top) + 1rem); flex: 1 0 auto; display: flex; flex-direction: column;
+.bh-scene { --lw: 14rem; position: relative; overflow: hidden; padding-top: calc(env(safe-area-inset-top) + 1rem); flex: 1 0 auto; display: flex; flex-direction: column;
   background: #1D3730; }
 .bh-scene > .bh-in { flex: 1; display: flex; flex-direction: column; }
 .bh-top { margin-bottom: 2.5rem; }
@@ -21,7 +21,7 @@ html, body { background: #2B1B12; }
 .bh-scene > .bh-in { position: relative; z-index: 1; }
 .bar-home > * { flex-shrink: 0; }   /* the page scrolls; nothing gets squashed (the scene clips its overflow) */
 /* the lamp and its glow: Job's ChatGPT picture (design: public/art/lamp.webp, white cut to transparent), cord from the top edge */
-.bh-lamp { position: absolute; left: 50%; top: 0; width: 14rem; height: auto; translate: -50% 0; z-index: 0; pointer-events: none; user-select: none; }
+.bh-lamp { position: absolute; left: 50%; top: 0; width: var(--lw); height: auto; translate: -50% 0; z-index: 0; pointer-events: none; user-select: none; }
 /* a shelf of cups: one per game, coloured in once you've played it */
 .bh-shelf { grid-column: 1; grid-row: 2; position: relative; display: flex; justify-content: center; gap: .55rem; margin-top: 1rem; padding: 0 .25rem; height: 2rem; align-items: flex-end;
   border-bottom: .45rem solid var(--wood); box-shadow: 0 3px 0 #1C110B; }
@@ -109,7 +109,7 @@ html, body { background: #2B1B12; }
   .bh-in { max-width: clamp(64rem, 110vh, 84rem); padding: 0 2.5rem; }
   .bh-scene { flex: 1 0 auto; }   /* spare height goes to the wall, split above and below the stage, not dumped on the floor */
   .bh-stage { margin-block: auto 0; padding-top: 1rem; }
-  .bh-lamp { width: clamp(20rem, 36vh, 32rem); }
+  .bh-scene { --lw: clamp(20rem, 36vh, 32rem); }
   .bh-mark { font-size: 1.35rem; }
   .bh-stage { grid-template-columns: 1fr clamp(15rem, 30vh, 26rem); column-gap: 3rem; }
   .bh-top { margin-bottom: 1.5rem; }
@@ -130,3 +130,9 @@ html, body { background: #2B1B12; }
   .bh-friends { justify-content: center; }
   .bh-foot { font-size: 1rem; padding-top: 2rem; }
 }
+
+/* the lamp's light, wide and soft like Job's lamp picture (2026-12-06): a warm pool that spreads well past the shade,
+   strongest just under it and fading out, added on top of the wall like real light (screen blend) */
+.bh-scene::after { content: ''; position: absolute; left: 50%; top: calc(var(--lw) * .22); width: calc(var(--lw) * 2.3); height: calc(var(--lw) * 1.7);
+  translate: -50% 0; z-index: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(255, 214, 140, .38), rgba(255, 200, 120, .18) 45%, transparent 75%); }
