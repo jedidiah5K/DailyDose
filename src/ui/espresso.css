@@ -663,15 +663,14 @@ body { font-weight: 500; }
 .game.friends .fr-list > .fr-empty { border: 0; padding: .3rem 0 0; }
 .game.friends .fr-list > .fr-empty { color: #C9D6CF; }
 
-/* Tab bar, take 2 (Job: the floating pill looked bad). A flat bar docked to the bottom edge like a native app: icons and labels in
-   faded cream, the current tab in gold with a short gold line above it. No pill, no shadow. */
+/* Tab bar, take 3 (Job, 2026-12-06: "the sticky nav bar, just like a pill"). A dark pill floating above the bottom edge, fixed while
+   the page scrolls; the current tab is a gold pill inside it. Flat: one soft shadow so it lifts off the wall, no gradient. */
 @media (orientation: portrait), (min-height: 561px) {
-  .tabbar { left: 0; right: 0; bottom: 0; translate: none; width: 100%; max-width: none !important; margin: 0 !important; gap: 0; justify-content: center;
-    padding: .35rem 0 calc(.4rem + env(safe-area-inset-bottom)); border-radius: 0; border: 0; border-top: 1px solid rgba(242, 230, 216, .1);
-    background: #1C110B !important; box-shadow: none !important; }
-  .tab { position: relative; flex: 1; max-width: 8rem; min-width: 0; padding: .45rem 0 .3rem; border-radius: 0; background: none; color: rgba(242, 230, 216, .55); }
-  .tab.on { background: none; color: var(--gold, #E3A857); }
-  .tab.on::before { content: ''; position: absolute; top: -.36rem; left: 32%; right: 32%; height: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
+  .tabbar { position: fixed; left: 50%; right: auto; bottom: calc(.8rem + env(safe-area-inset-bottom)); translate: -50% 0; width: auto; max-width: calc(100% - 2rem) !important;
+    margin: 0 !important; gap: .2rem; padding: .3rem; border-radius: 999px; border: 1px solid rgba(242, 230, 216, .12);
+    background: #1C110B !important; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .7) !important; z-index: 40; }
+  .tab { position: relative; flex: none; min-width: 4.6rem; padding: .4rem .9rem .3rem; border-radius: 999px; background: none; color: rgba(242, 230, 216, .6); }
+  .tab.on { background: var(--gold, #E3A857); color: #1C110B; }
 }
 
 /* You, take 2 (Job, 2026-12-06: plain like Friends, no receipts). Sections sit on the wall, split by thin lines;
@@ -701,14 +700,20 @@ body { font-weight: 500; }
 @keyframes ex-in { from { opacity: 0; translate: 0 .4rem; } }
 .game .ex-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
 .game .ex-chips li { padding: .3rem .7rem; border-radius: 999px; background: #FFFDF8; font-weight: 600; }
+.game .ex-chips li.r { background: var(--gold); } .game .ex-chips li.r b { font-size: .8em; }
 .game .ex-chips li.x { background: none; color: var(--bad); text-decoration: line-through; box-shadow: inset 0 0 0 2px var(--bad); }
 .game .ex-pts { display: grid; gap: .35rem; }
 .game .ex-pts li { display: flex; justify-content: space-between; padding: .35rem .7rem; border-radius: 8px; background: #FFFDF8; font-weight: 600; }
 .game .ex-pts em { font-style: normal; color: var(--c); font-weight: 700; }
-.game .ex-ladder { display: grid; justify-items: center; gap: .3rem; }
-.game .ex-ladder li { display: flex; gap: .25rem; }
-.game .ex-ladder b { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; background: #FFFDF8; font-weight: 700; }
-.game .ex-ladder b.n { background: var(--gold); }
+/* Ladder example as an actual ladder (Job: square letter tiles looked like Wordle): two wood rails, each word written on a rung,
+   the letter that changed in orange with a line under it. No boxes. */
+.game ol.ex-ladder { position: relative; justify-self: center; width: 9.5rem; display: grid; gap: .55rem; padding: .3rem 0; }
+.game ol.ex-ladder::before, .game ol.ex-ladder::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6px; border-radius: 3px; background: #8A5A34; }
+.game ol.ex-ladder::before { left: 0; } .game ol.ex-ladder::after { right: 0; }
+.game .ex-ladder li { position: relative; display: flex; justify-content: center; gap: .15rem; padding: .15rem 0; border-top: 4px solid #B07B4C;
+  font-size: 1.15rem; letter-spacing: .18em; }
+.game .ex-ladder b { font-weight: 700; }
+.game .ex-ladder b.n { color: #C25A1C; text-decoration: underline 3px; text-underline-offset: 4px; }
 .game .ex-heat { display: grid; gap: .35rem; }
 .game .ex-heat li { display: grid; grid-template-columns: 4.2rem 1fr 3rem; align-items: center; gap: .6rem; font-weight: 600; }
 .game .ex-heat i { height: .55rem; border-radius: 99px; background: #E4D5C1; position: relative; overflow: hidden; }

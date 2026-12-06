@@ -97,6 +97,58 @@
     {
       "q": "YouTubers",
       "use": "A famous YouTuber"
+    },
+    {
+      "q": "Pizza toppings",
+      "use": "A pizza topping"
+    },
+    {
+      "q": "Superheroes",
+      "use": "A superhero"
+    },
+    {
+      "q": "90s and 2000s cartoons",
+      "use": "A 90s or 2000s cartoon"
+    },
+    {
+      "q": "2000s pop stars",
+      "use": "A 2000s pop star"
+    },
+    {
+      "q": "Fast food chains",
+      "use": "A fast food chain"
+    },
+    {
+      "q": "Breakfast foods",
+      "use": "A breakfast food"
+    },
+    {
+      "q": "Pixar movies",
+      "use": "A Pixar movie"
+    },
+    {
+      "q": "Board games",
+      "use": "A board game"
+    },
+    {
+      "q": "Sports played with a ball",
+      "use": "A sport played with a ball"
+    },
+    {
+      "q": "2000s TV shows",
+      "use": "A 2000s TV show"
+    },
+    {
+      "q": "Christmas songs",
+      "use": "A Christmas song"
+    },
+    {
+      "q": "Desserts",
+      "use": "A dessert"
+    },
+    {
+      "q": "Christmas movies",
+      "use": "A Christmas movie"
     }
   ]
 }

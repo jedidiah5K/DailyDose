@@ -4,7 +4,7 @@ import { puzzleNo } from '../lib/day.js';
 import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
 import { ladderLine } from '../screens/ladder.js';
-import { bothLine } from '../screens/both.js';
+import { rushLine } from '../screens/rush.js';
 import { lastwordLine } from '../screens/lastword.js';
 import { warmerLine } from '../screens/warmer.js';
 
@@ -14,8 +14,8 @@ import { warmerLine } from '../screens/warmer.js';
 export const LINEUP = [
   { k: 'lastword', name: 'Last Word', color: '#3F7FC4', emoji: '📝',
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
-  { k: 'both', name: 'Both', color: '#C2334F', emoji: '🤝',
-    big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'rush', name: 'Rush', color: '#DD7444', emoji: '⏱️',
+    big: r => `${r.points} points`, small: r => rushLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'ladder', name: 'Ladder', color: '#C9A46A', emoji: '🪜',
     big: r => r.solved ? `${r.steps} steps` : 'Gave up', small: r => ladderLine(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
