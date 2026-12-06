@@ -1774,17 +1774,15 @@
     ],
     [
       {
-        "q": "Something cold and sweet",
+        "q": "A dessert",
         "mode": "crowd",
-        "a": "ice cream 50, popsicle 10, slushie 6, milkshake 6, frozen yogurt 5, sorbet 4, gelato 3, smoothie 3, ice lolly 3, iced coffee 2, snow cone, frappuccino, lemonade, iced tea, cheesecake, jelly, frozen grapes, bubble tea, granita, mochi, choc ice, cola, ice pop, sundae",
+        "a": "ice cream 30, cake 20, chocolate cake 8, brownie 8, cheesecake 6, apple pie 5, pie 4, cookie 3, tiramisu 2, pudding 2, trifle, sticky toffee pudding, creme brulee, pavlova, eclair, donut, cupcake, crumble, mousse, sundae, banoffee pie, churros, jelly, custard, waffle, crepe, macaron, gelato, panna cotta, key lime pie, flan, baklava, carrot cake",
         "alias": {
           "icecream": "ice cream",
-          "froyo": "frozen yogurt",
-          "shake": "milkshake",
-          "frappe": "frappuccino",
-          "boba": "bubble tea",
-          "slurpee": "slushie",
-          "lolly": "ice lolly"
+          "brownies": "brownie",
+          "doughnut": "donut",
+          "apple crumble": "crumble",
+          "creme caramel": "flan"
         }
       },
       {
@@ -1811,14 +1809,24 @@
         }
       },
       {
-        "q": "Something that's round and you can eat",
+        "q": "A fast food chain",
         "mode": "crowd",
-        "a": "pizza 25, orange 15, apple 12, donut 10, cookie 6, burger 5, pancake 4, grape 4, meatball 3, bagel 3, tomato, peas, cherry, egg, watermelon, melon, tortilla, cake, pie, biscuit, cheese wheel, onion, blueberry, pea, macaron, crumpet",
+        "a": "mcdonalds 45, kfc 15, burger king 10, subway 8, wendys 5, taco bell 4, dominos 3, pizza hut 2, five guys 2, chick fil a 2, popeyes, greggs, nandos, starbucks, chipotle, in n out, shake shack, dunkin, tim hortons, arbys, sonic, jollibee, papa johns, wingstop, little caesars, chicken licken, dairy queen, white castle",
         "alias": {
-          "doughnut": "donut",
-          "hamburger": "burger",
-          "biscuits": "biscuit",
-          "cookies": "cookie"
+          "mcdonald": "mcdonalds",
+          "maccies": "mcdonalds",
+          "mickey ds": "mcdonalds",
+          "mcds": "mcdonalds",
+          "bk": "burger king",
+          "wendy": "wendys",
+          "chickfila": "chick fil a",
+          "chick fil": "chick fil a",
+          "in and out": "in n out",
+          "dunkin donuts": "dunkin",
+          "papa john": "papa johns",
+          "domino": "dominos",
+          "nando": "nandos",
+          "arby": "arbys"
         }
       },
       {
@@ -1837,16 +1845,23 @@
     ],
     [
       {
-        "q": "Something cold and also a drink",
+        "q": "A smell people love",
         "mode": "crowd",
-        "a": "water 20, iced coffee 15, lemonade 10, iced tea 8, milkshake 8, smoothie 6, soda 6, beer 5, juice 4, slushie 4, milk 3, coke 3, frappuccino, cocktail, bubble tea, margarita, cider, energy drink, sprite, kombucha, cold brew, ice water",
+        "a": "fresh bread 15, coffee 15, rain 12, cut grass 8, vanilla 6, petrol 5, new car 5, baking 4, lavender 3, cookies 3, popcorn 3, candles 2, flowers 2, perfume 2, bacon, chocolate, cinnamon, clean laundry, fresh linen, roses, the beach, pine, campfire, books, new shoes, a baby, sunscreen, oranges, lemon, mint, christmas tree, vanilla candle",
         "alias": {
-          "coca cola": "coke",
-          "pop": "soda",
-          "shake": "milkshake",
-          "boba": "bubble tea",
-          "red bull": "energy drink",
-          "orange juice": "juice"
+          "bread": "fresh bread",
+          "grass": "cut grass",
+          "freshly cut grass": "cut grass",
+          "gasoline": "petrol",
+          "gas": "petrol",
+          "new car smell": "new car",
+          "laundry": "clean laundry",
+          "baby": "a baby",
+          "beach": "the beach",
+          "old books": "books",
+          "rose": "roses",
+          "petrichor": "rain",
+          "bacon cooking": "bacon"
         }
       },
       {
@@ -2013,15 +2028,15 @@
         }
       },
       {
-        "q": "Something small and also fast",
+        "q": "A Christmas song",
         "mode": "rare",
-        "a": "mouse 20, hummingbird 10, bullet 10, fly 8, rabbit 5, squirrel 5, mosquito 4, cockroach 3, hamster 3, sonic, flea, bee, lizard, race car, rocket, drone, chihuahua, ant, gecko, roadrunner, spark, electron, light, go kart, motorbike, shrew, dragonfly",
+        "a": "all i want for christmas is you 30, jingle bells 15, last christmas 12, silent night 6, rudolph the red nosed reindeer 5, santa baby 4, white christmas 4, deck the halls 3, let it snow 3, feliz navidad 3, frosty the snowman 2, jingle bell rock 2, its beginning to look a lot like christmas 2, rockin around the christmas tree 2, fairytale of new york, merry christmas everyone, driving home for christmas, do they know its christmas, wonderful christmastime, mistletoe, underneath the tree, o holy night, little drummer boy, we wish you a merry christmas, santa tell me, happy xmas war is over, step into christmas, sleigh ride, blue christmas, winter wonderland, o come all ye faithful, away in a manger, the twelve days of christmas, hark the herald angels sing",
         "alias": {
-          "mice": "mouse",
-          "bunny": "rabbit",
-          "sonic the hedgehog": "sonic",
-          "racecar": "race car",
-          "gokart": "go kart"
+          "all i want for christmas": "all i want for christmas is you",
+          "rudolph": "rudolph the red nosed reindeer",
+          "frosty": "frosty the snowman",
+          "twelve days of christmas": "the twelve days of christmas",
+          "happy xmas": "happy xmas war is over"
         }
       },
       {
@@ -2044,17 +2059,19 @@
     ],
     [
       {
-        "q": "Something white and in the kitchen",
+        "q": "A Christmas movie",
         "mode": "rare",
-        "a": "fridge 15, milk 15, plates 10, sugar 10, flour 8, salt 6, eggs 5, rice 5, microwave, sink, oven, kettle, mugs, bowls, tea towel, napkins, butter, cream, garlic, onion, cauliflower, marshmallows, yogurt, coconut, mayonnaise, tiles, dishwasher, paper towel",
+        "a": "home alone 30, elf 20, the grinch 10, love actually 6, the polar express 5, a christmas carol 4, die hard 4, the santa clause 3, the nightmare before christmas 3, its a wonderful life 3, miracle on thirty fourth street 2, the muppet christmas carol 2, jingle all the way 2, klaus 2, the holiday, arthur christmas, bad santa, scrooged, a christmas story, national lampoons christmas vacation, the snowman, nativity, gremlins, the night before, last christmas, red one, the christmas chronicles, noelle, four christmases, office christmas party, deck the halls, fred claus, white christmas, rise of the guardians",
         "alias": {
-          "refrigerator": "fridge",
-          "plate": "plates",
-          "egg": "eggs",
-          "mug": "mugs",
-          "bowl": "bowls",
-          "mayo": "mayonnaise",
-          "marshmallow": "marshmallows"
+          "grinch": "the grinch",
+          "how the grinch stole christmas": "the grinch",
+          "polar express": "the polar express",
+          "santa clause": "the santa clause",
+          "nightmare before christmas": "the nightmare before christmas",
+          "muppet christmas carol": "the muppet christmas carol",
+          "christmas vacation": "national lampoons christmas vacation",
+          "home alone two": "home alone",
+          "miracle on th street": "miracle on thirty fourth street"
         }
       },
       {
