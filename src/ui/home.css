@@ -11,7 +11,7 @@ html, body { background: #2B1B12; }
    under it; everything else is lit from the top left and shaded in flat strips. The wall takes any spare height, so a
    tall phone shows more wall instead of an empty floor. */
 .bh-scene { position: relative; overflow: hidden; padding-top: calc(env(safe-area-inset-top) + 1rem); flex: 1 0 auto; display: flex; flex-direction: column;
-  background: radial-gradient(26rem 22rem at 50% 2.5rem, rgba(255, 214, 140, .17), rgba(255, 214, 140, .06) 55%, transparent 100%), #1D3730; }
+  background: #1D3730; }
 .bh-scene > .bh-in { flex: 1; display: flex; flex-direction: column; }
 .bh-top { margin-bottom: 2.5rem; }
 .bh-scene::before { content: ''; position: absolute; inset: 0; opacity: .55; pointer-events: none;
@@ -20,9 +20,8 @@ html, body { background: #2B1B12; }
     linear-gradient(90deg, #10221C 2px, transparent 2px) 1.4rem 1.4rem / 2.8rem 2.8rem; }
 .bh-scene > .bh-in { position: relative; z-index: 1; }
 .bar-home > * { flex-shrink: 0; }   /* the page scrolls; nothing gets squashed (the scene clips its overflow) */
-.bh-lamp { position: absolute; left: 50%; top: 0; width: 2px; height: 2.2rem; translate: -50% 0; background: #0D1A15; z-index: 1; }
-.bh-lamp::after { content: ''; position: absolute; left: 50%; top: 2.1rem; width: 3.4rem; height: 1.4rem; translate: -50% 0; border-radius: 1.7rem 1.7rem .25rem .25rem;
-  background: linear-gradient(90deg, var(--crema) 0 58%, #C48A3F 58%); box-shadow: inset 0 -.22rem 0 #FFE4A8; }
+/* the lamp and its glow: Job's ChatGPT picture (design: public/art/lamp.webp, white cut to transparent), cord from the top edge */
+.bh-lamp { position: absolute; left: 50%; top: 0; width: 10rem; height: auto; translate: -50% 0; z-index: 0; pointer-events: none; user-select: none; }
 /* a shelf of cups: one per game, coloured in once you've played it */
 .bh-shelf { grid-column: 1; grid-row: 2; position: relative; display: flex; gap: .55rem; margin-top: 1rem; padding: 0 .25rem; height: 2rem; align-items: flex-end;
   border-bottom: .45rem solid var(--wood); box-shadow: 0 3px 0 #1C110B; }
@@ -110,7 +109,7 @@ html, body { background: #2B1B12; }
   .bh-in { max-width: clamp(64rem, 110vh, 84rem); padding: 0 2.5rem; }
   .bh-scene { flex: 1 0 auto; }   /* spare height goes to the wall, split above and below the stage, not dumped on the floor */
   .bh-stage { margin-block: auto 0; padding-top: 1rem; }
-  .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
+  .bh-lamp { width: clamp(14rem, 22vh, 20rem); }
   .bh-mark { font-size: 1.35rem; }
   .bh-stage { grid-template-columns: 1fr clamp(15rem, 30vh, 26rem); column-gap: 3rem; }
   .bh-top { margin-bottom: 1.5rem; }

@@ -8,11 +8,12 @@ export const cup = (_label, full = false) => {
   return `<svg class="cup${full ? ' full' : ''}" viewBox="0 -10 204 260" aria-hidden="true">
   <defs>
     <filter id="${id}f" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="${id}s" x="-20%" y="-10%" width="150%" height="130%"><feDropShadow dx="7" dy="3" stdDeviation="5" flood-color="#000" flood-opacity=".38"/></filter>
   </defs>
   <g class="steam" filter="url(#${id}f)">
     <path d="M96 56C86 42 110 32 98 16S104-2 98-10"/><path d="M110 58C120 46 100 36 112 22S106 6 112-4"/>
   </g>
-  <g transform="translate(0 -10)">
+  <g transform="translate(0 -10)" filter="url(#${id}s)">   <!-- soft shadow behind the right side, from Job's picture -->
   <ellipse class="cup-contact" cx="104" cy="243" rx="76" ry="4.5" fill="#402313" opacity=".85"/>
   <path d="M41 3H160Q164 3 165 8L168 27H32L36 8Q37 3 41 3Z" fill="#F1E3D0"/>
   <path d="M41 3H88L86 27H32L36 8Q37 3 41 3Z" fill="#F7ECDB"/>

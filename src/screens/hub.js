@@ -23,7 +23,7 @@ export class Hub extends Screen {
     const hello = !next ? 'That’s your dose' : next.isStarted ? `Finish your ${esc(next.name)}` : `${esc(next.name)}’s up${firstName ? `, <em>${firstName}</em>` : ''}`;
 
     app.innerHTML = `<main class="screen hub bar-home has-tabs">
-      <div class="bh-scene"><div class="bh-lamp" aria-hidden="true"></div><div class="bh-in">
+      <div class="bh-scene"><img class="bh-lamp" src="/art/lamp.webp" alt="" aria-hidden="true" width="512" height="768"><div class="bh-in">
       <header class="bh-top">
         <h1 class="bh-mark">Daily Dose</h1>
         <div class="bh-right">
