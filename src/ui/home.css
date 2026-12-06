@@ -107,7 +107,7 @@ html, body { background: #2B1B12; }
 @media (min-width: 52rem) {
   /* (Job, 2026-12-06, from his picture) the wall only takes the height it needs, the greeting sits right under the logo,
      and the floor below holds the tickets; no tall empty wall on laptops or phones on their side */
-  .bh-in { max-width: 64rem; padding: 0 2.5rem; }
+  .bh-in { max-width: clamp(64rem, 110vh, 84rem); padding: 0 2.5rem; }
   .bh-scene { flex: 1 0 auto; }   /* spare height goes to the wall, split above and below the stage, not dumped on the floor */
   .bh-stage { margin-block: auto 0; padding-top: 1rem; }
   .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
@@ -126,7 +126,8 @@ html, body { background: #2B1B12; }
   .bh-tickets li:first-child::before { left: -1rem; border-radius: .4rem 0 0 .4rem; }
   .bh-tickets li:last-child::before { right: -1rem; border-radius: 0 .4rem .4rem 0; }
   .bh-tickets li:last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; }
-  .tk { padding-inline: 1rem; } .tk b { font-size: 1.35rem; } .tk span, .tk em { font-size: 1rem; }
+  .tk { padding: clamp(1rem, 2vh, 1.8rem) clamp(1rem, 1.6vh, 1.5rem) calc(clamp(.6rem, 1.4vh, 1.2rem) + var(--z)); }
+  .tk b { font-size: clamp(1.35rem, 2.6vh, 2.1rem); } .tk span, .tk em { font-size: clamp(1rem, 1.8vh, 1.4rem); }
   .bh-friends { justify-content: center; }
   .bh-foot { font-size: 1rem; padding-top: 2rem; }
 }
