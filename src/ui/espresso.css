@@ -603,16 +603,16 @@ body { font-weight: 500; }
    tape, thick outlined inputs, a dashed tilted loyalty card, a dark chalkboard). Now: content that is *a thing you'd read* hangs as a receipt
    (your friend code, tonight's friends, your numbers, badges, games); controls sit straight on the wall; secondary buttons are small dark pills
    so the one gold button per screen stays the main action. Nothing tilted. */
-.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec) { --z: .35rem; position: relative; margin-top: 1.8rem; margin-bottom: var(--z); padding: 1.3rem 1.1rem 1.1rem;
+.screen.game :is(.you-big, .you-sec) { --z: .35rem; position: relative; margin-top: 1.8rem; margin-bottom: var(--z); padding: 1.3rem 1.1rem 1.1rem;
   background: var(--paper); color: var(--esp); border: 0; border-radius: 0; outline: 0; box-shadow: none; -webkit-mask: none; mask: none;
   filter: drop-shadow(.2rem .4rem .3rem rgba(0, 0, 0, .4)); }
-.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none; inset-inline: -.9rem; font-size: 0;
+.screen.game :is(.you-big, .you-sec)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none; inset-inline: -.9rem; font-size: 0;
   background: linear-gradient(var(--t, var(--gold)), var(--t, var(--gold))) 50% 0 / 2.6rem 100% no-repeat,
     linear-gradient(#E8ECEF 0 33%, #B9C0C6 33% 66%, #8E979E 66%) 0 0 / 100% .6rem no-repeat; border-radius: .3rem .3rem 0 0; }
-.screen.game :is(.fr-me, .fr-sec, .you-big, .you-sec)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
+.screen.game :is(.you-big, .you-sec)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
   background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, #0000 0) 50% 0 / calc(2 * var(--z)) var(--z) repeat-x; }
 /* each receipt gets its own tape colour, borrowed from the games, so the stack isn't one repeated block */
-.game .fr-me { --t: #FFC93C; } .game .fr-sec { --t: #3D6FD9; }
+
 .game .you-big { --t: #FF8A5B; } .game .you-sec:has(.badges) { --t: #C2334F; } .game .you-sec:has(.you-stats) { --t: #1F9A5D; }
 .game :is(.fr-me, .fr-sec, .you-sec) .eyebrow, .game.friends .fr-me .eyebrow { color: #7D5C40; }
 
@@ -642,3 +642,34 @@ body { font-weight: 500; }
 .game .you-stats { border-bottom: 0; border-top: 1px dashed #DCCDB9; }
 /* badges: red-ink stamps stay (a loyalty card is a real café thing) but sit straight */
 .game .badges .bdg.on, .game .badges li:nth-child(3n+2) .bdg.on, .game .badges li:nth-child(3n) .bdg.on { rotate: none; }
+
+/* Friends, take 2 (Job, 2026-12-06: "the receipt concept doesn't have to be on every page", the stacked receipts looked like a mess).
+   No receipts here: one calm column on the wall. Your code is the hero with the one gold button (send it), then add a friend,
+   then tonight's friends as a plain list, and your name last (a setting you touch once). */
+.screen.game.friends > :is(section, form) { background: none; color: var(--cream); padding: 0; margin-top: 2rem; border: 0; border-radius: 0; box-shadow: none;
+  -webkit-mask: none; mask: none; filter: none; --ink: var(--cream); --muted: #C9D6CF; --line: rgba(242, 230, 216, .16); }
+.screen.game.friends > :is(section, form)::before, .screen.game.friends > :is(section, form)::after { display: none; }
+.game.friends .fr-me { order: 1; text-align: center; display: grid; justify-items: center; gap: .6rem; margin-top: 1.2rem; }
+.game.friends #add { order: 2; }
+.game.friends .fr-sec { order: 3; }
+.game.friends #name { order: 4; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.game.friends :is(.eyebrow, label), .game.friends .fr-me .eyebrow { color: #C9D6CF; }
+.game.friends .fr-code { color: var(--cream); font: 700 clamp(2.4rem, 11vw, 3rem)/1 var(--read); letter-spacing: .14em; background: none; border: 0; }
+.game.friends #share { justify-self: stretch; min-height: 3.4rem; margin-top: .4rem; padding: 0 1.6rem; border-radius: 999px; background: var(--gold); color: var(--esp);
+  font: 700 1.05rem var(--read); text-decoration: none; box-shadow: 0 4px 0 var(--edge); }
+.game.friends #share:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+.game.friends .fr-list { border: 0; }
+.game.friends .fr-list > li { border: 0; border-bottom: 1px solid var(--line); }
+.game.friends .fr-list > .fr-empty { border: 0; padding: .3rem 0 0; }
+.game.friends .fr-list > .fr-empty { color: #C9D6CF; }
+
+/* Tab bar, take 2 (Job: the floating pill looked bad). A flat bar docked to the bottom edge like a native app: icons and labels in
+   faded cream, the current tab in gold with a short gold line above it. No pill, no shadow. */
+@media (orientation: portrait), (min-height: 561px) {
+  .tabbar { left: 0; right: 0; bottom: 0; translate: none; width: 100%; max-width: none !important; margin: 0 !important; gap: 0; justify-content: center;
+    padding: .35rem 0 calc(.4rem + env(safe-area-inset-bottom)); border-radius: 0; border: 0; border-top: 1px solid rgba(242, 230, 216, .1);
+    background: #1C110B !important; box-shadow: none !important; }
+  .tab { position: relative; flex: 1; max-width: 8rem; min-width: 0; padding: .45rem 0 .3rem; border-radius: 0; background: none; color: rgba(242, 230, 216, .55); }
+  .tab.on { background: none; color: var(--gold, #E3A857); }
+  .tab.on::before { content: ''; position: absolute; top: -.36rem; left: 32%; right: 32%; height: 3px; border-radius: 0 0 3px 3px; background: currentColor; }
+}
