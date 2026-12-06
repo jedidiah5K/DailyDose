@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Font drafts</title>
+<style>
+  body { margin: 0; padding: 1.5rem; background: #1C110B; color: #F2E6D8; font: 600 15px system-ui, sans-serif; }
+  .row { display: grid; grid-template-columns: 9rem repeat(2, 260px); gap: 1rem; align-items: start; margin-bottom: 1.4rem; }
+  h2 { margin: .4rem 0 0; font-size: 1.05rem; color: #E3A857; } p { margin: .3rem 0 0; color: #C9B8A4; font-weight: 400; font-size: .85rem; }
+  img { width: 260px; border-radius: 10px; display: block; }
+</style></head><body>
+<script>
+const F = [['instrument', 'Instrument Serif', 'Newspaper look (the old NYT-style one). Thin, elegant; small text is harder to read.'],
+  ['fraunces', 'Fraunces', 'Warm old-style serif with real bold weights. Reads well small.'],
+  ['dmserif', 'DM Serif Display', 'Heavy, high-contrast serif. Big titles pop; one weight only.'],
+  ['young', 'Young Serif', 'Chunky, friendly serif. One weight only.'],
+  ['fredoka', 'Fredoka', 'What the app uses now: round and soft, many weights.']];
+for (const [k, n, note] of F) document.body.insertAdjacentHTML('beforeend',
+  `<div class="row"><div><h2>${n}</h2><p>${note}</p></div><img src="${k}-home.png" alt="${n}: home"><img src="${k}-lastword.png" alt="${n}: Last Word"></div>`);
+</script></body></html>
