@@ -41,7 +41,8 @@ html, body { background: #2B1B12; }
 .bh-stage { position: relative; display: grid; grid-template-columns: 1fr minmax(9rem, 44%); align-items: end; column-gap: .5rem; margin-top: 2.5rem; }
 .bh-hello { grid-column: 1; grid-row: 1; align-self: start; margin: .5rem 0 0; text-shadow: 0 2px 0 rgba(0,0,0,.35); font: 800 clamp(2rem, 9vw, 2.4rem)/1.02 var(--serif); text-wrap: balance; }
 .bh-hello em { font-style: normal; color: var(--crema); }
-.bh-stage .cup { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; margin-bottom: -.4rem; }
+/* the cup stands ON the counter: drawn in front of it, its base and shadow resting on the counter's lit top edge */
+.bh-stage .cup { position: relative; z-index: 3; grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; margin-bottom: -.4rem; }
 .bh-order { grid-column: 1; grid-row: 3; padding-bottom: 2.2rem; }   /* the button sits well clear of the counter */
 .bh-order p { margin: .75rem 0 0; color: var(--mute); font-size: .95rem; max-width: 18ch; }
 .bh-order b { color: var(--foam); font-variant-numeric: tabular-nums; }
