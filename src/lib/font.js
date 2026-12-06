@@ -7,14 +7,14 @@ import '@fontsource/dm-serif-display/400.css';
 import '@fontsource/young-serif/400.css';
 
 export const FONTS = [
+  ['young', 'Young Serif', "'Young Serif', Georgia, serif"],
   ['instrument', 'Instrument Serif', "'Instrument Serif', Georgia, serif"],
   ['fraunces', 'Fraunces', "'Fraunces', Georgia, serif"],
   ['dmserif', 'DM Serif Display', "'DM Serif Display', Georgia, serif"],
-  ['young', 'Young Serif', "'Young Serif', Georgia, serif"],
   ['fredoka', 'Fredoka', "'Fredoka', system-ui, sans-serif"],
 ];
 const tryOut = new URLSearchParams(location.search).get('font');
-export const fontNow = () => { if (tryOut) return tryOut; try { return localStorage.getItem('dose:font') || 'instrument'; } catch { return 'instrument'; } };
+export const fontNow = () => { if (tryOut) return tryOut; try { return localStorage.getItem('dose:font') || 'young'; } catch { return 'young'; } };
 export function setFont(k) {
   const f = FONTS.find(x => x[0] === k) || FONTS[0];
   for (const v of ['--serif', '--read']) document.documentElement.style.setProperty(v, f[2]);
