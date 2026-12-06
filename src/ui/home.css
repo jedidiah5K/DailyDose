@@ -29,7 +29,8 @@ html, body { background: #2B1B12; }
 .bh-shelf svg { width: 1.15rem; height: auto; filter: drop-shadow(.14rem 0 0 rgba(28, 17, 11, .35)); }
 /* the wooden counter the cup stands on */
 /* a thick slab: lit top surface, a bright line along the front edge, darker front face, a shadow on the floor */
-.bh-counter { position: relative; z-index: 2; height: 2.1rem; margin-top: -1.1rem; background: linear-gradient(#B07A43 0 .6rem, #D9A263 .6rem .72rem, #7A4F2C .72rem); box-shadow: 0 .45rem 0 #1C110B, 0 .9rem 1.2rem rgba(0, 0, 0, .35); }
+.bh-counter { position: relative; z-index: 2; height: 2.1rem; margin-top: -1.1rem; background: linear-gradient(#685A35 0 1px, #F9B966 1px 2px, #E8AB5F 2px 30%, #EFB66B 30% 32%, #DAAF7B 32% 34%, #996239 34% calc(100% - 2px), #59371F calc(100% - 2px));
+  box-shadow: 0 .4rem 0 #22120A, 0 .9rem 1.2rem rgba(0, 0, 0, .35); }   /* wood slab, measured from the ChatGPT redesign: lit top face, dark front */
 
 .bh-top { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
 .bh-mark { font: 800 1.15rem/1 var(--serif); text-transform: none; margin: 0; white-space: nowrap; }
