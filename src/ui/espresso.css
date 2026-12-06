@@ -400,14 +400,6 @@ body { font-weight: 500; }
   .game :is(.bl-now, .lk-now, .ld-body) > * { grid-column: 1; margin-block: 0; }
   .game :is(.bl-now, .lk-now, .ld-body) > :is(.bl-clock, .bl-secs, .bl-form, .lk-form, .lk-tries, .dr-calls, .dr-bank, .ld-tools, .h-bottom) { grid-column: 2; }
   .game .lk-tabs { grid-template-columns: repeat(5, 3rem); margin-top: .4rem; }
-  /* How to play: wide, title + demo on the left, the rules and Got it on the right */
-  .howto { width: min(100% - 2rem, 46rem); }
-  .howto .ht-in { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4rem; row-gap: 0; align-items: start; padding: 1rem 1.2rem; }
-  .howto .ht-in ol { gap: .3rem; font-size: .9rem; }
-  .howto .ht-in > * { grid-column: 1; margin-block: 0 .5rem; }
-  .howto .ht-in > :is(ol, .ht-foot, .btn) { grid-column: 2; }
-  .howto .ht-in > ol { grid-row: 1 / span 3; margin-top: 3.3rem; }
-  .howto .ht-in > .ht-x { grid-column: 2; grid-row: 1; justify-self: end; position: absolute; right: .8rem; top: .8rem; }
   .game .g-intro .g-mug { width: 64px; height: auto; }
   .game .g-intro h2 { font-size: 1.7rem; }
 }

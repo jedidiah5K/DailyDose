@@ -108,13 +108,12 @@ export class Hub extends Screen {
     // the menu: what this is, sound on/off, account, the small print
     function about() {
       const d = document.createElement('dialog'); d.className = 'howto';
-      const sound = () => state.settings.sounds ? 'Sound: on' : 'Sound: off';
       d.innerHTML = `<div class="ht-in"><button class="ht-x" aria-label="Close" title="Close">✕</button>
         <h2 class="display">Five games a day</h2>
-        <ol><li>Tap a receipt to play. Your score gets stamped on it.</li><li>New games every night at midnight, your time.</li>
-        <li>${state.name ? `Playing as ${esc(state.name)}.` : 'Add a name on the You tab so friends can find you.'}</li></ol>
+        <p>Tap a receipt to play, and your score gets stamped on it. New games come out every night at midnight, your time.</p>
+        <p class="muted">${state.name ? `Playing as ${esc(state.name)}.` : 'Add a name on the You tab so friends can find you.'}</p>
         <p class="ht-acct" id="acct" hidden><button type="button" class="link" data-acct="new">Sign up</button> or <button type="button" class="link" data-acct="in">log in</button> to keep your streaks on any phone</p>
-        <button type="button" class="link center" id="snd" aria-pressed="${!state.settings.sounds}">${sound()}</button>
+        <button type="button" class="ht-switch" id="snd" role="switch" aria-checked="${!!state.settings.sounds}">Sound <i aria-hidden="true"></i></button>
         <p class="ht-foot"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
         <button class="btn wide" data-go>Back to the bar</button></div>`;
       document.body.appendChild(d);
@@ -122,7 +121,7 @@ export class Hub extends Screen {
       d.addEventListener('click', e => {
         const a = e.target.closest('[data-acct]'); if (a) { d.remove(); openAccount(a.dataset.acct); return; }
         const s = e.target.closest('#snd');
-        if (s) { state.settings.sounds = !state.settings.sounds; save(); SOUNDS.tap(); s.textContent = sound(); s.setAttribute('aria-pressed', String(!state.settings.sounds)); return; }
+        if (s) { state.settings.sounds = !state.settings.sounds; save(); SOUNDS.tap(); s.setAttribute('aria-checked', String(!!state.settings.sounds)); return; }
         if (e.target === d || e.target.closest('.ht-x,[data-go]')) { SOUNDS.tap(); d.remove(); }
       });
       d.addEventListener('cancel', () => d.remove());

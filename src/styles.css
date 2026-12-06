@@ -232,6 +232,15 @@ p { margin: 0; }
 .ht-in ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; color: var(--ink-2); font-size: .95rem; line-height: 1.4; }
 .ht-in li::marker { font-weight: 700; color: var(--ink); }
 .ht-foot { font-size: .8rem; color: var(--muted); }
+.ht-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }   /* no browser blue (deslop B3) */
+.ht-in p { margin: 0; line-height: 1.4; }
+/* a real on/off switch for sound (deslop B4) */
+.ht-switch { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-weight: 700; color: var(--ink); }
+.ht-switch i { width: 2.8rem; height: 1.6rem; border-radius: 1rem; background: var(--muted); position: relative; transition: background .2s; }
+.ht-switch i::after { content: ''; position: absolute; left: .2rem; top: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ht-switch[aria-checked="true"] i { background: var(--ink); }
+.ht-switch[aria-checked="true"] i::after { transform: translateX(1.2rem); }
+@media (prefers-reduced-motion: reduce) { .ht-switch i, .ht-switch i::after { transition: none; } }
 .ht-in .btn { margin-top: .3rem; }
 
 /* the little looping examples */

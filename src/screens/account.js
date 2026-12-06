@@ -22,13 +22,11 @@ export async function openAccount(start = 'new') {
     ${mode === 'new' ? '<label>Password again<input name="pw2" type="password" autocomplete="new-password" maxlength="72" required></label>' : ''}
     <p class="err" role="alert"></p>
     <button class="btn wide">${mode === 'new' ? 'Create account' : 'Log in'}</button>
-    <button type="button" class="link center" data-swap>${mode === 'new' ? 'I already have an account' : 'Make a new account'}</button>
   </form>`;
 
   const draw = mode => {
     d.innerHTML = form(mode);
     const f = d.querySelector('form'), err = d.querySelector('.err');
-    d.querySelector('[data-swap]').addEventListener('click', () => draw(mode === 'new' ? 'in' : 'new'));
     d.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => b.dataset.mode !== mode && draw(b.dataset.mode)));
     f.addEventListener('submit', async e => {
       e.preventDefault();

@@ -29,7 +29,7 @@ export const tabBar = (active, fab = '') => `<nav class="tabbar" aria-label="Mai
   ${fab}
 </nav>`;
 
-// How to play: a few short steps and a little animated example, like the card Wordle shows.
+// How to play: mid-game help, three short steps. Live games skip the demo: their intro card already shows one (deslop B7).
 const HOWTO = {
   rewire: { name: 'Rewire', steps: ['Tap a tile to turn it a quarter turn.', 'Wire every building to a power plant, with no loose ends.', 'The two plants’ wires must never touch. Get close to par for three stars.'],
     demo: `<div class="demo demo-rewire"><span class="dt plant"></span><span class="dt wire"><i></i></span><span class="dt bld"></span></div>` },
@@ -40,14 +40,12 @@ const HOWTO = {
       <line x1="15" y1="55" x2="105" y2="15"><animate attributeName="x1" values="15;15;60;60" keyTimes="0;.25;.55;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="y1" values="55;55;6;6" keyTimes="0;.25;.55;1" dur="3.2s" repeatCount="indefinite"/></line>
       <circle cx="15" cy="15" r="5"/><circle cx="105" cy="55" r="5"/><circle cx="105" cy="15" r="5"/>
       <circle class="mover" cx="15" cy="55" r="5"><animate attributeName="cx" values="15;15;60;60" keyTimes="0;.25;.55;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="cy" values="55;55;6;6" keyTimes="0;.25;.55;1" dur="3.2s" repeatCount="indefinite"/></circle></svg></div>` },
-  ladder: { name: 'Ladder', steps: ['Change one letter at a time.', 'Every step has to be a real word.', 'Reach the bottom word in as few steps as you can.'],
-    demo: `<div class="demo demo-ladder"><p><b>C</b><b>O</b><b>L</b><b>D</b></p><p><b>C</b><b>O</b><b class="n">R</b><b>D</b></p><p><b class="n">W</b><b>O</b><b>R</b><b>D</b></p></div>` },
+  ladder: { name: 'Ladder', steps: ['Change one letter at a time.', 'Every step has to be a real word.', 'Reach the bottom word in as few steps as you can.'] },
   anagram: { name: 'Anagram', steps: ['Tap the letters in order to spell the word (or type it).', 'It checks itself when every letter is placed. Tap a placed letter to take it back.', 'Five words, short to long. The clock runs until the last one; skipping costs the word.'],
     demo: `<div class="demo demo-anagram"><p><b>A</b><b>E</b><b>H</b><b>R</b><b>T</b></p><b>HEART</b></div>` },
   shot: { name: 'The Shot', steps: ['One question a day. You get 7 seconds and one try.', 'Type the answer. The boxes show how many letters it has.', 'See how many players got it, and how fast you were.'],
     demo: `<div class="demo demo-blend"><p>Capital of Australia?</p><b>CANBERRA · 4.2s</b></div>` },
-  rush: { name: 'Rush', steps: ['One category, 30 seconds.', 'Type as many answers as you can, one at a time, pressing enter after each.', 'Common answers score 1, less common 2, rare ones 3.'],
-    demo: `<div class="demo demo-blend"><p>US states</p><b>TEXAS · OHIO · IDAHO +3</b></div>` },
+  rush: { name: 'Rush', steps: ['One category, 30 seconds.', 'Type an answer and press Enter, then the next one.', 'Rarer answers score more: 1, 2 or 3 points.'] },
   hilo: { name: 'Drop', steps: ['Each card hides a number. Call the next card higher or lower within 7 seconds.', 'Every right call doubles your pot: 10, 20, 40, 80…', 'Bank it between cards whenever you like. One wrong call and the pot is gone.'],
     demo: `<div class="demo demo-blend"><p>Pot 80 → 160?</p><b>BANK IT · OR GO</b></div>` },
   blend: { name: 'Blend', steps: ['Five prompts, 20 seconds each. Type the first thing that fits.', '“Think like everyone”: match the answer most people give. “Think like no one”: a real answer few people give. Only the rarest answers score near 100.', 'Up to 100 points a prompt. A rare answer nobody saw coming is a 💎.'],
@@ -56,14 +54,11 @@ const HOWTO = {
     demo: `<div class="demo"><p>🧙 👓 ⚡</p><b>HARRY POTTER</b></div>` },
   imposter: { name: 'Imposter', steps: ['Four names. Three of them share something.', 'Tap the one that doesn’t belong. One tap, no take-backs.', 'The link is shown after every round.', 'Five rounds a day.'],
     demo: `<div class="demo"><p>Drake · The Weeknd · Bieber · <b>Rihanna</b></p></div>` },
-  both: { name: 'Both', steps: ['Five prompts a night, like “has wings AND isn’t a bird”.', 'Type one thing that fits both halves. Small typos are fine.', 'Three tries a prompt. Stuck? Pass.', 'Rarer answers score more: 1 point for a popular pick, 2 for a good one, 3 for a rare one. Out of 15.'],
-    demo: `<div class="demo"><p>Has wings AND isn’t a bird</p><b>BAT · +1  ·  PEGASUS · +3</b></div>` },
+  both: { name: 'Both', steps: ['Type one thing that fits both halves of the prompt.', 'Three tries a prompt. Stuck? Pass.', 'Rarer answers score more: 1, 2 or 3 points.'] },
   queue: { name: 'Queue', steps: ['Put five things in order, like oldest to youngest.', 'Tap two cards to swap them, then Serve.', 'Right spots turn green and lock. The rest show an arrow: move up or move down.', 'Five tries to get the whole queue right.'],
     demo: `<div class="demo"><p>🟩⬛⬛🟩⬛</p><p>🟩🟩⬛🟩🟩</p><p>🟩🟩🟩🟩🟩</p></div>` },
-  lastword: { name: 'Last Word', steps: ['Three lists a night, like “the planets” or “the Spice Girls”.', 'Keep naming them, one at a time. Small typos are fine, and a repeat costs nothing.', 'One wrong answer ends the list. Out of ideas? Tap I’m out.', 'Your score is every answer you named, across all three.'],
-    demo: `<div class="demo"><p>Mars · Venus · Earth</p><b>Pluto? That ends it.</b></div>` },
-  warmer: { name: 'Warmer', steps: ['There’s one secret word.', 'Guess any word. It gets a rank for how close it is in meaning: #1 is the word itself.', 'Follow the heat: cold, warm, hot. Stuck? A hint shows a word closer than your best.', 'Find it in as few guesses as you can.'],
-    demo: `<div class="demo"><p>sand #12 · wave #4</p><b>BEACH #1</b></div>` },
+  lastword: { name: 'Last Word', steps: ['Name everything on the list, one answer at a time.', 'One wrong answer ends that list. Out of ideas? Tap I’m out.', 'Three lists. Your score is every answer you got.'] },
+  warmer: { name: 'Warmer', steps: ['Guess any word. Its rank says how close it is in meaning.', '#1 is the secret word. Stuck? A hint shows a closer word.', 'Find it in as few guesses as you can.'] },
   link: { name: 'Missing Link', steps: ['One hidden word goes with every clue. It can come before or after each clue.', 'You start with one clue. Stuck? Show another, or a wrong guess shows it for you. Up to three clues, three guesses.', 'Solve it on 1 clue for 3 points, 2 clues for 2, 3 clues for 1. Each wrong guess costs a point too, so unsure? Ask for a clue.'],
     demo: `<div class="demo demo-link"><p><span>STAR</span><span>TRAFFIC</span><span>HOUSE</span></p><b>LIGHT</b></div>` },
 };
@@ -74,9 +69,8 @@ export function howTo(k) {
   d.innerHTML = `<div class="ht-in g-${k}">
     <button class="ht-x" aria-label="Close" title="Close">✕</button>
     <p class="eyebrow">How to play</p><h2 class="display">${h.name}</h2>
-    ${h.demo}
+    ${h.demo || ''}
     <ol>${h.steps.map(s => `<li>${s}</li>`).join('')}</ol>
-    <p class="ht-foot">A new puzzle every night at midnight, in your time zone.</p>
     <button class="btn wide" data-go>Got it</button></div>`;
   document.body.appendChild(d);
   const close = () => { d.classList.add('out'); setTimeout(() => d.remove(), calm() ? 0 : 220); };
