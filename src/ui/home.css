@@ -131,8 +131,6 @@ html, body { background: #2B1B12; }
   .bh-foot { font-size: 1rem; padding-top: 2rem; }
 }
 
-/* the lamp's light, wide and soft like Job's lamp picture (2026-12-06): a warm pool that spreads well past the shade,
-   strongest just under it and fading out, added on top of the wall like real light (screen blend) */
-.bh-scene::after { content: ''; position: absolute; left: 50%; top: calc(var(--lw) * .22); width: calc(var(--lw) * 2.3); height: calc(var(--lw) * 1.7);
-  translate: -50% 0; z-index: 0; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(255, 214, 140, .38), rgba(255, 200, 120, .18) 45%, transparent 75%); }
+/* the name written on the home cup in marker, and the game under it (the one you're pointing at, else the next one) */
+.cup-note text { font-family: var(--serif); font-weight: 700; fill: #FBF3E6; text-anchor: middle; }
+.cup-note .cup-game { font-weight: 400; fill: #EBD3B4; }

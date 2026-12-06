@@ -35,7 +35,7 @@ export class Hub extends Screen {
       <section class="bh-stage">
         <h2 class="bh-hello">${hello}</h2>
         <div class="bh-shelf" aria-hidden="true">${GAMES.map(g => miniCup(g.isDone ? g.color : '#8A6040')).join('')}</div>
-        ${cup(next ? next.name : 'Daily Dose', !next)}
+        ${cup(next ? next.name : 'Daily Dose', !next, [firstName || 'Regular', esc(next ? next.name : 'All done')])}
         <div class="bh-order">
           <p>${next ? esc(next.blurb) + '.' : `All five served. New games in <b data-cd>${countdown()}</b>`}</p>
           <button class="bh-pull" id="pull" type="button">${next ? (next.isStarted ? `Finish ${esc(next.name)}` : 'Pull the shot') : 'Share your dose'}</button>
@@ -64,6 +64,11 @@ export class Hub extends Screen {
       shareDose('story').then(r => { if (r === 'saved' && !gone) b.textContent = 'Card saved, text copied'; }).finally(() => { b.disabled = false; });
     });
     $('#menu').addEventListener('click', () => { SOUNDS.tap(); about(); });
+    // the cup shows the game your pointer (or keyboard focus) is on, back to the next game when you leave the rail
+    const onCup = $('.cup-game'), rail = $('.bh-tickets'), base = onCup.textContent;
+    const point = e => { const t = e.target.closest('.tk'); onCup.textContent = t ? t.querySelector('b').textContent : base; };
+    rail.addEventListener('pointerover', point); rail.addEventListener('focusin', point);
+    rail.addEventListener('pointerleave', () => { onCup.textContent = base; }); rail.addEventListener('focusout', () => { onCup.textContent = base; });
     // guests: Sign up stays one tap away (Job, 2026-11-16: "easier to find the register")
     sb.auth.getSession().then(({ data }) => { const u = data.session?.user; if (gone || (u && !u.is_anonymous)) return;
       const b = $('#signup'); b.hidden = false; b.addEventListener('click', () => openAccount('new')); }).catch(() => {});

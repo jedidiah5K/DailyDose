@@ -1,10 +1,15 @@
 // The takeaway cup, the one drawing used everywhere: home, game intros, results, and small on the shelf.
 // Flat cel shading (Job, 2026-12-06): lit from the top left, so each part has one flat shadow strip down its right side,
-// a darker tone of its own colour, never a gradient. Traced from Job's picture, design/art/cup-reference.png. Plain sleeve, no writing (Job: liked it best without the name). Steam is soft and blurred, like real steam. full = finished, so it steams.
+// a darker tone of its own colour, never a gradient. Traced from Job's picture, design/art/cup-reference.png. Game screens keep a plain sleeve; home writes your name on it (Job, 2026-12-06). Steam is soft and blurred, like real steam. full = finished, so it steams.
 let n = 0; // ids must be unique per cup (the steam blur filter)
 
-export const cup = (_label, full = false) => {
+// note = [your name, game] written on the sleeve; only home passes it, game screens keep the plain sleeve.
+// Both come in already escaped. Long words squeeze to fit the sleeve.
+const fit = (t, w, per) => t.length * per > w ? ` textLength="${w}" lengthAdjust="spacingAndGlyphs"` : '';
+export const cup = (_label, full = false, note = null) => {
   const id = 'cup' + (++n);
+  const words = note ? `<g class="cup-note"><text x="101" y="130" font-size="28"${fit(note[0], 112, 16)}>${note[0]}</text>
+    <text class="cup-game" x="100" y="158" font-size="17"${fit(note[1], 104, 9)}>${note[1]}</text></g>` : '';
   return `<svg class="cup${full ? ' full' : ''}" viewBox="0 -10 204 260" aria-hidden="true">
   <defs>
     <filter id="${id}f" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
@@ -30,6 +35,7 @@ export const cup = (_label, full = false) => {
   <path d="M34 90H167L159 174H42Z" fill="#7C5335"/>
   <path d="M34 90H80L78 174H42Z" fill="#8A5E3E"/>
   <path d="M146 90H167L159 174H138Z" fill="#623F27"/>
+  ${words}
   </g>
 </svg>`;
 };
