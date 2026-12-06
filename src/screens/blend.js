@@ -1,3 +1,5 @@
+import { Game } from '../core/Game.js';
+import { cup } from '../ui/cup.js';
 import { dayKey, countdown, clock } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -18,7 +20,12 @@ const LIMIT = 20000;
 // Blend: five prompts, 20 seconds each, type the first thing that fits. "Think like everyone" scores for
 // matching the crowd, "Think like no one" for a real answer few people gave. The server opens each prompt,
 // runs the clock and keeps the answer lists; the phone only sees a prompt once it's opened.
-export function blend(app) {
+export class Blend extends Game {
+  constructor() { super({ key: 'blend', name: 'Blend', color: '#FF8A5B', emoji: '🥤', blurb: '5 prompts' }); }
+  resultLine(r) { return blendLine(r); }
+  stamp(r) { return `${r.score}`; }
+
+  render(app) {
   const day = dayKey();
   let s = null, busy = false, gone = false, stop = () => {}, revealK = -1;
 
@@ -26,7 +33,7 @@ export function blend(app) {
     ${gameHeader('blend', 'Blend', '<span class="eyebrow mono" id="step"></span>')}
     <div class="g-play"><section id="body" class="bl-body">
       <div class="h-intro g-intro rise">
-        <img class="g-mug" src="/art/mugs/blend-empty.webp" alt="" width="104" height="72">
+        ${cup('Blend')}
         <h2 class="display">Blend in. <br><em>Or don’t.</em></h2>
         <p>Five prompts, 20 seconds each. Type the first thing that fits. Some want what everyone says, some want what nobody says.</p>
       </div>
@@ -126,7 +133,7 @@ export function blend(app) {
     const beat = r.beat != null && r.players >= 10 ? `Better than ${r.beat}% of players today` : 'You’re one of the first to play today';
     const gems = r.gems.filter(Boolean).length;
     $('#bottom').innerHTML = `<div class="result ${fresh ? 'rise' : ''}">
-      <img class="g-mug" src="/art/mugs/blend-full.webp" alt="" width="80" height="56">
+      ${cup('Blend', true)}
       <p class="eyebrow">${gems ? `${gems} rare find${gems > 1 ? 's' : ''}` : 'Today’s Blend'}</p>
       <h2 class="display"><em>${r.score}</em> of 500</h2>
       <p class="bl-tiles">${blendTiles(r)}</p>
@@ -156,4 +163,5 @@ export function blend(app) {
   $('#begin').addEventListener('click', () => { SOUNDS.tap(); buzz(); load(); });
   if (resultFor('blend') || state.progress.blend?.day === day) load();
   return () => { gone = true; stop(); };
+}
 }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Dose: one-font drafts</title>
+<style>
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-latin-400-normal.woff2); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(fonts/barlow-latin-700-normal.woff2); }
+@font-face { font-family: Barlow; font-weight: 800; src: url(fonts/barlow-latin-800-normal.woff2); }
+@font-face { font-family: Bitter; font-weight: 400; src: url(fonts/bitter-latin-400-normal.woff2); }
+@font-face { font-family: Bitter; font-weight: 700; src: url(fonts/bitter-latin-700-normal.woff2); }
+@font-face { font-family: Bitter; font-weight: 800; src: url(fonts/bitter-latin-800-normal.woff2); }
+@font-face { font-family: Gabarito; font-weight: 400; src: url(fonts/gabarito-latin-400-normal.woff2); }
+@font-face { font-family: Gabarito; font-weight: 700; src: url(fonts/gabarito-latin-700-normal.woff2); }
+@font-face { font-family: Gabarito; font-weight: 800; src: url(fonts/gabarito-latin-800-normal.woff2); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 400; src: url(fonts/alegreya-sans-latin-400-normal.woff2); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 700; src: url(fonts/alegreya-sans-latin-700-normal.woff2); }
+@font-face { font-family: 'Alegreya Sans'; font-weight: 800; src: url(fonts/alegreya-sans-latin-800-normal.woff2); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 28px; background: #DAD6CF; color: #222; font: 16px/1.4 system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.intro { margin: 0 0 24px; max-width: 72ch; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; }
+figure { margin: 0; }
+figcaption { margin-top: 10px; max-width: 360px; font-size: 14px; }
+figcaption b { display: block; font-size: 1.15rem; }
+
+.ph { width: 360px; height: 720px; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; background: #2B1B12; color: #F2E6D8; box-shadow: 0 0 0 8px #1a1a1a; font-family: var(--f); }
+.scene { position: relative; padding: 18px 20px 0; background: #1D3730; overflow: hidden; }
+.scene::before { content: ''; position: absolute; inset: 0; opacity: .55;
+  background: linear-gradient(#10221C 2px, transparent 2px) 0 0 / 100% 22px, linear-gradient(90deg, #10221C 2px, transparent 2px) 0 0 / 44px 44px, linear-gradient(90deg, #10221C 2px, transparent 2px) 22px 22px / 44px 44px; }
+.scene > * { position: relative; }
+.lamp { position: absolute; left: 50%; top: 0; translate: -50% 0; width: 2px; height: 30px; background: #0D1A15; }
+.lamp::after { content: ''; position: absolute; left: 50%; top: 28px; translate: -50% 0; width: 54px; height: 22px; border-radius: 27px 27px 3px 3px; background: #E3A857; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.mark { font-weight: 800; font-size: 1.2rem; }
+.su { padding: 8px 14px; border-radius: 99px; border: 2px solid rgba(242,230,216,.3); background: rgba(0,0,0,.25); color: #F2E6D8; font: 700 .9rem var(--f); }
+.stage { display: grid; grid-template-columns: 1fr 132px; align-items: end; margin-top: 40px; }
+.hello { grid-column: 1; grid-row: 1; margin: 0; font-weight: 800; font-size: 2.3rem; line-height: 1.02; }
+.shelf { grid-column: 1; grid-row: 2; display: flex; gap: 9px; margin-top: 12px; padding: 0 22px 0 4px; border-bottom: 6px solid #8A6040; width: fit-content; }
+.shelf svg { width: 17px; display: block; }
+.order { grid-column: 1; grid-row: 3; padding-bottom: 24px; }
+.order p { margin: 10px 0 0; font-size: .95rem; color: #C9B39C; }
+.pull { margin-top: 12px; min-height: 50px; padding: 0 22px; border: 0; border-radius: 99px; background: #E3A857; color: #2B1B12; font: 800 1.05rem var(--f); box-shadow: 0 4px 0 #A8732F; }
+.stage .cup { grid-column: 2; grid-row: 1 / span 3; width: 100%; margin-bottom: -6px; }
+.counter { height: 22px; background: #7A4F2C; border-top: 6px solid #A8733F; position: relative; z-index: 2; }
+
+.lower { padding: 22px 20px 0; flex: 1; display: flex; flex-direction: column; }
+.tks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; align-items: start; }
+.tks li { position: relative; padding-top: 7px; }
+.tks li::before { content: ''; position: absolute; z-index: 2; left: -5px; right: -5px; top: 0; height: 13px;
+  background: linear-gradient(#F4F6F7, #C3C9CE 35%, #8D959C 70%, #5E666D); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.tks li:nth-child(3n+1)::before { left: -8px; border-radius: 7px 0 0 7px; }
+.tks li:nth-child(3n)::before { right: -8px; border-radius: 0 7px 7px 0; }
+/* the ticket: just a cream slip, no receipt print, no black bars */
+.tk { padding: 12px 9px 10px; background: #F2E6D8; color: #2B1B12; border-radius: 0 0 4px 4px; }
+.tk b { display: block; font-weight: 700; font-size: .92rem; line-height: 1.1; }
+.tk span { display: block; margin-top: 3px; font-size: .8rem; color: #7D6553; }
+.tk.next { background: #E3A857; } .tk.next span { color: #5A3B14; font-weight: 700; }
+.tk.done span { color: #2E7D4F; font-weight: 700; }
+.foot { margin-top: auto; padding: 14px 0; text-align: center; font-size: .8rem; color: #8F7864; }
+.tabs { display: flex; justify-content: center; gap: 34px; padding: 12px 0 16px; border-top: 2px solid rgba(242,230,216,.08); font-weight: 700; font-size: .8rem; color: #8F7864; }
+.tabs .on { color: #F2E6D8; }
+</style>
+</head>
+<body>
+<h1>One font, four options</h1>
+<p class="intro">Each phone uses one font for everything, only bolder or bigger where needed. The cup has no writing on it any more: the big title already says which game it is. The tickets are plain cream slips under the steel rail: no receipt print, no black bars, no torn edge. The one you're on is gold, a played one says your score in green.</p>
+<div class="row" id="row"></div>
+<script>
+const FONTS = [
+  ['Barlow', 'Barlow', 'Plain and straight, like a menu board or a street sign. Easy to read small.'],
+  ['Bitter', 'Bitter', 'A slab serif (small feet on the letters). Warm, like a printed café menu.'],
+  ['Gabarito', 'Gabarito', 'Round and friendly, very bold titles. Feels like a game.'],
+  ['Alegreya Sans', 'Alegreya Sans', 'Soft, a bit hand-made. Book-like, calm.'],
+];
+const cupBody = `<path d="M46 88L60 228Q100 237 140 228L154 88Z" fill="#F2E6D8"/><path d="M50 127H150L145 189H55Z" fill="SLEEVE"/><path d="M42 78H158A6 6 0 0 1 158 92H42A6 6 0 0 1 42 78Z" fill="#E3D3BF"/><path d="M52 78L57 64Q100 58 143 64L148 78Z" fill="#F2E6D8"/>`;
+const cup = `<svg class="cup" viewBox="0 -10 200 260"><ellipse cx="100" cy="234" rx="50" ry="5" fill="#000" opacity=".25"/>${cupBody.replace('SLEEVE', '#8A6040')}</svg>`;
+const mini = c => `<svg viewBox="40 56 120 182">${cupBody.replace('SLEEVE', c)}</svg>`;
+const GAMES = [['The Shot', '1 question'], ['Imposter', '5 rounds'], ['Blend', '5 prompts'], ['Drop', 'Bank or bust'], ['Missing Link', '5 links'], ['Emoji Decode', '5 puzzles']];
+document.getElementById('row').innerHTML = FONTS.map(([name, fam, note]) => `<figure><div class="ph" style="--f:'${fam}', sans-serif">
+  <div class="scene"><div class="lamp"></div>
+    <div class="top"><span class="mark">Daily Dose</span><button class="su">Sign up</button></div>
+    <div class="stage"><h2 class="hello">Imposter’s up</h2>
+      <div class="shelf">${GAMES.map((_, i) => mini(i === 0 ? '#E3A857' : '#8A6040')).join('')}</div>${cup}
+      <div class="order"><p>5 rounds.</p><button class="pull">Pull the shot</button></div></div>
+  </div><div class="counter"></div>
+  <div class="lower"><ul class="tks">${GAMES.map(([g, l], i) => `<li><div class="tk${i === 0 ? ' done' : i === 1 ? ' next' : ''}"><b>${g}</b><span>${i === 0 ? '8 of 10' : i === 1 ? 'Your turn' : l}</span></div></li>`).join('')}</ul>
+  <p class="foot">No. 42 · new games in 05:12:40</p></div>
+  <nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+</div><figcaption><b>${name}</b>${note}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

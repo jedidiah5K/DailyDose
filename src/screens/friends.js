@@ -1,3 +1,4 @@
+import { Screen } from '../core/Screen.js';
 import { pageHeader, tabBar } from '../ui/shell.js';
 // Friends: everyone has a friend code, and typing a friend's code makes you friends both ways (no links).
 // Friends see each other's name and tonight's results, nothing else. Also here: the friends row on the
@@ -13,7 +14,7 @@ const nameOf = f => esc(f.name || 'Friend');
 const lit = f => Object.keys(f.results).length;
 const dots = f => `<span class="fr-dots" aria-label="${lit(f)} of ${LINEUP.length} played today">${LINEUP.map(g => `<i class="${f.results[g.k] ? 'on' : ''}" style="--c:${g.color}"></i>`).join('')}</span>`;
 // Higher is better, so a game's results can be put in order.
-const SCORE = { emoji: r => r.score - r.ms / 1e9, imposter: r => r.score - r.ms / 1e9, rewire: r => -r.ms, hunch: r => r.points ?? -r.err, tangle: r => -r.ms, link: r => r.score - r.ms / 1e9, blend: r => r.score, shot: r => r.ok ? 1e6 - r.ms : 0, rush: r => r.points, hilo: r => r.banked, ladder: r => r.solved ? 100 - r.steps - r.ms / 1e8 : -1 };
+const SCORE = { lastword: r => r.score - (r.ms || 0) / 1e9, warmer: r => r.solved ? -r.guesses : -1e9, emoji: r => r.score - r.ms / 1e9, imposter: r => r.score - r.ms / 1e9, rewire: r => -r.ms, hunch: r => r.points ?? -r.err, tangle: r => -r.ms, link: r => r.score - r.ms / 1e9, blend: r => r.score, shot: r => r.ok ? 1e6 - r.ms : 0, rush: r => r.points, hilo: r => r.banked, ladder: r => r.solved ? 100 - r.steps - r.ms / 1e8 : -1 };
 
 // Friends' results only change when someone finishes a game: one fetch a minute is plenty.
 let cache = null;
@@ -68,10 +69,11 @@ export function nameForm(host, current, saved) {
   return f;
 }
 
-export function friends(app) {
+export class FriendsScreen extends Screen {
+  render(app) {
   let gone = false, me = null, list = [];
   app.innerHTML = `<main class="screen game friends has-tabs">
-    ${pageHeader('Friends', 'Tonight’s results, side by side')}
+    ${pageHeader('Friends')}
     <section id="name" hidden></section>
     <section class="fr-me">
       <p class="eyebrow">Your friend code</p>
@@ -157,4 +159,5 @@ export function friends(app) {
   })();
 
   return () => { gone = true; };
+}
 }

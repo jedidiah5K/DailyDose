@@ -1,3 +1,4 @@
+import { Screen } from '../core/Screen.js';
 import { tabBar } from '../ui/shell.js';
 // You: your name, your account, nights in a row, badges, and how you're doing at each game.
 // Results come from the server (so every phone you sign in on agrees), and from this phone while offline.
@@ -23,6 +24,8 @@ const STATS = {
   link: rs => { const p = rs.map(r => r.score); return [['best', `${Math.max(...p)}/15`], ['average', (avg(p)).toFixed(1)], ['perfect', count(rs, r => r.score === 15)]]; },
   shot: rs => { const ok = rs.filter(r => r.ok); return [['got it', `${ok.length} of ${rs.length}`], ['fastest', ok.length ? `${(Math.min(...ok.map(r => r.ms)) / 1000).toFixed(1)}s` : '—']]; },
   rush: rs => { const p = rs.map(r => r.points); return [['best', Math.max(...p)], ['average', Math.round(avg(p))], ['rare', rs.reduce((n, r) => n + r.rare, 0)]]; },
+  lastword: rs => { const p = rs.map(r => r.score); return [['best', Math.max(...p)], ['average', avg(p).toFixed(1)], ['every last one', count(rs, r => r.score === r.of)]]; },
+  warmer: rs => { const ok = rs.filter(r => r.solved); return [['found it', `${ok.length} of ${rs.length}`], ['fewest guesses', ok.length ? Math.min(...ok.map(r => r.guesses)) : '—'], ['10 or fewer', count(ok, r => r.guesses <= 10)]]; },
   emoji: rs => { const p = rs.map(r => r.score); return [['best', `${Math.max(...p)}/25`], ['average', avg(p).toFixed(1)], ['all five', count(rs, r => r.solved === 5)]]; },
   imposter: rs => { const p = rs.map(r => r.score); return [['best', `${Math.max(...p)}/5`], ['average', avg(p).toFixed(1)], ['perfect', count(rs, r => r.score === 5)]]; },
   hilo: rs => { const b = rs.map(r => r.banked); return [['best', Math.max(...b).toLocaleString()], ['busts', count(rs, r => r.bust)], ['cleared', count(rs, r => r.cleared)]]; },
@@ -30,11 +33,11 @@ const STATS = {
   ladder: rs => { const won = rs.filter(r => r.solved); return [['finished', `${Math.round(100 * won.length / rs.length)}%`], ['on par', count(won, r => r.steps === r.par)], ['average', won.length ? `${(avg(won.map(r => r.steps))).toFixed(1)} steps` : '—']]; },
 };
 
-export function me(app) {
+export class YouScreen extends Screen {
+  render(app) {
   let gone = false, who = { name: null, friends: null };
 
   app.innerHTML = `<main class="screen game you has-tabs">
-    <header class="page-top"><p class="eyebrow">You · stats, badges and account</p></header>
     <section class="you-head">
       <h1 class="display" id="who">You</h1>
       <button class="link-quiet" id="rename" type="button">Add your name</button>
@@ -99,4 +102,5 @@ export function me(app) {
   }).catch(() => {});
 
   return () => { gone = true; };
+}
 }

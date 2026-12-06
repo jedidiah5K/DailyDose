@@ -1,0 +1,76 @@
+---
+version: alpha
+name: Daily Dose back bar
+description: A coffee bar at night. Green tile wall, a silver order rail with paper receipts taped to it, flat takeaway cups. Warm, plain, a little worn. Read this before writing or changing any screen.
+
+colors:
+  espresso: "#2B1B12"     # main text on paper, button text, dark screen background
+  wood: "#1C110B"         # deepest brown, shadows under cards
+  cream: "#F2E6D8"        # cup body, text on dark
+  paper: "#FBF8F2"        # receipts
+  gold: "#E3A857"         # the one main button, tape on friends receipts
+  gold-edge: "#A8732F"    # hard shadow under the gold button
+  wall: "#1D3730"         # green tile wall behind the counter (home only)
+  grout: "#10221C"        # tile lines
+  sleeve: "#8A6040"       # cup sleeve, counter top
+  lid: "#E3D3BF"
+  ink-2: "#5A3A22"        # secondary text on paper
+  receipt-mute: "#8A7F74" # small labels on receipts ("Order 43")
+  rule: "#CDBFAE"         # dashed lines on receipts
+  game-colours:           # tape on each game's receipt, one per game
+    lastword: "#FFC93C"
+    imposter: "#C2334F"
+    blend: "#FF8A5B"
+    hilo: "#1F9A5D"
+    warmer: "#3D6FD9"
+
+typography:
+  family: "Bitter, Georgia, serif"   # the ONLY family. Weights 400, 700, 800.
+  display: { size: "clamp(2.6rem, 12vw, 3.2rem)", weight: 800, lineHeight: 1.0 }
+  title:   { size: 1.7rem, weight: 800 }
+  ticket-name: { size: .9rem, weight: 700, lineHeight: 1.1 }
+  body:    { size: 1rem, weight: 500 }
+  label:   { size: .68rem, weight: 500, colour: receipt-mute }
+
+shape:
+  receipt: "square corners, torn zigzag bottom (CSS mask, --z: .25-.3rem), no rounded corners, no tilt"
+  tape: "flat strip in the game colour (friends: gold), centred on the top edge, ~1.9-2.4rem wide"
+  rail: "silver bar, light/mid/dark stripes (#E8ECEF / #B9C0C6 / #8E979E), rounded ends"
+  button: "pill (999px), gold fill, espresso text, 4px hard shadow in gold-edge; pressed = moves down 3px"
+  input: "3px espresso border, 12px radius, #FFF8EA fill"
+  cup: "flat takeaway cup, src/ui/cup.js. No shading, no writing on the sleeve, soft blurred steam only when finished"
+---
+
+# Daily Dose back bar
+
+## The idea
+You're standing at a coffee bar at night. Behind the counter: a green tile wall, a lamp, a shelf of small cups (one per game, its sleeve turns the game's colour once played). Under the counter: the order rail, with today's games hanging as paper receipts. Every screen should feel like part of that bar.
+
+## Rules from Job (do not break)
+- **One font family everywhere: Bitter.** Mixed fonts read as AI.
+- **Flat colours.** No gradients or 3D shading on cups, cards or icons. The only exception is the silver rail, which Job wants round-looking.
+- **The cup is plain.** No game name, no curved text, no shading. One cup drawing for home, intros, results, shelf and share image.
+- **Receipts, not cards.** Sections are paper receipts (square, torn bottom, taped on top). Not rounded cards, corkboards, loyalty cards or sticky notes, and nothing tilted.
+- **Receipts stay small.** Name, one short line, a status. No icons stuffed in.
+- **One main button per screen**, the gold pill. Everything else is a quiet text link.
+- **Keep the green wall.** Job tried other bar colours and kept green.
+
+## Do
+- Line things up on a grid. Even spacing, same heights in a row.
+- Use the game colour only on the tape and the shelf cup sleeve.
+- Keep copy short and plain ("5 rounds", "Your turn", "Waiting").
+- Cap wide screens: content sections max ~34rem, home receipts in one row on desktop.
+- Respect reduced motion; animations ~140-200 ms, ease-out.
+
+## Don't
+- Fake messiness (random tilts, scattered pins, wobbly borders).
+- Stock shapes (sine-wave steam, emoji as decoration, generic mugs).
+- Purple/blue gradients, glow, glassmorphism, drop shadows that blur.
+- A second display font, a typewriter font, a pixel font.
+- Two equally loud buttons.
+
+## Where it lives
+`src/ui/espresso.css` (colours, buttons, game screens, You/Friends), `src/ui/home.css` (back bar, shelf, rail, receipts), `src/ui/cup.js` (the cup), `src/ui/card.js` (share image).
+
+## Prompt for an agent
+"Build this screen in the Daily Dose back-bar style from DESIGN.md: espresso-brown background, content on paper receipts with a torn bottom and a strip of tape, Bitter only, one gold pill button, flat colours, nothing tilted."

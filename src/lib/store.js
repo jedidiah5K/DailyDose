@@ -2,40 +2,52 @@
 // (mergeResults), so a signed-in player sees the same history on every phone.
 import { dayKey, prevKey } from './day.js';
 
-const KEY = 'dose:v1';
 const blank = () => ({ settings: { sounds: true, haptics: true }, results: {}, progress: {} });
-export const state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch (e) { return blank(); } })();
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-
-// results[game][day] = finished result; progress[game] = today's board (kept after finishing, to show it again).
-export const resultFor = (game, day = dayKey()) => state.results[game]?.[day];
-export function finish(game, result, day = dayKey()) {
-  (state.results[game] ||= {})[day] = result;
-  save();
-  globalThis.dispatchEvent?.(new Event('dose:finish'));   // badges listen for this
-}
-
-// The server's copy of a finished game is the official one. Returns whether anything changed.
 const same = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
-export function mergeResults(rows) {
-  let changed = false;
-  for (const { game, day, result } of rows) {
-    const mine = (state.results[game] ||= {});
-    if (result && !same(mine[day], result)) { mine[day] = result; changed = true; }
-  }
-  if (changed) save();
-  return changed;
-}
-// Signing in or out switches whose games these are: start clean and let the server fill them back in.
-export function forgetGames() { state.results = {}; state.progress = {}; delete state.badges; save(); }
 
-// Days in a row with at least one game done. Today not played yet doesn't break it.
-export function streak(game, frozen) {
-  const played = d => game ? !!state.results[game]?.[d] : Object.values(state.results).some(r => r[d]);
-  return countStreak(played, dayKey(), frozen);
+// Encapsulation: the storage key and the saving are private; the rest of the app goes through methods.
+export class Store {
+  #key; #data;
+
+  constructor(key) {
+    this.#key = key;
+    try { this.#data = { ...blank(), ...JSON.parse(localStorage.getItem(key)) }; } catch (e) { this.#data = blank(); }
+  }
+
+  // The live state object (settings, results, progress). Change it, then call save().
+  get state() { return this.#data; }
+  save() { try { localStorage.setItem(this.#key, JSON.stringify(this.#data)); } catch (e) {} }
+
+  // results[game][day] = finished result; progress[game] = today's board (kept after finishing, to show it again).
+  resultFor(game, day = dayKey()) { return this.#data.results[game]?.[day]; }
+  finish(game, result, day = dayKey()) {
+    (this.#data.results[game] ||= {})[day] = result;
+    this.save();
+    globalThis.dispatchEvent?.(new Event('dose:finish'));   // badges listen for this
+  }
+
+  // The server's copy of a finished game is the official one. Returns whether anything changed.
+  mergeResults(rows) {
+    let changed = false;
+    for (const { game, day, result } of rows) {
+      const mine = (this.#data.results[game] ||= {});
+      if (result && !same(mine[day], result)) { mine[day] = result; changed = true; }
+    }
+    if (changed) this.save();
+    return changed;
+  }
+  // Signing in or out switches whose games these are: start clean and let the server fill them back in.
+  forgetGames() { const d = this.#data; d.results = {}; d.progress = {}; delete d.badges; this.save(); }
+
+  // Days in a row with at least one game done. Today not played yet doesn't break it.
+  streak(game, frozen) {
+    const r = this.#data.results;
+    const played = d => game ? !!r[game]?.[d] : Object.values(r).some(x => x[d]);
+    return countStreak(played, dayKey(), frozen);
+  }
+  // Has this week's free freeze already been used to save the current streak?
+  freezeUsedThisWeek() { const f = new Set(); this.streak(undefined, f); return f.has(weekOf(dayKey())); }
 }
-// Has this week's free freeze already been used to save the current streak?
-export function freezeUsedThisWeek() { const f = new Set(); streak(undefined, f); return f.has(weekOf(dayKey())); }
 
 // One free freeze a week (Monday to Sunday): a single missed day is skipped over automatically,
 // as long as you played the day before it. Two misses in a row still end the streak. Never sold.
@@ -54,3 +66,14 @@ export function countStreak(played, today, frozen = new Set()) {
     return n;
   }
 }
+
+// The one store for the app. The named exports below keep the older screens' imports working.
+export const store = new Store('dose:v1');
+export const state = store.state;
+export const save = () => store.save();
+export const resultFor = (game, day) => store.resultFor(game, day);
+export const finish = (game, result, day) => store.finish(game, result, day);
+export const mergeResults = rows => store.mergeResults(rows);
+export const forgetGames = () => store.forgetGames();
+export const streak = (game, frozen) => store.streak(game, frozen);
+export const freezeUsedThisWeek = () => store.freezeUsedThisWeek();

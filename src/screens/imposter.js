@@ -1,3 +1,5 @@
+import { Game } from '../core/Game.js';
+import { cup } from '../ui/cup.js';
 import { dayKey, countdown } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -10,7 +12,12 @@ import { gameHeader, wireHelp, burst, esc } from '../ui/shell.js';
 // the server says who it was and reveals the link. Five rounds.
 export const imposterLine = r => r.right.map(x => x ? '🟩' : '🟥').join('');
 
-export function imposter(app) {
+export class Imposter extends Game {
+  constructor() { super({ key: 'imposter', name: 'Imposter', color: '#C2334F', emoji: '🕵️', blurb: '5 rounds' }); }
+  resultLine(r) { return imposterLine(r); }
+  stamp(r) { return `${r.score}/5`; }
+
+  render(app) {
   const day = dayKey();
   let s = null, busy = false, gone = false, open = -1;   // open = the round just answered, still showing its reveal
 
@@ -18,7 +25,7 @@ export function imposter(app) {
     ${gameHeader('imposter', 'Imposter', '<span class="eyebrow mono" id="left"></span>')}
     <div class="g-play"><section id="body" class="im-body">
       <div class="h-intro g-intro rise">
-        <img class="g-mug" src="/art/mugs/imposter-empty.webp" alt="" width="104" height="98">
+        ${cup('Imposter')}
         <h2 class="display">Spot the <em>imposter</em></h2>
         <p>Four names. Three have something in common. Tap the one that doesn’t belong. Five rounds, one tap each.</p>
       </div>
@@ -68,7 +75,7 @@ export function imposter(app) {
   function result(r, fresh) {
     const beat = r.beat != null && r.players >= 10 ? `Better than ${r.beat}% of players today` : '';
     $('#bottom').innerHTML = `<div class="result ${fresh ? 'rise' : ''}">
-      <img class="g-mug" src="/art/mugs/imposter-${r.score >= 3 ? 'full' : 'empty'}.webp" alt="" width="80" height="75">
+      ${cup('Imposter', r.score >= 3)}
       <p class="eyebrow">${r.score === 5 ? 'Nobody fooled you' : r.score >= 3 ? 'Sharp' : 'They got you'}</p>
       <h2 class="display"><em>${r.score}</em> of 5</h2>
       <p class="em-share">${imposterLine(r)}</p>
@@ -98,4 +105,5 @@ export function imposter(app) {
   $('#begin').addEventListener('click', () => { SOUNDS.tap(); buzz(); load(); });
   if (resultFor('imposter') || state.progress.imposter?.day === day) load();
   return () => { gone = true; };
+}
 }

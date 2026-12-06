@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Dose: 3 new looks</title>
+<!-- mockup only: the real app self-hosts its fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Unbounded:wght@500;700;800&family=Figtree:wght@400;600;700&family=Permanent+Marker&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #d9dcd6; font: 16px/1.45 Figtree, system-ui, sans-serif; color: #1d2430; padding: 40px 24px 80px; }
+  .page-head { max-width: 1180px; margin: 0 auto 36px; }
+  .page-head h1 { font: 800 34px/1.1 Archivo, sans-serif; font-stretch: 112%; }
+  .page-head p { margin-top: 8px; max-width: 60ch; color: #4a5160; }
+  .dir { max-width: 1180px; margin: 0 auto 64px; }
+  .dir h2 { font: 800 24px/1.2 Archivo, sans-serif; font-stretch: 105%; }
+  .dir > p { margin: 6px 0 20px; max-width: 64ch; color: #4a5160; }
+  .pair { display: flex; gap: 28px; flex-wrap: wrap; }
+  .phone { width: 340px; height: 700px; border-radius: 44px; overflow: hidden; position: relative; display: flex; flex-direction: column;
+           box-shadow: 0 0 0 10px #15181d, 0 30px 60px -20px rgba(20,24,30,.45); }
+  button { font: inherit; border: 0; cursor: pointer; transition: transform 140ms var(--ease); }
+  button:active { transform: scale(0.97); }
+  .status { height: 44px; flex: none; }
+  .tabs { display: flex; justify-content: space-around; padding: 10px 0 26px; font-size: 13px; font-weight: 600; flex: none; }
+
+  /* ---------- A: blister pack ---------- */
+  .a { background: #eef2f0; font-family: Archivo, sans-serif; color: #1b2a3a; }
+  .a .top { padding: 4px 22px 0; display: flex; justify-content: space-between; align-items: flex-end; }
+  .a .mark { font-weight: 900; font-stretch: 125%; font-size: 27px; line-height: 1; letter-spacing: -0.01em; }
+  .a .date { font-size: 13px; color: #5a6878; margin-top: 4px; }
+  .a .streak { text-align: right; font-size: 12px; color: #5a6878; }
+  .a .streak b { display: block; font-size: 26px; font-stretch: 125%; color: #1b2a3a; line-height: 1; }
+  .a .pack { margin: 18px 16px 0; padding: 16px 14px 12px; border-radius: 18px;
+             background: linear-gradient(135deg, #dfe4ea 0%, #f4f6f8 45%, #d3d9e0 100%);
+             box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 1px 0 #c3cad3; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+  .a .slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .a .bubble { width: 100%; height: 74px; border-radius: 37px; display: grid; place-items: center; position: relative;
+               background: radial-gradient(120% 90% at 30% 20%, rgba(255,255,255,.95), rgba(255,255,255,.35) 55%, rgba(200,210,220,.5));
+               box-shadow: inset 0 -3px 6px rgba(120,135,150,.25), 0 3px 6px rgba(60,75,90,.18); }
+  .a .pill { width: 84px; height: 30px; border-radius: 15px; background: linear-gradient(90deg, var(--c) 50%, #fbfbfb 50%);
+             box-shadow: inset 0 -4px 5px rgba(0,0,0,.14), inset 0 3px 3px rgba(255,255,255,.5); transform: rotate(-12deg); }
+  .a .popped .bubble { background: #c7ced6; box-shadow: inset 0 2px 5px rgba(40,55,70,.3); }
+  .a .popped .bubble::after { content: ""; position: absolute; inset: 16px 26px; background: #9aa5b1;
+             clip-path: polygon(0 30%, 12% 0, 30% 18%, 48% 2%, 64% 20%, 82% 0, 100% 28%, 92% 55%, 100% 82%, 78% 100%, 58% 84%, 40% 100%, 20% 86%, 0 100%, 8% 64%); }
+  .a .popped .res { position: relative; z-index: 1; font-weight: 800; font-size: 15px; color: #1b2a3a; background: #eef2f0; padding: 3px 10px; border-radius: 99px; }
+  .a .half .pill { background: linear-gradient(90deg, var(--c) 50%, #fbfbfb 50%); outline: 3px solid var(--c); outline-offset: 3px; }
+  .a .name { font-size: 13px; font-weight: 700; }
+  .a .grow { flex: 1; }
+  .a .cta { margin: 0 16px; }
+  .a .cta small { display: block; text-align: center; font-size: 12px; color: #5a6878; margin-bottom: 8px; }
+  .a .cta button { width: 100%; height: 58px; border-radius: 29px; background: #1b2a3a; color: #fff; font-weight: 800; font-stretch: 112%; font-size: 18px; }
+  .a .tabs { color: #7a8796; } .a .tabs .on { color: #1b2a3a; }
+  .a .bar { display: flex; align-items: center; gap: 12px; padding: 4px 22px 0; font-weight: 800; font-stretch: 112%; font-size: 17px; }
+  .a .back { width: 40px; height: 40px; border-radius: 20px; background: #dde3e8; display: grid; place-items: center; }
+  .a .timer { margin: 26px 22px 0; height: 40px; border-radius: 20px; background: #dde3e8; position: relative; overflow: hidden; }
+  .a .timer i { position: absolute; inset: 0 auto 0 0; width: 58%; border-radius: 20px; background: linear-gradient(90deg, #3f7fc4 50%, #7fb0e3 50%); }
+  .a .timer span { position: absolute; right: 16px; top: 9px; font-weight: 800; font-size: 15px; }
+  .a .q { margin: 42px 22px 0; font-size: 31px; line-height: 1.12; font-weight: 800; font-stretch: 100%; letter-spacing: -0.015em; text-wrap: balance; }
+  .a .field { margin: 36px 22px 0; display: flex; gap: 8px; }
+  .a .field div { flex: 1; height: 56px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 2px #1b2a3a; padding: 0 20px; display: flex; align-items: center; font-size: 18px; font-weight: 600; }
+  .a .field div::after { content: ""; width: 2px; height: 24px; background: #3f7fc4; margin-left: 2px; }
+  .a .field button { width: 92px; border-radius: 28px; background: #3f7fc4; color: #fff; font-weight: 800; font-size: 17px; }
+  .a .hint { margin: 14px 22px 0; font-size: 13px; color: #5a6878; }
+
+  /* ---------- B: espresso bar ---------- */
+  .b { background: #2b1b12; color: #f2e6d8; font-family: Figtree, sans-serif; }
+  .b .top { padding: 4px 22px 0; display: flex; justify-content: space-between; font-size: 14px; color: #c9b39c; }
+  .b .top b { color: #f2e6d8; font-weight: 700; }
+  .b .hero { padding: 34px 22px 0; }
+  .b .hero p { font-size: 15px; color: #c9b39c; }
+  .b .hero h3 { font: 800 50px/0.95 Unbounded, sans-serif; margin-top: 8px; color: #f2e6d8; }
+  .b .hero .rule { margin-top: 10px; font-size: 15px; color: #c9b39c; max-width: 26ch; }
+  .b .hero button { margin-top: 22px; height: 56px; padding: 0 30px; border-radius: 28px; background: #e3a857; color: #2b1b12; font-weight: 700; font-size: 17px; }
+  .b .menu { margin: 30px 14px 0; flex: 1; }
+  .b .row { display: flex; align-items: center; gap: 14px; padding: 9px 8px; border-radius: 14px; }
+  .b .row + .row { margin-top: 2px; }
+  .b .row.next { background: #3a271b; }
+  .b .glass { width: 26px; height: 32px; clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%); background: #4a3426; position: relative; flex: none; }
+  .b .glass i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--f); background: linear-gradient(#e3a857 0 4px, #7a4524 4px); }
+  .b .row .n { flex: 1; font-weight: 600; font-size: 16px; }
+  .b .row .r { font-size: 14px; color: #c9b39c; font-variant-numeric: tabular-nums; }
+  .b .row.done .n { color: #c9b39c; }
+  .b .tabs { color: #8f7864; } .b .tabs .on { color: #e3a857; }
+  .b .bar { padding: 4px 22px 0; display: flex; justify-content: space-between; font-size: 15px; color: #c9b39c; }
+  .b .count { font: 800 150px/1 Unbounded, sans-serif; color: #e3a857; padding: 30px 18px 0; font-variant-numeric: tabular-nums; }
+  .b .count small { font: 600 15px Figtree, sans-serif; color: #c9b39c; margin-left: 6px; }
+  .b .q { padding: 22px 22px 0; font-size: 27px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+  .b .field { margin: 34px 22px 0; border-bottom: 2px solid #e3a857; padding: 10px 0; display: flex; justify-content: space-between; align-items: center; font-size: 20px; }
+  .b .field span::after { content: "|"; color: #e3a857; margin-left: 2px; }
+  .b .field button { height: 44px; padding: 0 20px; border-radius: 22px; background: #e3a857; color: #2b1b12; font-weight: 700; font-size: 15px; }
+
+  /* ---------- C: today's hand ---------- */
+  .c { background: #1c2a52; color: #fff; font-family: "Bricolage Grotesque", sans-serif; }
+  .c .top { padding: 4px 22px 0; display: flex; justify-content: space-between; align-items: baseline; }
+  .c .mark { font-weight: 800; font-size: 22px; }
+  .c .date { font-size: 14px; color: #aab5d6; }
+  .c .table { position: relative; height: 380px; margin-top: 18px; }
+  .c .card { position: absolute; left: 50%; top: 14px; width: 220px; height: 320px; margin-left: -110px; border-radius: 22px; }
+  .c .card.back1 { background: #cf4f7d; transform: rotate(7deg) translate(14px, 6px); }
+  .c .card.back2 { background: #c99a1e; transform: rotate(-6deg) translate(-14px, 4px); }
+  .c .card.front { background: #fff; color: #1c2a52; padding: 22px; display: flex; flex-direction: column; box-shadow: 0 18px 40px -12px rgba(0,0,0,.5); }
+  .c .card.front .band { height: 78px; flex: none; border-radius: 14px; background: #e0602f; display: grid; place-items: center; font-size: 30px; white-space: nowrap; }
+  .c .card.front h3 { font-weight: 800; font-size: 30px; line-height: 1; margin-top: 16px; }
+  .c .card.front p { font-size: 14px; color: #56607e; margin-top: 8px; }
+  .c .card.front button { margin-top: auto; flex: none; height: 50px; border-radius: 26px; background: #1c2a52; color: #fff; font-weight: 700; font-size: 17px; }
+  .c .hand { display: flex; gap: 8px; padding: 0 18px; justify-content: center; }
+  .c .mini { width: 46px; height: 64px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .c .mini.up { background: #fff; color: #1c2a52; }
+  .c .mini.up b { font-size: 15px; }
+  .c .mini.down { background: var(--c); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.18) 0 4px, transparent 4px 9px); }
+  .c .mini.cur { outline: 3px solid #fff; outline-offset: 3px; }
+  .c .handnote { text-align: center; font-size: 13px; color: #aab5d6; margin-top: 12px; }
+  .c .grow { flex: 1; }
+  .c .tabs { color: #7d89b0; } .c .tabs .on { color: #fff; }
+  .c .bar { padding: 4px 22px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .c .qcard { margin: 30px 22px 0; border-radius: 22px; padding: 26px 22px; color: #1c2a52; position: relative;
+              background: #fff; box-shadow: 0 0 0 6px #1c2a52, 0 0 0 10px #3f7fc4; }
+  .c .qcard .t { position: absolute; top: -18px; right: 18px; width: 52px; height: 52px; border-radius: 26px; background: #3f7fc4; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 5px #1c2a52; }
+  .c .qcard p { font-size: 14px; color: #56607e; font-weight: 600; }
+  .c .qcard h3 { font-size: 28px; line-height: 1.12; font-weight: 800; margin-top: 10px; text-wrap: balance; }
+  .c .field { margin: 34px 22px 0; display: flex; gap: 8px; }
+  .c .field div { flex: 1; height: 56px; border-radius: 16px; background: #2a3b6b; display: flex; align-items: center; padding: 0 18px; font-size: 18px; }
+  .c .field div::after { content: ""; width: 2px; height: 24px; background: #fff; margin-left: 2px; }
+  .c .field button { width: 92px; border-radius: 16px; background: #fff; color: #1c2a52; font-weight: 800; font-size: 17px; }
+
+  /* ---------- B2: espresso bar with personality ---------- */
+  .b2 { background: #2b1b12; color: #f2e6d8; font-family: Figtree, sans-serif; }
+  .b2.home {
+        background-image: radial-gradient(circle at 85% 62%, transparent 38px, rgba(227,168,87,.07) 39px 43px, transparent 44px); }
+  .b2 .top { padding: 4px 22px 0; display: flex; justify-content: space-between; align-items: center; }
+  .b2 .mark { font: 800 17px Unbounded, sans-serif; }
+  .b2 .beans { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; background: #3d2a1d; padding: 6px 12px; border-radius: 99px; }
+  .b2 .beans svg { width: 14px; height: 14px; }
+  .b2 .stage { position: relative; height: 270px; margin-top: 6px; }
+  .b2 .hello { position: absolute; left: 22px; top: 22px; font: 800 30px/1.02 Unbounded, sans-serif; max-width: 6.5em; }
+  .b2 .hello em { font-style: normal; color: #e3a857; }
+  .b2 .cup { position: absolute; right: 6px; top: 40px; width: 190px; }
+  .b2 .steam path { fill: none; stroke: #f2e6d8; stroke-width: 5; stroke-linecap: round; opacity: 0; animation: steam 2.8s ease-out infinite; }
+  .b2 .steam path:nth-child(2) { animation-delay: .9s; } .b2 .steam path:nth-child(3) { animation-delay: 1.8s; }
+  @keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: .55; } 100% { opacity: 0; transform: translateY(-16px); } }
+  .b2 .scrawl { font-family: "Permanent Marker", cursive; }
+  .b2 .order { position: absolute; left: 22px; bottom: 6px; }
+  .b2 .order p { font-size: 14px; color: #c9b39c; max-width: 17ch; }
+  .b2 .order button { margin-top: 12px; height: 54px; padding: 0 26px; border-radius: 27px; background: #e3a857; color: #2b1b12; font-weight: 800; font-size: 17px;
+                      box-shadow: 0 4px 0 #a8732f; }
+  .b2 .order button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a8732f; }
+  .b2 .rail { margin: 22px 0 0; padding: 0 16px; position: relative; }
+  .b2 .rail::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 6px; border-radius: 3px; background: #6b4a33; }
+  .b2 .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 8px; padding-top: 4px; }
+  .b2 .tk { background: #f2e6d8; color: #2b1b12; padding: 10px 9px 12px; border-radius: 3px 3px 6px 6px; position: relative; transform: rotate(var(--r, 0deg));
+            clip-path: polygon(0 4px, 8% 0, 16% 4px, 25% 0, 33% 4px, 42% 0, 50% 4px, 58% 0, 67% 4px, 75% 0, 84% 4px, 92% 0, 100% 4px, 100% 100%, 0 100%); }
+  .b2 .tk b { display: block; font-size: 13px; line-height: 1.15; }
+  .b2 .tk span { font-size: 12px; color: #7d6553; }
+  .b2 .tk .stamp { display: inline-block; margin-top: 4px; font: 800 12px Unbounded, sans-serif; color: #d6453a; border: 2px solid #d6453a; padding: 1px 5px; border-radius: 4px; transform: rotate(-12deg); opacity: .9; }
+  .b2 .tk.next { background: #e3a857; outline: none; }
+  .b2 .tk.next span { color: #5a3b14; }
+  .b2 .tk.wait { background: none; color: #c9b39c; clip-path: none; border: 2px dashed #5e4433; transform: none; }
+  .b2 .tk.wait span { color: #8f7864; }
+  .b2 .regulars { margin: 18px 22px 0; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #c9b39c; }
+  .b2 .regulars i { width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; font: 800 12px Unbounded, sans-serif; color: #2b1b12; margin-right: -16px; box-shadow: 0 0 0 3px #2b1b12; font-style: normal; }
+  .b2 .regulars p { margin-left: 16px; }
+  .b2 .regulars b { color: #f2e6d8; }
+  .b2 .grow { flex: 1; }
+  .b2 .tabs { color: #8f7864; } .b2 .tabs .on { color: #e3a857; }
+  .b2 .bar { padding: 4px 22px 0; display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #c9b39c; }
+  .b2 .bar b { color: #f2e6d8; font: 800 16px Unbounded, sans-serif; }
+  .b2 .shotwrap { position: relative; height: 250px; margin-top: 14px; display: flex; justify-content: center; }
+  .b2 .shotwrap svg { height: 100%; }
+  .b2 .shotwrap .num { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font: 800 84px/1 Unbounded, sans-serif; color: #f2e6d8; text-shadow: 0 3px 0 #2b1b12; }
+  .b2 .q { padding: 20px 22px 0; font-size: 26px; line-height: 1.18; font-weight: 700; text-align: center; text-wrap: balance; }
+  .b2 .field { margin: 26px 22px 0; display: flex; gap: 8px; }
+  .b2 .field div { flex: 1; height: 56px; border-radius: 16px; background: #f2e6d8; color: #2b1b12; display: flex; align-items: center; padding: 0 18px; font: 22px "Permanent Marker", cursive; }
+  .b2 .field div::after { content: ""; width: 2px; height: 24px; background: #2b1b12; margin-left: 3px; }
+  .b2 .field button { width: 92px; border-radius: 16px; background: #e3a857; color: #2b1b12; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 #a8732f; }
+  .b2 .tip { text-align: center; margin-top: 14px; font-size: 13px; color: #c9b39c; }
+
+
+  /* ---------- Rich variants of B (2026-12-05) ---------- */
+  .rx { background: #2b1b12; color: #f2e6d8; font-family: Figtree, sans-serif; }
+  .rx .top { padding: 4px 20px 0; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+  .rx .mark { font: 800 16px Unbounded, sans-serif; }
+  .rx .pill { font-weight: 700; font-size: 13px; background: rgba(0,0,0,.35); padding: 6px 11px; border-radius: 99px; }
+  .rx .hello { font: 800 28px/1.02 Unbounded, sans-serif; margin: 0; }
+  .rx .hello em { font-style: normal; color: #e3a857; }
+  .rx .go { height: 50px; padding: 0 22px; border-radius: 25px; background: #e3a857; color: #2b1b12; font-weight: 800; font-size: 16px; box-shadow: 0 4px 0 #a8732f; }
+  .rx .sub { font-size: 13px; color: #c9b39c; margin-top: 6px; }
+  .rx .cupsvg { width: 150px; display: block; }
+  .rx .cupsvg text { font-family: "Permanent Marker", cursive; fill: #2b1b12; }
+  .rx .steam path { fill: none; stroke: #f2e6d8; stroke-width: 5; stroke-linecap: round; opacity: 0; animation: steam 2.8s ease-out infinite; }
+  .rx .steam path:nth-child(2) { animation-delay: .9s; } .rx .steam path:nth-child(3) { animation-delay: 1.8s; }
+  .rx .tickets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 7px; padding: 6px 14px 0; position: relative; }
+  .rx .tickets::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; height: 6px; border-radius: 3px; background: #8a6040; box-shadow: 0 2px 0 #1c110b; }
+  .rx .tk { position: relative; background: #f2e6d8; color: #2b1b12; padding: 14px 8px 10px; border-radius: 3px 3px 6px 6px; transform: rotate(var(--r)); min-height: 64px;
+            box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .rx .tk::before { content: ""; position: absolute; left: 50%; top: -5px; width: 26px; height: 12px; translate: -50% 0; background: var(--c); border-radius: 2px; opacity: .95; }
+  .rx .tk b { display: block; font-size: 12.5px; line-height: 1.15; }
+  .rx .tk span { font-size: 11px; color: #7d6553; }
+  .rx .tk .stamp { display: inline-block; margin-top: 5px; font: 800 11px Unbounded, sans-serif; color: #d6453a; border: 2px solid #d6453a; padding: 1px 5px; border-radius: 4px; transform: rotate(-10deg); }
+  .rx .tk.next { background: #e3a857; box-shadow: 0 4px 0 #a8732f, 0 0 0 3px rgba(227,168,87,.25); }
+  .rx .tk.wait { background: rgba(242,230,216,.12); color: #e6d6c3; box-shadow: none; }
+  .rx .tk.wait span { color: #b39b84; }
+  .rx .grow { flex: 1; }
+  .rx .tabs { color: #8f7864; position: relative; z-index: 2; } .rx .tabs .on { color: #e3a857; }
+
+  /* R1: back bar. Green subway tiles, a pendant lamp, a shelf, a wooden counter the cup stands on */
+  .r1 .wall { position: absolute; inset: 0 0 auto 0; height: 372px;
+    background:
+      radial-gradient(ellipse 200px 160px at 50% 70px, rgba(255,214,150,.38), transparent 70%),
+      linear-gradient(#1f3a31, #1a3029);
+    }
+  .r1 .wall::before { content: ""; position: absolute; inset: 0; opacity: .55;
+    background:
+      linear-gradient(#10221c 2px, transparent 2px) 0 0 / 100% 22px,
+      linear-gradient(90deg, #10221c 2px, transparent 2px) 0 0 / 44px 44px,
+      linear-gradient(90deg, #10221c 2px, transparent 2px) 22px 22px / 44px 44px; 
+    -webkit-mask: linear-gradient(#000 0 0); }
+  .r1 .wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(43,27,18,.55)); }
+  .r1 .lamp { position: absolute; left: 50%; top: 0; translate: -50% 0; width: 2px; height: 34px; background: #0d1a15; z-index: 1; }
+  .r1 .lamp::after { content: ""; position: absolute; left: 50%; top: 32px; translate: -50% 0; width: 54px; height: 22px; border-radius: 27px 27px 4px 4px; background: #e3a857;
+    box-shadow: 0 10px 22px 4px rgba(255,214,150,.45); }
+  .r1 .shelf { position: absolute; left: 18px; right: 18px; top: 168px; height: 7px; background: #8a6040; border-radius: 2px; box-shadow: 0 3px 0 #1c110b; }
+  .r1 .shelf i { position: absolute; bottom: 7px; width: 22px; height: 26px; border-radius: 3px 3px 8px 8px; background: #f2e6d8; }
+  .r1 .shelf i::after { content: ""; position: absolute; right: -7px; top: 6px; width: 8px; height: 11px; border: 3px solid #f2e6d8; border-left: 0; border-radius: 0 6px 6px 0; }
+  .r1 .shelf i.b { background: #c2334f; } .r1 .shelf i.b::after { border-color: #c2334f; }
+  .r1 .shelf i.c { background: #3d6fd9; } .r1 .shelf i.c::after { border-color: #3d6fd9; }
+  .r1 .scene { position: relative; z-index: 1; height: 330px; }
+  .r1 .hello { position: absolute; left: 20px; top: 74px; max-width: 7em; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .r1 .cupsvg { position: absolute; right: 12px; top: 160px; }
+  .r1 .counter { position: absolute; left: 0; right: 0; top: 300px; height: 30px; background: linear-gradient(#a8733f 0 6px, #7a4f2c 6px); box-shadow: 0 6px 0 #1c110b; }
+  .r1 .order { position: absolute; left: 20px; top: 196px; }
+  .r1 .tickets { margin-top: 26px; }
+
+  /* R2: chalkboard menu. The greeting chalked on a framed board, the cup on the counter in front */
+  .r2 .board { position: relative; margin: 14px 14px 0; padding: 18px 18px 20px; border-radius: 6px; background: radial-gradient(ellipse at 30% 20%, #3a4a42, #24302b 70%);
+    border: 9px solid #7a4f2c; box-shadow: inset 0 0 0 2px rgba(0,0,0,.3), 0 6px 0 #1c110b; }
+  .r2 .board .chalk { font-family: "Permanent Marker", cursive; color: #f4f1ea; opacity: .92; }
+  .r2 .board .k1 { font-size: 15px; opacity: .7; }
+  .r2 .board .k2 { font-size: 40px; line-height: 1; margin-top: 4px; color: #ffd98f; }
+  .r2 .board .k3 { font-size: 15px; margin-top: 8px; opacity: .8; }
+  .r2 .board svg.doodle { position: absolute; right: 16px; top: 16px; width: 54px; opacity: .75; }
+  .r2 .board svg.doodle path { fill: none; stroke: #f4f1ea; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .r2 .front { position: relative; height: 170px; }
+  .r2 .front .cupsvg { position: absolute; right: 16px; top: -24px; width: 130px; }
+  .r2 .front .order { position: absolute; left: 20px; top: 26px; }
+  .r2 .counter { position: absolute; left: 0; right: 0; top: 128px; height: 24px; background: linear-gradient(#a8733f 0 6px, #7a4f2c 6px); box-shadow: 0 6px 0 #1c110b; }
+  .r2 .tickets { margin-top: 0; }
+
+  /* R3: poster colour. The stage takes the next game's colour; the bar stays dark around it */
+  .r3 .stage { position: relative; margin: 14px 12px 0; height: 300px; border-radius: 26px; background: var(--c); overflow: hidden; color: #10251a; }
+  .r3 .stage::before { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.12); }
+  .r3 .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: rgba(0,0,0,.18); }
+  .r3 .stage .big { position: absolute; left: 18px; top: 18px; font: 800 64px/0.9 Unbounded, sans-serif; color: rgba(16,37,26,.9); letter-spacing: -0.02em; }
+  .r3 .stage .k { position: absolute; left: 20px; top: 92px; font-weight: 700; font-size: 14px; }
+  .r3 .stage .cupsvg { position: absolute; right: 8px; bottom: 26px; width: 160px; z-index: 1; }
+  .r3 .stage .go { position: absolute; left: 18px; bottom: 64px; background: #2b1b12; color: #f2e6d8; box-shadow: 0 4px 0 #0f0905; z-index: 1; }
+  .r3 .tickets { margin-top: 22px; }
+  .r3 .tk.next { background: var(--c2); color: #fff; box-shadow: 0 4px 0 #0f5c37; } .r3 .tk.next span { color: #d9f5e6; }
+
+  @media (prefers-reduced-motion: reduce) { button { transition: none; } .b2 .steam path { animation: none; opacity: .35; } }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <h1>Pick a look for Daily Dose</h1>
+  <p>Three directions, each shown as the home screen and The Shot mid-question. Same games, same order. Pick one, or mix parts of two.</p>
+</header>
+
+<!-- RICH -->
+<section class="dir">
+  <h2>Richer versions of B</h2>
+  <p>Same idea (cup, tickets, one button), with more going on around it. Each ticket now gets a strip of tape in its game's colour.</p>
+  <div class="pair">
+    <div>
+      <div class="phone rx r1">
+        <div class="wall"></div><div class="lamp"></div>
+        <div class="status"></div>
+        <div class="top"><span class="mark">Daily Dose</span><span class="pill">12 days</span></div>
+        <div class="scene">
+          <div class="shelf"><i style="left:18px"></i><i class="b" style="left:52px"></i><i style="left:86px"></i><i class="c" style="left:120px"></i></div>
+          <h3 class="hello">Drop's up, <em>Job</em></h3>
+          <div class="order"><button class="go">Pull the shot</button><p class="sub">Bank or bust.</p></div>
+          <svg class="cupsvg" viewBox="0 0 200 230" aria-hidden="true"><g class="steam"><path d="M70 60c-10-14 10-22 0-38"/><path d="M100 56c-10-14 10-22 0-38"/><path d="M130 60c-10-14 10-22 0-38"/></g><ellipse cx="100" cy="222" rx="74" ry="7" fill="#1c110b" opacity=".6"/><path d="M38 78h124l-14 140H52z" fill="#f2e6d8"/><path d="M42 120h116l-5 56H47z" fill="#c98b4f"/><text x="100" y="160" text-anchor="middle" font-size="30" transform="rotate(-6 100 150)">Drop</text><rect x="30" y="66" width="140" height="16" rx="5" fill="#e9dccb"/></svg>
+          <div class="counter"></div>
+        </div>
+        <div class="tickets">
+          <div class="tk" style="--r:-2deg;--c:#FFC93C"><b>The Shot</b><i class="stamp">3.2s</i></div>
+          <div class="tk" style="--r:1.5deg;--c:#C2334F"><b>Imposter</b><i class="stamp">4/5</i></div>
+          <div class="tk" style="--r:-1deg;--c:#FF8A5B"><b>Blend</b><i class="stamp">380</i></div>
+          <div class="tk next" style="--r:2deg;--c:#1F9A5D"><b>Drop</b><span>Your turn</span></div>
+          <div class="tk wait" style="--r:-1.5deg;--c:#3D6FD9"><b>Missing Link</b><span>5 links</span></div>
+          <div class="tk wait" style="--r:1deg;--c:#E0602F"><b>Emoji Decode</b><span>5 puzzles</span></div>
+        </div>
+        <div class="grow"></div><nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+      </div>
+      <h3 style="margin-top:18px;font:800 17px Archivo,sans-serif">1. The back bar</h3>
+      <p style="max-width:34ch;color:#4a5160;font-size:14px">Green tiled wall, a warm lamp, a shelf of cups in the game colours, a wooden counter the cup stands on.</p>
+    </div>
+    <div>
+      <div class="phone rx r2">
+        <div class="status"></div>
+        <div class="top"><span class="mark">Daily Dose</span><span class="pill">12 days</span></div>
+        <div class="board">
+          <svg class="doodle" viewBox="0 0 60 60"><path d="M14 22h30l-3 26H17z"/><path d="M44 28c8 0 8 12 0 12"/><path d="M24 14c-3-4 3-6 0-10M32 14c-3-4 3-6 0-10"/></svg>
+          <div class="chalk k1">Today's special</div>
+          <div class="chalk k2">Drop</div>
+          <div class="chalk k3">Bank or bust. Ready, Job?</div>
+        </div>
+        <div class="front">
+          <div class="order"><button class="go">Pull the shot</button></div>
+          <svg class="cupsvg" viewBox="0 0 200 230" aria-hidden="true"><g class="steam"><path d="M70 60c-10-14 10-22 0-38"/><path d="M100 56c-10-14 10-22 0-38"/><path d="M130 60c-10-14 10-22 0-38"/></g><ellipse cx="100" cy="222" rx="74" ry="7" fill="#1c110b" opacity=".6"/><path d="M38 78h124l-14 140H52z" fill="#f2e6d8"/><path d="M42 120h116l-5 56H47z" fill="#c98b4f"/><text x="100" y="160" text-anchor="middle" font-size="30" transform="rotate(-6 100 150)">Drop</text><rect x="30" y="66" width="140" height="16" rx="5" fill="#e9dccb"/></svg>
+          <div class="counter"></div>
+        </div>
+        <div class="tickets">
+          <div class="tk" style="--r:-2deg;--c:#FFC93C"><b>The Shot</b><i class="stamp">3.2s</i></div>
+          <div class="tk" style="--r:1.5deg;--c:#C2334F"><b>Imposter</b><i class="stamp">4/5</i></div>
+          <div class="tk" style="--r:-1deg;--c:#FF8A5B"><b>Blend</b><i class="stamp">380</i></div>
+          <div class="tk next" style="--r:2deg;--c:#1F9A5D"><b>Drop</b><span>Your turn</span></div>
+          <div class="tk wait" style="--r:-1.5deg;--c:#3D6FD9"><b>Missing Link</b><span>5 links</span></div>
+          <div class="tk wait" style="--r:1deg;--c:#E0602F"><b>Emoji Decode</b><span>5 puzzles</span></div>
+        </div>
+        <div class="grow"></div><nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+      </div>
+      <h3 style="margin-top:18px;font:800 17px Archivo,sans-serif">2. The chalkboard</h3>
+      <p style="max-width:34ch;color:#4a5160;font-size:14px">The next game is chalked up as today's special on a framed board, with a little doodle. The cup waits on the counter.</p>
+    </div>
+    <div>
+      <div class="phone rx r3">
+        <div class="status"></div>
+        <div class="top"><span class="mark">Daily Dose</span><span class="pill">12 days</span></div>
+        <div class="stage" style="--c:#2FBF74">
+          <div class="big">Drop</div>
+          <div class="k">Bank or bust. Your turn, Job.</div>
+          <button class="go">Pull the shot</button>
+          <svg class="cupsvg" viewBox="0 0 200 230" aria-hidden="true"><g class="steam"><path d="M70 60c-10-14 10-22 0-38"/><path d="M100 56c-10-14 10-22 0-38"/><path d="M130 60c-10-14 10-22 0-38"/></g><ellipse cx="100" cy="222" rx="74" ry="7" fill="#1c110b" opacity=".6"/><path d="M38 78h124l-14 140H52z" fill="#f2e6d8"/><path d="M42 120h116l-5 56H47z" fill="#c98b4f"/><text x="100" y="160" text-anchor="middle" font-size="30" transform="rotate(-6 100 150)">Drop</text><rect x="30" y="66" width="140" height="16" rx="5" fill="#e9dccb"/></svg>
+        </div>
+        <div class="tickets">
+          <div class="tk" style="--r:-2deg;--c:#FFC93C"><b>The Shot</b><i class="stamp">3.2s</i></div>
+          <div class="tk" style="--r:1.5deg;--c:#C2334F"><b>Imposter</b><i class="stamp">4/5</i></div>
+          <div class="tk" style="--r:-1deg;--c:#FF8A5B"><b>Blend</b><i class="stamp">380</i></div>
+          <div class="tk next" style="--c2:#1F9A5D;--r:2deg;--c:#1F9A5D"><b>Drop</b><span>Your turn</span></div>
+          <div class="tk wait" style="--r:-1.5deg;--c:#3D6FD9"><b>Missing Link</b><span>5 links</span></div>
+          <div class="tk wait" style="--r:1deg;--c:#E0602F"><b>Emoji Decode</b><span>5 puzzles</span></div>
+        </div>
+        <div class="grow"></div><nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+      </div>
+      <h3 style="margin-top:18px;font:800 17px Archivo,sans-serif">3. Colour poster</h3>
+      <p style="max-width:34ch;color:#4a5160;font-size:14px">The top turns the colour of the game that's up (green for Drop, red for Imposter...), so the screen changes all evening.</p>
+    </div>
+  </div>
+</section>
+
+<!-- B2 -->
+<section class="dir">
+  <h2>B, with personality</h2>
+  <p>Same coffee bar, but it talks to you. The next game is written on your cup in marker, like a barista wrote your name. Today's games hang on the order rail as tickets and get stamped when you finish one. In The Shot, the clock is the espresso draining out of the glass.</p>
+  <div class="pair">
+    <div class="phone b2 home">
+      <div class="status"></div>
+      <div class="top">
+        <span class="mark">Daily Dose</span>
+        <span class="beans"><svg viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="5" ry="6.5" fill="#e3a857" transform="rotate(25 7 7)"/><path d="M5 2.5c2.5 2 1.5 6.5 4 9" stroke="#2b1b12" stroke-width="1.4" fill="none"/></svg>12 days</span>
+      </div>
+      <div class="stage">
+        <h3 class="hello">Blend's up, <em>Job</em></h3>
+        <svg class="cup" viewBox="0 0 200 230" aria-hidden="true">
+          <g class="steam"><path d="M70 60c-10-14 10-22 0-38"/><path d="M100 56c-10-14 10-22 0-38"/><path d="M130 60c-10-14 10-22 0-38"/></g>
+          <ellipse cx="100" cy="222" rx="74" ry="7" fill="#1c110b"/>
+          <path d="M38 78h124l-14 140H52z" fill="#f2e6d8"/>
+          <path d="M42 120h116l-5 56H47z" fill="#c98b4f"/>
+          <text x="100" y="160" text-anchor="middle" class="scrawl" font-size="30" fill="#2b1b12" transform="rotate(-6 100 150)">Blend</text>
+          <rect x="30" y="66" width="140" height="16" rx="5" fill="#e9dccb"/>
+          <rect x="30" y="66" width="140" height="6" rx="3" fill="#fff" opacity=".5"/>
+        </svg>
+        <div class="order">
+          <p>5 prompts, 20 seconds each. Say what everyone says.</p>
+          <button>Pull the shot</button>
+        </div>
+      </div>
+      <div class="rail">
+        <div class="tickets">
+          <div class="tk" style="--r:-2deg"><b>The Shot</b><i class="stamp">3.2s</i></div>
+          <div class="tk" style="--r:1.5deg"><b>Imposter</b><i class="stamp">4/5</i></div>
+          <div class="tk next" style="--r:-1deg"><b>Blend</b><span>Your turn</span></div>
+          <div class="tk wait" style="--r:2deg"><b>Drop</b><span>Bank or bust</span></div>
+          <div class="tk wait" style="--r:-1.5deg"><b>Missing Link</b><span>5 links</span></div>
+          <div class="tk wait" style="--r:1deg"><b>Emoji Decode</b><span>5 puzzles</span></div>
+        </div>
+      </div>
+      <div class="regulars"><i style="background:#7bc8a4">M</i><i style="background:#e3a857">K</i><i style="background:#f2e6d8">R</i><p><b>Mia</b> beat your Shot by 0.8 s</p></div>
+      <div class="grow"></div>
+      <nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+    </div>
+
+    <div class="phone b2">
+      <div class="status"></div>
+      <div class="bar"><span>&#8592;</span><b>The Shot</b><span>One try</span></div>
+      <div class="shotwrap">
+        <svg viewBox="0 0 160 220" aria-hidden="true">
+          <defs><clipPath id="glass"><path d="M22 20h116l-14 186H36z"/></clipPath></defs>
+          <path d="M22 20h116l-14 186H36z" fill="#3d2a1d"/>
+          <g clip-path="url(#glass)">
+            <rect x="0" y="100" width="160" height="120" fill="#7a4524"/>
+            <rect x="0" y="92" width="160" height="12" fill="#e3a857"/>
+            <circle cx="60" cy="97" r="3" fill="#f2e6d8" opacity=".6"/><circle cx="96" cy="99" r="2" fill="#f2e6d8" opacity=".6"/>
+          </g>
+          <path d="M22 20h116l-14 186H36z" fill="none" stroke="#f2e6d8" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M34 34l10 150" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".18"/>
+        </svg>
+        <span class="num">4</span>
+      </div>
+      <h3 class="q">How many hearts does an octopus have?</h3>
+      <div class="field"><div>thr</div><button>Fire</button></div>
+      <p class="tip">Drink it before it's gone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A -->
+<section class="dir">
+  <h2>A. The blister pack</h2>
+  <p>Leans into the name. Your day is a pack of six doses; finishing a game pushes its pill through the foil. Clean, a bit clinical, funny once you get it.</p>
+  <div class="pair">
+    <div class="phone a">
+      <div class="status"></div>
+      <div class="top">
+        <div><div class="mark">Daily Dose</div><div class="date">Saturday 5 December</div></div>
+        <div class="streak"><b>12</b>day streak</div>
+      </div>
+      <div class="pack">
+        <div class="slot popped"><div class="bubble"><span class="res">3.2 s</span></div><span class="name">The Shot</span></div>
+        <div class="slot popped"><div class="bubble"><span class="res">4 / 5</span></div><span class="name">Imposter</span></div>
+        <div class="slot half" style="--c:#cf4f7d"><div class="bubble"><div class="pill"></div></div><span class="name">Blend</span></div>
+        <div class="slot" style="--c:#c99a1e"><div class="bubble"><div class="pill"></div></div><span class="name">Drop</span></div>
+        <div class="slot" style="--c:#2c9a88"><div class="bubble"><div class="pill"></div></div><span class="name">Missing Link</span></div>
+        <div class="slot" style="--c:#e0602f"><div class="bubble"><div class="pill"></div></div><span class="name">Emoji Decode</span></div>
+      </div>
+      <div class="grow"></div>
+      <div class="cta"><small>2 of 6 taken. Blend is half done.</small><button>Finish Blend</button></div>
+      <nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+    </div>
+
+    <div class="phone a">
+      <div class="status"></div>
+      <div class="bar"><span class="back">&#8592;</span>The Shot</div>
+      <div class="timer"><i></i><span>4 s</span></div>
+      <h3 class="q">How many hearts does an octopus have?</h3>
+      <div class="field"><div>thr</div><button>Fire</button></div>
+      <p class="hint">One try. Type it before the pill runs out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- B -->
+<section class="dir">
+  <h2>B. The espresso bar, flat</h2>
+  <p>Keeps the coffee idea, drops every pixel. Dark roast and crema, one big "next shot" up top and a short menu of today's games below. Each glass fills as you play.</p>
+  <div class="pair">
+    <div class="phone b">
+      <div class="status"></div>
+      <div class="top"><b>Daily Dose</b><span>Sat 5 Dec &nbsp; 12 day streak</span></div>
+      <div class="hero">
+        <p>Next shot</p>
+        <h3>Blend</h3>
+        <p class="rule">5 prompts, 20 seconds each. Say what everyone else says.</p>
+        <button>Pull it</button>
+      </div>
+      <div class="menu">
+        <div class="row done"><span class="glass" style="--f:100%"><i></i></span><span class="n">The Shot</span><span class="r">3.2 s</span></div>
+        <div class="row done"><span class="glass" style="--f:100%"><i></i></span><span class="n">Imposter</span><span class="r">4 / 5</span></div>
+        <div class="row next"><span class="glass" style="--f:45%"><i></i></span><span class="n">Blend</span><span class="r">2 of 5</span></div>
+        <div class="row"><span class="glass" style="--f:0%"><i></i></span><span class="n">Drop</span><span class="r"></span></div>
+        <div class="row"><span class="glass" style="--f:0%"><i></i></span><span class="n">Missing Link</span><span class="r"></span></div>
+        <div class="row"><span class="glass" style="--f:0%"><i></i></span><span class="n">Emoji Decode</span><span class="r"></span></div>
+      </div>
+      <nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+    </div>
+
+    <div class="phone b">
+      <div class="status"></div>
+      <div class="bar"><span>&#8592; The Shot</span><span>One try</span></div>
+      <div class="count">4<small>seconds</small></div>
+      <h3 class="q">How many hearts does an octopus have?</h3>
+      <div class="field"><span>thr</span><button>Fire</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="dir">
+  <h2>C. Today's hand</h2>
+  <p>Every day you're dealt six cards. The next game sits face up in the middle; the ones you've played flip over to show your score. A perfect game could get a shiny foil card.</p>
+  <div class="pair">
+    <div class="phone c">
+      <div class="status"></div>
+      <div class="top"><span class="mark">Daily Dose</span><span class="date">Sat 5 Dec</span></div>
+      <div class="table">
+        <div class="card back1"></div>
+        <div class="card back2"></div>
+        <div class="card front">
+          <div class="band">&#127829;&#128640;&#127775;</div>
+          <h3>Emoji Decode</h3>
+          <p>Name it from the emojis. Each wrong guess adds one more.</p>
+          <button>Play</button>
+        </div>
+      </div>
+      <div class="hand">
+        <div class="mini up"><b>3.2s</b>Shot</div>
+        <div class="mini up"><b>4/5</b>Imp.</div>
+        <div class="mini up"><b>380</b>Blend</div>
+        <div class="mini up"><b>&#215;8</b>Drop</div>
+        <div class="mini up"><b>4/5</b>Link</div>
+        <div class="mini down cur" style="--c:#e0602f"></div>
+      </div>
+      <p class="handnote">One card left. 12 day streak.</p>
+      <div class="grow"></div>
+      <nav class="tabs"><span class="on">Today</span><span>Friends</span><span>You</span></nav>
+    </div>
+
+    <div class="phone c">
+      <div class="status"></div>
+      <div class="bar"><span>&#8592; The Shot</span><span style="color:#aab5d6;font-weight:500">One try</span></div>
+      <div class="qcard"><span class="t">4</span><p>Question of the day</p><h3>How many hearts does an octopus have?</h3></div>
+      <div class="field"><div>thr</div><button>Fire</button></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

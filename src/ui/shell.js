@@ -18,7 +18,7 @@ export const gameHeader = (k, name, right = '') => `<header class="v-top gm-top 
   <div class="gm-right">${right}<button class="gm-help" id="help" type="button" aria-label="How to play" title="How to play">?</button></div>
 </header>`;
 
-export const pageHeader = (title, label = '') => `<header class="page-top"><p class="eyebrow">${label}</p><h1 class="display">${title}</h1></header>`;
+export const pageHeader = (title, label = '') => `<header class="page-top">${label ? `<p class="eyebrow">${label}</p>` : ''}<h1 class="display">${title}</h1></header>`;
 
 // The floating tab bar on the main screens (Today, Friends, You), with an optional round action button.
 const TABS = [['today', '#', 'Today', '<path d="M5 12.5l4.5 4.5L19 7.5"/>'],
@@ -58,6 +58,10 @@ const HOWTO = {
     demo: `<div class="demo"><p>Drake · The Weeknd · Bieber · <b>Rihanna</b></p></div>` },
   queue: { name: 'Queue', steps: ['Put five things in order, like oldest to youngest.', 'Tap two cards to swap them, then Serve.', 'Right spots turn green and lock. The rest show an arrow: move up or move down.', 'Five tries to get the whole queue right.'],
     demo: `<div class="demo"><p>🟩⬛⬛🟩⬛</p><p>🟩🟩⬛🟩🟩</p><p>🟩🟩🟩🟩🟩</p></div>` },
+  lastword: { name: 'Last Word', steps: ['Three lists a night, like “the planets” or “the Spice Girls”.', 'Keep naming them, one at a time. Small typos are fine, and a repeat costs nothing.', 'One wrong answer ends the list. Out of ideas? Tap I’m out.', 'Your score is every answer you named, across all three.'],
+    demo: `<div class="demo"><p>🪐 Mars · Venus · Earth</p><b>Pluto? That ends it.</b></div>` },
+  warmer: { name: 'Warmer', steps: ['There’s one secret word.', 'Guess any word. It gets a rank for how close it is in meaning: #1 is the word itself.', 'Follow the heat: 🧊 cold, 🌡️ warm, 🔥 hot. Stuck? A hint shows a word closer than your best.', 'Find it in as few guesses as you can.'],
+    demo: `<div class="demo"><p>sand #12 · wave #4</p><b>BEACH #1</b></div>` },
   link: { name: 'Missing Link', steps: ['One hidden word goes with every clue. It can come before or after each clue.', 'You start with one clue. Stuck? Show another, or a wrong guess shows it for you. Up to three clues, three guesses.', 'Solve it on 1 clue for 3 points, 2 clues for 2, 3 clues for 1. Each wrong guess costs a point too, so unsure? Ask for a clue.'],
     demo: `<div class="demo demo-link"><p><span>STAR</span><span>TRAFFIC</span><span>HOUSE</span></p><b>LIGHT</b></div>` },
 };
@@ -133,10 +137,11 @@ export const nice = s => { s = String(s ?? '').trim(); const k = s.toLowerCase()
     return w && w[0].toUpperCase() + w.slice(1); }).join(' '); };
 
 // A draining bar for timed games: calls done() once when it hits zero. Returns stop().
-export function timerBar(bar, secs, endAt, total, done) {
+// axis 'Y' drains downwards instead (The Shot's glass: the coffee sinks out of sight).
+export function timerBar(bar, secs, endAt, total, done, axis = 'X') {
   const step = () => {
     const left = Math.max(0, endAt - Date.now());
-    bar.style.transform = `scaleX(${left / total})`; if (secs) secs.textContent = `${Math.ceil(left / 1000)}s`;
+    bar.style.transform = axis === 'Y' ? `translateY(${(1 - left / total) * 100}%)` : `scaleX(${left / total})`; if (secs) secs.textContent = `${Math.ceil(left / 1000)}s`;
     if (left < Math.min(5000, total / 3)) bar.parentElement.classList.add('low');
     if (left <= 0) { clearInterval(id); done(); }
   };

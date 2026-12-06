@@ -1,3 +1,5 @@
+import { Game } from '../core/Game.js';
+import { cup } from '../ui/cup.js';
 import { dayKey, countdown } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -13,7 +15,12 @@ export const CAT = { movie: ['🎬', 'Movie'], show: ['📺', 'TV show'], song: 
 // share line: each category's emoji and how many emojis it took (X = missed)
 export const emojiLine = r => r.cats.map((c, k) => `${CAT[c]?.[0] || '❔'}${r.used[k] || 'X'}`).join(' ');
 
-export function emoji(app) {
+export class EmojiDecode extends Game {
+  constructor() { super({ key: 'emoji', name: 'Emoji Decode', color: '#E0602F', emoji: '😀', blurb: '5 puzzles' }); }
+  resultLine(r) { return emojiLine(r); }
+  stamp(r) { return `${r.score}/25`; }
+
+  render(app) {
   const day = dayKey();
   let s = null, busy = false, gone = false;
 
@@ -21,7 +28,7 @@ export function emoji(app) {
     ${gameHeader('emoji', 'Emoji Decode', '<span class="eyebrow mono" id="left"></span>')}
     <div class="g-play"><section id="body" class="em-body">
       <div class="h-intro g-intro rise">
-        <img class="g-mug" src="/art/mugs/emoji-empty.webp" alt="" width="104" height="140">
+        ${cup('Emoji Decode')}
         <h2 class="display">Read the <em>emojis</em></h2>
         <p>Five movies, shows, songs, memes and famous people, written in emojis. You start with two. Every miss shows one more. The fewer you need, the better.</p>
       </div>
@@ -95,7 +102,7 @@ export function emoji(app) {
   function result(r, fresh) {
     const beat = r.beat != null && r.players >= 10 ? `Better than ${r.beat}% of players today` : '';
     $('#bottom').innerHTML = `<div class="result ${fresh ? 'rise' : ''}">
-      <img class="g-mug" src="/art/mugs/emoji-${r.solved >= 3 ? 'full' : 'empty'}.webp" alt="" width="80" height="108">
+      ${cup('Emoji Decode', r.solved >= 3)}
       <p class="eyebrow">${r.solved === 5 ? 'All five' : `${r.solved} of 5`}</p>
       <h2 class="display"><em>${r.score}</em> of 25</h2>
       <p class="em-share">${emojiLine(r)}</p>
@@ -126,4 +133,5 @@ export function emoji(app) {
   $('#begin').addEventListener('click', () => { SOUNDS.tap(); buzz(); load(); });
   if (resultFor('emoji') || state.progress.emoji?.day === day) load();
   return () => { gone = true; };
+}
 }

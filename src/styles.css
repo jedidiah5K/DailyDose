@@ -634,7 +634,6 @@ p { margin: 0; }
 
 /* ---------- Queue (prototype) ---------- */
 .g-queue, .game.queue { --c: #1C9C9C; --on-c: #fff; }
-.game.queue { --world: url(/art/worlds/ladder-cafe.webp); }
 .qu-body { display: flex; flex-direction: column; flex: 1; gap: .4rem; margin-top: 1rem; background: var(--cream); border: 4px solid var(--esp); border-radius: 16px; box-shadow: inset 0 0 0 3px #EAD3AA, 0 6px 0 var(--wood); padding: 1rem; }
 .qu-body:has(.h-intro) { background: none; border: 0; box-shadow: none; padding: 0; }
 .qu-ask { text-align: center; font-size: 1.6rem; margin: 0 0 .2rem; }
@@ -670,6 +669,21 @@ p { margin: 0; }
 .em-dots i { width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid var(--esp); background: var(--cream); }
 .em-dots i.now { background: var(--gold); } .em-dots i.ok { background: var(--good); } .em-dots i.x { background: var(--bad); }
 .em-share { font-size: 1.15rem; margin: .4rem 0 .8rem; letter-spacing: .04em; }
+/* Last Word: named answers as tiles, a dashed blank for each one still out there */
+.lw-count { font: 600 1rem var(--read); color: var(--muted); } .lw-count b { font-size: 1.6rem; color: var(--esp); }
+.lw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+.lw-list li { min-width: 2.4rem; min-height: 2rem; padding: .3rem .6rem; border: 2px solid var(--esp); border-radius: 10px; background: var(--surface); font: 600 .95rem var(--read); }
+.lw-list li.off { border-style: dashed; background: none; }
+.lw-list li.miss { opacity: .45; border-style: dashed; }
+.lw-list li.new { animation: tile-pop .35s var(--spring); }
+/* Warmer: guesses sorted by how close they are; the bar fills as you get warmer */
+.wm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; text-align: left; }
+.wm-list li { position: relative; display: flex; justify-content: space-between; gap: .5rem; padding: .45rem .7rem; border: 2px solid var(--esp); border-radius: 10px; background: var(--surface); font: 600 1rem var(--read); overflow: hidden; }
+.wm-list li i { position: absolute; inset: 0 auto 0 0; z-index: 0; opacity: .35; }
+.wm-list li span, .wm-list li b { position: relative; z-index: 1; }
+.wm-list li.last { outline: 3px solid var(--gold); }
+.wm-list li.new { animation: tile-pop .35s var(--spring); }
+.wm-hot i { background: #E2412F; } .wm-warm i { background: #F29B30; } .wm-cool i { background: #8FB8DE; } .wm-cold i { background: #B9C4CF; }
 .im-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
 .im-name { min-height: 4.4rem; padding: .5rem; border: 3px solid var(--esp); border-radius: 12px; background: var(--surface); color: var(--esp); font: 700 1.05rem var(--read); cursor: pointer; touch-action: manipulation; transition: transform .15s var(--spring); }
 .im-name:active:not(:disabled) { transform: scale(.95); }

@@ -1,3 +1,5 @@
+import { Game } from '../core/Game.js';
+import { cup } from '../ui/cup.js';
 import { dayKey, countdown } from '../lib/day.js';
 import { shareDose, resultButtons } from '../ui/card.js';
 import { state, save, finish, resultFor, streak } from '../lib/store.js';
@@ -14,7 +16,12 @@ const LIMIT = 7000;
 // Drop: a chain of cards with hidden numbers. Call the next one higher or lower in 7 seconds; every right
 // call doubles the pot. Bank between cards, or push your luck. One wrong call and the pot is gone.
 // The server holds the numbers and the clock; a card's number shows only after you call it.
-export function drop(app) {
+export class Drop extends Game {
+  constructor() { super({ key: 'hilo', name: 'Drop', color: '#1F9A5D', emoji: '💰', blurb: 'Bank or bust' }); }
+  resultLine(r) { return dropLine(r); }
+  stamp(r) { return r.bust ? 'Bust' : r.banked.toLocaleString(); }
+
+  render(app) {
   const day = dayKey();
   let s = null, busy = false, gone = false, stop = () => {}, beat = 0, late = false;
   // the bigger the pot, the faster the heart: a lub-dub while a card waits for your call
@@ -25,7 +32,7 @@ export function drop(app) {
     ${gameHeader(K, 'Drop', '<span class="eyebrow mono" id="step"></span>')}
     <div class="g-play"><section id="body" class="bl-body">
       <div class="h-intro g-intro rise">
-        <img class="g-mug" src="/art/mugs/hilo-empty.webp" alt="" width="104" height="85">
+        ${cup('Drop')}
         <h2 class="display">Bank it, <br>or <em>let it ride.</em></h2>
         <p>Higher or lower, 7 seconds a card. Every right call doubles your pot. Stop whenever you like. One wrong call and you lose it all.</p>
       </div>
@@ -105,7 +112,7 @@ export function drop(app) {
       <ol class="dr-chain">${r.chain.map((x, i) => `<li class="${i <= r.rights ? 'seen' : ''}${i === r.rights + 1 ? (r.bust ? ' bust' : ' stop') : ''}"><span>${esc(x.n)}</span><b>${esc(x.s)}</b></li>`).join('')}</ol></div>`;
     const crowd = r.crowd != null && r.players >= 10 ? `Most people stopped after ${r.crowd} right call${r.crowd === 1 ? '' : 's'}` : 'You’re one of the first to play today';
     $('#bottom').innerHTML = `<div class="result ${fresh ? 'rise' : ''}">
-      <img class="g-mug" src="/art/mugs/hilo-${r.bust ? 'empty' : 'full'}.webp" alt="" width="80" height="66">
+      ${cup('Drop', !r.bust)}
       <p class="eyebrow">${r.cleared ? 'Cleared the whole chain' : r.bust ? `${late ? 'Out of time' : 'Busted'} on call ${r.rights + 1}` : `Banked after ${r.rights} right call${r.rights === 1 ? '' : 's'}`}</p>
       <h2 class="display"><em>${r.banked.toLocaleString()}</em> banked</h2>
       <p class="bl-tiles">${dropTiles(r)}</p>
@@ -133,4 +140,5 @@ export function drop(app) {
   $('#begin').addEventListener('click', () => { SOUNDS.tap(); buzz(); load(); });
   if (resultFor(K) || state.progress[K]?.day === day) load();
   return () => { gone = true; stop(); calm(); };
+}
 }

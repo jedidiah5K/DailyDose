@@ -1,41 +1,34 @@
-import '@fontsource/pixelify-sans/400.css';
-import '@fontsource/pixelify-sans/500.css';
-import '@fontsource/pixelify-sans/600.css';
-import '@fontsource/pixelify-sans/700.css';
-import '@fontsource/figtree/400.css';
-import '@fontsource/figtree/600.css';
-import '@fontsource/figtree/700.css';
-import '@fontsource/figtree/800.css';
+import '@fontsource/bitter/400';
+import '@fontsource/bitter/700';
+import '@fontsource/bitter/800';
 import './styles.css';
-import './ui/cafe.css';
+import './ui/espresso.css';
 import './ui/home.css';
 import { countdown, dayKey } from './lib/day.js';
-import { hub } from './screens/hub.js';
-import { ladder } from './screens/ladder.js';
-import { link } from './screens/link.js';
-import { blend } from './screens/blend.js';
-import { shot } from './screens/shot.js';
-import { rush } from './screens/rush.js';
-import { drop } from './screens/drop.js';
-import { me } from './screens/me.js';
-import { queue } from './screens/queue.js';
-import { emoji } from './screens/emoji.js';
-import { imposter } from './screens/imposter.js';
-import { friends } from './screens/friends.js';
+import { Hub } from './screens/hub.js';
+import { YouScreen } from './screens/me.js';
+import { FriendsScreen } from './screens/friends.js';
+import { GAMES } from './core/lineup.js';
 import { state, save, mergeResults } from './lib/store.js';
 import { hasAccount, myResults } from './lib/cloud.js';
 import { BADGES, earned, badgeArt } from './lib/badges.js';
 import { SOUNDS, buzz } from './ui/feedback.js';
 
 const app = document.getElementById('app');
-const SCREENS = { hub, shot, rush, blend, hilo: drop, link, ladder, me, friends, queue, emoji, imposter };   // prototypes, reachable only by their hash
-let cleanup = null;
+// Every route is a Screen object. The router only calls mount() and unmount(): each screen draws itself.
+const SCREENS = { hub: new Hub(), me: new YouScreen(), friends: new FriendsScreen(), ...Object.fromEntries(GAMES.map(g => [g.key, g])) };
+let current = null;
 
-// Hash routes (#rewire) so the back button and shared links work without a server.
+// Hash routes (#shot) so the back button and shared links work without a server.
 function show() {
   const name = location.hash.slice(1);
   let ran = false;
-  const go = () => { if (ran) return; ran = true; cleanup?.(); document.querySelectorAll('dialog.howto').forEach(d => d.remove()); cleanup = (Object.hasOwn(SCREENS, name) ? SCREENS[name] : hub)(app); };
+  const go = () => {
+    if (ran) return; ran = true;
+    current?.unmount(); document.querySelectorAll('dialog.howto').forEach(d => d.remove());
+    current = Object.hasOwn(SCREENS, name) ? SCREENS[name] : SCREENS.hub;
+    current.mount(app);
+  };
   // The cross-fade is a nice-to-have: if the browser skips it (page in the background, low memory),
   // draw the screen anyway.
   if (document.startViewTransition && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
