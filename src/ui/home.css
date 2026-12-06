@@ -69,6 +69,8 @@ html, body { background: #2B1B12; }
 .bh-rail { position: relative; margin-top: 1.6rem; }
 .bh-tickets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem .5rem; align-items: start; }
 /* each receipt (and the rail) casts a short soft shadow down and to the right; drop-shadow follows the torn edge */
+/* odd ticket out on phones sits centred under the others */
+.bh-tickets li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .25rem); }
 .bh-tickets li { position: relative; padding-top: .45rem; filter: drop-shadow(.2rem .35rem .3rem rgba(0, 0, 0, .4)); }
 /* each slot draws its piece of the rail; side by side they join into one bar per row */
 .bh-tickets li::before { content: ''; position: absolute; z-index: 2; left: -.3rem; right: -.3rem; top: 0; height: .75rem; pointer-events: none;
@@ -101,9 +103,9 @@ html, body { background: #2B1B12; }
 @media (prefers-reduced-motion: reduce) { .cup .steam { animation: none !important; opacity: .35; } .tk, .bh-pull { transition: none; } }
 
 /* wide screens (tablet on its side, laptop, desktop): the bar runs the full width, the cup grows,
-   and all four tickets hang in one row under the counter */
+   and all five tickets hang in one row under the counter */
 @media (min-width: 52rem) {
-  .bh-in { max-width: 60rem; padding: 0 2.5rem; }
+  .bh-in { max-width: 50rem; padding: 0 2.5rem; }
   .bh-lamp { height: 3rem; } .bh-lamp::after { top: 2.9rem; width: 5rem; height: 2rem; }
   .bh-mark { font-size: 1.35rem; }
   .bh-stage { grid-template-columns: 1fr 18rem; column-gap: 3rem; }
@@ -115,10 +117,11 @@ html, body { background: #2B1B12; }
   .bh-pull { min-height: 3.75rem; padding: 0 2.2rem; font-size: 1.15rem; }
   .bh-counter { height: 2.6rem; margin-top: -1.4rem; }
   .bh-rail { margin-top: 2.4rem; }
-  .bh-tickets { grid-template-columns: repeat(4, 1fr); gap: .8rem; }
+  .bh-tickets { grid-template-columns: repeat(5, 1fr); gap: .8rem; max-width: 46rem; margin-inline: auto; }
   .bh-tickets li:nth-child(2n+1)::before, .bh-tickets li:nth-child(2n)::before { left: -.3rem; right: -.3rem; border-radius: 0; }
   .bh-tickets li:first-child::before { left: -.6rem; border-radius: .4rem 0 0 .4rem; }
   .bh-tickets li:last-child::before { right: -.6rem; border-radius: 0 .4rem .4rem 0; }
+  .bh-tickets li:last-child:nth-child(odd) { grid-column: auto; width: auto; }
   .tk { padding-inline: .7rem; } .tk b { font-size: 1rem; } .tk span, .tk em { font-size: .82rem; }
   .bh-friends { justify-content: center; }
 }

@@ -12,7 +12,7 @@ import { friendsNow } from './friends.js';
 
 const SHOW_PLAYERS_FROM = 25;   // below this many players we keep quiet; "3 playing" reads like an empty room
 
-// Home: the espresso bar. Your next game is written on a cup, today's four games hang on the order rail as
+// Home: the espresso bar. Your next game is written on a cup, today's five games hang on the order rail as
 // tickets (stamped with your score once played), and one big button pulls the next shot.
 export class Hub extends Screen {
   render(app) {
@@ -37,7 +37,7 @@ export class Hub extends Screen {
         <div class="bh-shelf" aria-hidden="true">${GAMES.map(g => miniCup(g.isDone ? g.color : '#8A6040')).join('')}</div>
         ${cup(next ? next.name : 'Daily Dose', !next)}
         <div class="bh-order">
-          <p>${next ? esc(next.blurb) + '.' : `All four served. New games in <b data-cd>${countdown()}</b>`}</p>
+          <p>${next ? esc(next.blurb) + '.' : `All five served. New games in <b data-cd>${countdown()}</b>`}</p>
           <button class="bh-pull" id="pull" type="button">${next ? (next.isStarted ? `Finish ${esc(next.name)}` : 'Pull the shot') : 'Share your dose'}</button>
         </div>
       </section>
@@ -68,7 +68,7 @@ export class Hub extends Screen {
     sb.auth.getSession().then(({ data }) => { const u = data.session?.user; if (gone || (u && !u.is_anonymous)) return;
       const b = $('#signup'); b.hidden = false; b.addEventListener('click', () => openAccount('new')); }).catch(() => {});
 
-    // all four done: the one big moment, shown once per night
+    // all five done: the one big moment, shown once per night
     if (!next && state.celebrated !== puzzleNo()) {
       state.celebrated = puzzleNo(); save();
       setTimeout(() => { if (!gone) { SOUNDS.fanfare(); burst('#E3A857'); } }, 350);

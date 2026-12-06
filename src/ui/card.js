@@ -5,6 +5,7 @@ import { resultFor, streak } from '../lib/store.js';
 import { clock } from '../lib/day.js';
 import { ladderLine } from '../screens/ladder.js';
 import { rushLine } from '../screens/rush.js';
+import { bothLine } from '../screens/both.js';
 import { lastwordLine } from '../screens/lastword.js';
 import { warmerLine } from '../screens/warmer.js';
 
@@ -16,6 +17,8 @@ export const LINEUP = [
     big: r => `${r.score} of ${r.of}`, small: r => lastwordLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'rush', name: 'Rush', color: '#DD7444', emoji: '⏱️',
     big: r => `${r.points} points`, small: r => rushLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
+  { k: 'both', name: 'Both', color: '#C2334F', emoji: '🤝',
+    big: r => `${r.score} of 15`, small: r => bothLine(r) + (r.beat != null ? ` · beat ${r.beat}%` : '') },
   { k: 'ladder', name: 'Ladder', color: '#C9A46A', emoji: '🪜',
     big: r => r.solved ? `${r.steps} steps` : 'Gave up', small: r => ladderLine(r) },
   { k: 'warmer', name: 'Warmer', color: '#2C9A88', emoji: '🔥',
@@ -27,7 +30,7 @@ export const doneTonight = () => LINEUP.filter(g => resultFor(g.k)).map(g => ({ 
 export const nextUp = k => { const i = LINEUP.findIndex(g => g.k === k); return [...LINEUP.slice(i + 1), ...LINEUP.slice(0, i)].find(g => !resultFor(g.k)) || null; };
 
 // Every result screen ends the same way: the next shot is the main button while games are left;
-// once all four are done, sharing the whole dose is. (#share and #all are wired by each game.)
+// once all five are done, sharing the whole dose is. (#share and #all are wired by each game.)
 export function resultButtons(k) {
   const n = nextUp(k), name = LINEUP.find(g => g.k === k).name;
   return n ? `<a class="btn wide" href="#${n.k}">Next: ${n.name}</a>
