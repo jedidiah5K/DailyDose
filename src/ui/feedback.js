@@ -18,6 +18,18 @@ export function buzz(ms = 12) {
   } catch (e) {}
 }
 
+// Something's wrong (Job, 2026-12-07: "add visual feedback if something is wrong, shake the screen or something"):
+// the box shakes, the phone buzzes, and the field at fault turns red until it's edited, then gets the cursor back.
+export function nope(box, field) {
+  if (box) { box.classList.remove('nope'); void box.offsetWidth; box.classList.add('nope'); }
+  buzz(15); SOUNDS.miss();
+  if (field) {
+    field.setAttribute('aria-invalid', 'true');
+    field.addEventListener('input', () => field.removeAttribute('aria-invalid'), { once: true });
+    field.focus(); field.select?.();
+  }
+}
+
 let ctx = null, master = null;
 function unlock() {
   if (!ctx) {

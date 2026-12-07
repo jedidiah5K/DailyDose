@@ -69,7 +69,7 @@ html, body { background: #2B1B12; }
 .bh-rail { position: relative; margin-top: 1.6rem; }
 .bh-tickets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem .5rem; align-items: start; }
 /* each receipt (and the rail) casts a short soft shadow down and to the right; drop-shadow follows the torn edge */
-/* odd ticket out on phones sits centred under the others */
+/* landscape phones: two per row, the odd ticket out centred under the others (portrait: 3 + 2, below) */
 .bh-tickets li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .25rem); }
 .bh-tickets li { position: relative; padding-top: .45rem; filter: drop-shadow(.2rem .35rem .3rem rgba(0, 0, 0, .4)); }
 /* each slot draws its piece of the rail; side by side they join into one bar per row */
@@ -130,6 +130,28 @@ html, body { background: #2B1B12; }
   .bh-friends { justify-content: center; }
   .bh-foot { font-size: 1rem; padding-top: 2rem; }
 }
+
+/* portrait (phone or tablet held upright): the tickets hang 3 on the top rail and 2 on a shorter rail under it,
+   centred (Job, 2026-12-07). A 6-column grid, each ticket 2 columns wide; the last row's tickets shift in to sit centred.
+   Written for any count, so a 4th or 6th game still lines up. Each slot draws its own piece of rail, and the first and
+   last ticket in a row round the rail's ends. */
+@media (orientation: portrait) {
+  .bh-tickets { --gx: .5rem; grid-template-columns: repeat(6, 1fr); column-gap: var(--gx); }
+  .bh-tickets li, .bh-tickets li:last-child:nth-child(odd) { grid-column: span 2; width: auto; justify-self: stretch; }
+  .bh-tickets li:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }   /* 2 left on the last row: centred */
+  .bh-tickets li:nth-child(3n+1):last-child { grid-column: 3 / span 2; }          /* 1 left: centred */
+  .bh-tickets li:nth-child(n)::before { left: calc(var(--gx) / -2 - .05rem); right: calc(var(--gx) / -2 - .05rem); border-radius: 0; }
+  .bh-tickets li:nth-child(3n+1)::before { left: calc(var(--gx) / -2 - .25rem); border-radius: .4rem 0 0 .4rem; }
+  .bh-tickets li:is(:nth-child(3n), :last-child)::before { right: calc(var(--gx) / -2 - .25rem); border-top-right-radius: .4rem; border-bottom-right-radius: .4rem; }
+  .bh-tickets li:nth-child(3n+1):last-child::before { border-radius: .4rem; }
+}
+/* on a phone the three tickets are narrow: a little less padding and type so "Last Word" and "Done · 12/15" fit */
+@media (orientation: portrait) and (max-width: 51.99rem) {
+  .tk { padding-inline: .45rem; }
+  .tk b { font-size: .95rem; } .tk span, .tk em { font-size: .8rem; }
+}
+/* an upright tablet keeps the wide gap between tickets */
+@media (orientation: portrait) and (min-width: 52rem) { .bh-tickets { --gx: 1.6rem; } }
 
 /* the name written on the home cup in marker, and the game under it (the one you're pointing at, else the next one) */
 .cup-note text { font-family: var(--serif); font-weight: 700; fill: #140C07; text-anchor: middle; }   /* black marker (Job, 2026-12-06) */

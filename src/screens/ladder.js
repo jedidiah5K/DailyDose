@@ -52,11 +52,13 @@ export class Ladder extends Game {
   function draw() {
     const chain = s.chain, done = !!s.result;
     $('#steps').textContent = `${chain.length - 1}/${s.par}`; $('#steps').title = `${chain.length - 1} steps, par ${s.par}`;
-    $('#body').innerHTML = `<ol class="ld-ladder">
+    // the ladder hangs on a receipt like every other game card (Job, 2026-12-07: "where is the receipt at the back of ladder");
+    // Undo / Give up stay below it on the wall
+    $('#body').innerHTML = `<div class="ld-card"><ol class="ld-ladder">
       ${chain.map((w, i) => rung(w, chain[i - 1], i === 0 ? 'top' : '')).join('')}
       ${done ? '' : `<li class="ld-rung ld-input"><form id="form" autocomplete="off"><input id="w" maxlength="4" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Next word" placeholder="····"></form></li>`}
       ${chain[chain.length - 1] === s.end ? '' : rung(s.end, null, 'goal')}
-    </ol>
+    </ol></div>
     ${done ? '' : `<div class="ld-tools"><button class="hint-btn" id="undo" ${chain.length < 2 ? 'disabled' : ''}>Undo</button><button class="link-quiet" id="giveup">Give up</button></div>`}`;
     if (done) return;
     const input = $('#w');

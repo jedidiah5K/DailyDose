@@ -230,7 +230,7 @@ body { font-weight: 500; }
 .game .hint-btn { background: var(--esp); color: var(--cream); box-shadow: 0 3px 0 #1C110B; font: 700 .9rem var(--pixel); border: 3px solid var(--gold); }
 .game .hint-btn { white-space: nowrap; padding: .55rem .95rem; }
 /* helper buttons sit in one neat row; the quiet "give up" link gets its own line under them */
-.game .ld-tools { flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.game .ld-tools { flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
 .game .ld-tools .link-quiet { flex-basis: 100%; text-align: center; padding-top: .2rem; }
 /* a counter beside the name ("0/5") leaves no room for "No. 27 · theme" on small phones: drop it */
 @media (max-width: 400px) { .gm-top:has(.gm-right .eyebrow:not(:empty)) .gm-title span { display: none; } }
@@ -374,6 +374,13 @@ body { font-weight: 500; }
 .sheet input:focus { box-shadow: 0 0 0 3px var(--gold); }
 .sheet .link { color: var(--esp); }
 .sheet .err { color: var(--bad); font-weight: 700; }
+/* password box: an eye button inside the right end shows or hides the password (Job, 2026-12-07) */
+.pw-box { position: relative; display: block; }
+.pw-box input { width: 100%; padding-right: 3.2rem; }
+.pw-eye { position: absolute; right: .3rem; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 0; border-radius: 50%; background: none; color: var(--esp); cursor: pointer; }
+.pw-eye svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-eye:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .acct-cta { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
 .ht-acct { text-align: center; font-size: .9rem; }
 
@@ -588,16 +595,18 @@ body { font-weight: 500; }
 .game .back, .game .gm-help, .game .gm-right .eyebrow { background: rgba(0, 0, 0, .3); }
 
 /* the receipt: square paper, a rail across the top with the game's tape over it, a torn bottom edge, a short shadow */
-.game :is(.h-intro, .result, .em-card, .bl-now) { --z: .35rem; position: relative; margin-top: 1.4rem; margin-bottom: var(--z);
+.game :is(.h-intro, .result, .em-card, .bl-now, .ld-card) { --z: .35rem; position: relative; margin-top: 1.4rem; margin-bottom: var(--z);
   background: var(--paper); color: var(--esp); border: 0; border-radius: 0; box-shadow: none; -webkit-mask: none; mask: none;
   filter: drop-shadow(.2rem .4rem .3rem rgba(0, 0, 0, .4)); }
 .game .bl-now.rare { --paper: #2E1B10; color: var(--cream); }
-.game :is(.h-intro, .result, .em-card, .bl-now)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none;
+.game :is(.h-intro, .result, .em-card, .bl-now, .ld-card)::before { content: ''; position: absolute; left: -.9rem; right: -.9rem; top: -.55rem; width: auto; height: 1.35rem; translate: none;
   background: linear-gradient(var(--c), var(--c)) 50% 0 / 2.6rem 100% no-repeat,
     linear-gradient(#E8ECEF 0 33%, #B9C0C6 33% 66%, #8E979E 66%) 0 0 / 100% .6rem no-repeat; border-radius: .3rem .3rem 0 0; }
-.game :is(.h-intro, .result, .em-card, .bl-now)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
+.game :is(.h-intro, .result, .em-card, .bl-now, .ld-card)::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: var(--z);
   background: conic-gradient(from -45deg at bottom, var(--paper) 90deg, #0000 0) 50% 0 / calc(2 * var(--z)) var(--z) repeat-x; }
-.game :is(.h-intro, .result, .em-card, .bl-now) :is(p, .muted, .eyebrow) { color: inherit; }
+.game :is(.h-intro, .result, .em-card, .bl-now, .ld-card) :is(p, .muted, .eyebrow) { color: inherit; }
+.game .ld-card { padding: 1.4rem 1.3rem calc(1.2rem + var(--z)); }
+.game .ld-card .ld-ladder { margin-top: 0; }
 .game .em-card input { border: 0; border-bottom: 3px solid var(--esp); border-radius: 0; background: transparent; }
 .game .em-card input:focus { box-shadow: none; border-bottom-color: var(--c); }
 
@@ -765,17 +774,13 @@ body { font-weight: 500; }
 .game .ld-input input:focus { box-shadow: none; border-bottom-color: #C25A1C; }
 .game .ld-ladder::before, .game .ld-ladder::after { width: 8px; border: 0; border-radius: 4px; background: #8A5A34; box-shadow: none; }
 .game .ld-rung { margin-inline: -1.6rem; }
-/* Ladder plays on the green wall, not a receipt: cream letters, light green hits, gold changes, the goal on a cream rung. */
-.game .ld-rung span, .game .ld-rung.top span { color: var(--cream); }
-.game .ld-rung span.hit { color: #9FE3B2; }
-.game .ld-rung span.new { color: var(--gold); }
-.game .ld-rung.goal { background: var(--cream); } .game .ld-rung.goal span { color: var(--esp); }
-.game .ld-input input { color: var(--cream); border-bottom-color: var(--cream); } .game .ld-input input::placeholder { color: rgba(242, 230, 216, .45); }
-.game .ld-input input:focus { border-bottom-color: var(--gold); }
+/* Ladder hangs on a receipt again (Job, 2026-12-07), so the rungs use the dark ink above: brown letters, green hits,
+   orange changes, the goal on a dark rung. Only Undo and Give up sit on the green wall, below the receipt. */
+.game .ld-input input::placeholder { color: rgba(43, 27, 18, .35); }
 .game .ld-tools .link-quiet { color: rgba(242, 230, 216, .8); }
 .game .ld-tools .hint-btn { background: transparent; color: var(--cream); border-color: rgba(242, 230, 216, .7); box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }   /* on the dark wall */
 .game .ld-tools { justify-content: center; gap: 1.4rem; } .game .ld-tools .link-quiet { flex-basis: auto; }
-.game .ld-rung span.new.hit { background: none; color: #9FE3B2; }
+.game .ld-rung span.new.hit { background: none; color: #2F8A4E; }
 
 /* Friends and You on one receipt each (Job, 2026-12-06: "1 receipt background for this entire thing"; You "sectioned out").
    One sheet of paper with tape at the top and a torn bottom; inside it everything turns to dark ink, and on You
@@ -822,7 +827,7 @@ body { font-weight: 500; }
   .screen.game:not(.friends):not(.me) > :not(.tabbar) { max-width: 44rem; }
   .game .gm-title b { font-size: 2.2rem; }
   .game .gm-title span { font-size: 1.1rem; }
-  .game :is(.h-intro, .result, .em-card, .bl-now) { padding: 2rem 2.2rem 1.8rem; }
+  .game :is(.h-intro, .result, .em-card, .bl-now, .ld-card) { padding: 2rem 2.2rem 1.8rem; }
   .game :is(.h-intro, .result, .em-card) p { font-size: 1.15rem; }
   .game .h-bottom .btn { min-height: 3.6rem; font-size: 1.15rem; }
 }
@@ -844,3 +849,6 @@ body, .screen, .screen.game { font-weight: 400; }
 .game .lw-sugg button:active { transform: scale(.96); }
 .game .lw-sugg span { color: #7D5C40; font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) { .game .lw-sugg { animation: none; } }
+
+/* the box at fault after a wrong entry stays red until you type in it (last in the file so it beats the paper-sheet inputs) */
+:is(.sheet, .fr-form) input[aria-invalid="true"] { border-color: var(--bad) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent) !important; }

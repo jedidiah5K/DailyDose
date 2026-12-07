@@ -61,7 +61,8 @@ p { margin: 0; }
 [class*="g-"], .game { --tint: color-mix(in srgb, var(--c, var(--ink)) 14%, var(--bg)); }
 .g-hunch, .game.hunch, .g-hilo, .game.drop { --on-c: #1E1606; }
 .nope { animation: nope .35s; }
-@keyframes nope { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+/* a wrong answer or entry: a quick, clear side-to-side shake (Job, 2026-12-07: bigger than the old 5px wiggle) */
+@keyframes nope { 15% { translate: -9px 0; } 35% { translate: 8px 0; } 55% { translate: -6px 0; } 75% { translate: 4px 0; } 90% { translate: -2px 0; } }
 
 /* ---------- home: the day's newspaper. Each game is a story; solving it slaps its sticker on. ---------- */
 .screen.has-tabs { padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }

@@ -6,7 +6,7 @@ import { pageHeader, tabBar } from '../ui/shell.js';
 import { getMe, setName, addFriend, removeFriend, friendsToday, hasAccount } from '../lib/cloud.js';
 import { resultFor, state, save } from '../lib/store.js';
 import { LINEUP } from '../ui/card.js';
-import { SOUNDS, buzz } from '../ui/feedback.js';
+import { SOUNDS, buzz, nope } from '../ui/feedback.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const pretty = code => code ? `${code.slice(0, 4)} ${code.slice(4)}` : '';
@@ -61,10 +61,10 @@ export function nameForm(host, current, saved) {
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const n = f.nm.value.trim();
-    if (!n) return (err.textContent = 'Type a name first.');
+    if (!n) { err.textContent = 'Type a name first.'; return nope(f, f.nm); }
     b.disabled = true; err.textContent = '';
     try { const name = await setName(n); state.name = name; save(); SOUNDS.ok(); buzz(10); saved(name); }
-    catch (x) { b.disabled = false; err.textContent = /bad name/.test(x.message) ? 'Use up to 20 letters, numbers or emoji (no < or >).' : 'Couldn’t save that. Try again.'; }
+    catch (x) { b.disabled = false; err.textContent = /bad name/.test(x.message) ? 'Use up to 20 letters, numbers or emoji (no < or >).' : 'Couldn’t save that. Try again.'; nope(f, f.nm); }
   });
   return f;
 }
@@ -134,17 +134,17 @@ export class FriendsScreen extends Screen {
   $('#add').addEventListener('submit', async e => {
     e.preventDefault();
     const code = $('#fc').value.replace(/[^a-z0-9]/gi, '').toUpperCase(), b = $('#addbtn');
-    if (code.length !== 8) { say('Friend codes have 8 letters and numbers, like KX7P M2QD.'); buzz(8); return; }
+    if (code.length !== 8) { say('Friend codes have 8 letters and numbers, like KX7P M2QD.'); nope($('#add'), $('#fc')); return; }
     b.disabled = true; say('');
     let r;
     try { r = await addFriend(code); }
-    catch (x) { b.disabled = false; say(navigator.onLine ? 'Couldn’t add them right now. Try again.' : 'You’re offline. Try again when you’re back online.'); return; }
+    catch (x) { b.disabled = false; say(navigator.onLine ? 'Couldn’t add them right now. Try again.' : 'You’re offline. Try again when you’re back online.'); nope($('#add')); return; }
     b.disabled = false;
     if (gone) return;
     if (!r.ok) {
       say({ unknown: 'No one has that code. Check it and try again.', self: 'That’s your own code. Send it to a friend instead.',
         tries: 'Too many tries. Wait an hour, then try again.', full: 'One of you already has 100 friends.' }[r.why] || 'Couldn’t add that code.');
-      buzz(10); return;
+      nope($('#add'), $('#fc')); return;
     }
     $('#fc').value = ''; SOUNDS.chime(); buzz(20);
     say(r.already ? `You’re already friends with ${r.name || 'them'}.` : `You and ${r.name || 'your friend'} are friends now.`);

@@ -59,7 +59,8 @@ You're standing at a coffee bar at night. Behind the counter: a green tile wall,
 - Line things up on a grid. Even spacing, same heights in a row.
 - Use the game colour only on the tape and the shelf cup sleeve.
 - Keep copy short and plain ("5 rounds", "Your turn", "Waiting").
-- Cap wide screens: content sections max ~34rem, home receipts in one row on desktop.
+- Cap wide screens: content sections max ~34rem, home receipts in one row on desktop, 3 on the top rail and 2 centred below on any screen held upright (Job, 2026-12-07).
+- Something wrong (bad word, wrong password, bad friend code): the box shakes (`.nope`), the phone buzzes, and the field at fault turns red until edited. Use `nope(box, field)` from `src/ui/feedback.js`. Password boxes have an eye button to show or hide.
 - Respect reduced motion; animations ~140-200 ms, ease-out.
 
 ## Don't
