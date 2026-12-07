@@ -99,7 +99,7 @@ export class Rush extends Game {
     $('#body').innerHTML = `<div class="bl-reveal"><p class="bl-mode">${esc(s.q)}</p><ul class="ru-found">${chips(s.found)}${r.missed.map((m, i) => `<li class="ghost" style="--i:${i}">${esc(nice(m))}</li>`).join('')}</ul>${r.missed.length ? '<p class="ru-legend">Faded ones: answers you missed</p>' : ''}</div>`;
     $('#bottom').innerHTML = `<div class="result rise">
       ${cup('rush', true)}
-      <p class="eyebrow">${r.found} found${r.rare ? ` · ${r.rare} rare` : ''}</p>
+      <p class="eyebrow">${r.found === r.points && !r.rare ? 'Time’s up' : `${r.found} found${r.rare ? ` · ${r.rare} rare` : ''}`}</p>
       <h2 class="display"><em>${r.points}</em> points</h2>
       <p class="muted">${[r.beat != null && r.players >= 10 ? `Better than ${r.beat}% of players today` : 'You’re one of the first to play today', streak('rush') > 1 ? `${streak('rush')} days in a row` : ''].filter(Boolean).join(' · ')}</p>
       <div class="fr-on" id="fr-on"></div>

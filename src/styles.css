@@ -23,7 +23,8 @@ html { -webkit-text-size-adjust: 100%; height: 100%; overflow: hidden; }
 body { position: fixed; inset: 0; overflow: hidden; margin: 0; background: var(--bg); color: var(--ink);
   font: 400 1rem/1.45 var(--sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; -webkit-user-select: none; user-select: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+/* one focus ring for everything: a gold ring with a dark edge, visible on the green wall and on cream paper (deslop C2) */
+:focus-visible { outline: 3px solid #E3A857; outline-offset: 2px; box-shadow: 0 0 0 2px #140C07; }
 h1, h2 { margin: 0; }
 p { margin: 0; }
 .display { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1; }
@@ -34,7 +35,7 @@ p { margin: 0; }
 .center { text-align: center; }
 .grow { flex: 1; }
 .link { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: .6rem; }
-.link-quiet { justify-self: center; padding: .5rem; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.link-quiet { justify-self: center; min-height: 44px; padding: .5rem; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .hint { text-align: center; color: var(--muted); font-size: .8rem; padding: 0 1rem; }
 .err { min-height: 1.2em; color: var(--bad); font-size: .85rem; }
 .v-msg { min-height: 1.4em; text-align: center; font-size: .9rem; color: var(--ink-2); }

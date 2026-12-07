@@ -804,6 +804,7 @@ body { font-weight: 500; }
   box-shadow: inset 0 0 0 3px #FBF8F2, inset 0 0 0 5px #C25A1C !important; }
 
 .game .paper-sheet .btn { color: #FBF8F2 !important; }
+.game .paper-sheet .acct-cta .btn { color: var(--esp) !important; }   /* gold buttons get dark text everywhere (deslop B6) */
 .game .paper-sheet #share { color: #2B1B12 !important; }
 .game .paper-sheet .fr-list, .game .paper-sheet .fr-list > li { background: none !important; box-shadow: none !important; }
 .game .paper-sheet .fr-code { font-size: clamp(1.6rem, 9vw, 2.6rem); white-space: nowrap; }
@@ -852,3 +853,6 @@ body, .screen, .screen.game { font-weight: 400; }
 
 /* the box at fault after a wrong entry stays red until you type in it (last in the file so it beats the paper-sheet inputs) */
 :is(.sheet, .fr-form) input[aria-invalid="true"] { border-color: var(--bad) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent) !important; }
+
+/* tap targets at least 44px (deslop C3) */
+.acct-cta .link, .game .lw-slot input { min-height: 44px; }
